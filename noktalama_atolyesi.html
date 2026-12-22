@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noktalama İşaretleri Atölyesi | TDB101 Türk Dili I Final</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #e2e8f0;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+      --amber-bg: #fffbeb;
+      --amber-border: #d97706;
+      --amber-text: #92400e;
+      --blue-bg: #eff6ff;
+      --blue-border: #2563eb;
+      --blue-text: #1e40af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 1.85rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-inner { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.22rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+    header h1 { font-size: 1.75rem; margin-bottom: 0.35rem; }
+    header p { color: #cbd5e0; font-size: 0.96rem; max-width: 850px; }
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      padding: 0.45rem 0.92rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+    .nav-link.gold-pill { border: 1px solid var(--accent-gold); background: #fffaf0; color: #8c631e; }
+    .nav-link.gold-pill:hover { background: var(--accent-gold); color: #fff; }
+    main { max-width: 1140px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .ws-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .ws-tab {
+      background: #fff;
+      border: 2px solid var(--border-color);
+      color: var(--brand-navy);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .ws-tab.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.3rem 1.4rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card h2 { color: var(--brand-navy); font-size: 1.18rem; margin-bottom: 0.4rem; }
+    .card .lead { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; }
+    .pill-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+    .pill {
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--brand-navy);
+    }
+    .pill.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    .pill.done { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .sentence-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.25rem 1.35rem;
+      font-size: 1.12rem;
+      line-height: 2;
+      margin-bottom: 1rem;
+    }
+    .pmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 26px;
+      padding: 0 6px;
+      margin: 0 2px;
+      border-radius: 5px;
+      border: 1px solid var(--accent-gold);
+      background: #fef3c7;
+      color: #78350f;
+      font-weight: 800;
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.95rem;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .pmark:hover, .pmark.selected { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    .rule-detail {
+      background: var(--blue-bg);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--blue-border);
+      border-radius: 6px;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.92rem;
+      color: var(--blue-text);
+    }
+    .rule-detail.warn { background: var(--amber-bg); border-color: #fde68a; border-left-color: var(--amber-border); color: var(--amber-text); }
+    .blank-sentence {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      font-size: 1.05rem;
+      line-height: 2.2;
+      margin-bottom: 0.85rem;
+    }
+    .pselect {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      padding: 0.22rem 0.45rem;
+      border: 2px solid var(--brand-navy-light);
+      border-radius: 5px;
+      background: #fff;
+      margin: 0 3px;
+    }
+    .pselect.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .pselect.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .btn {
+      background: var(--brand-navy);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.6rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--brand-navy-light); }
+    .btn.gold { background: var(--accent-gold); color: #1a202c; }
+    .btn.secondary { background: #edf2f7; color: var(--brand-navy); border: 1px solid var(--border-color); }
+    .feedback-box {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.9rem 1.05rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-color);
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .feedback-box.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .duel-list { display: grid; gap: 0.85rem; }
+    .duel-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--brand-navy);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .duel-card.solved-ok { background: var(--ok-bg); border-left-color: var(--ok-border); }
+    .duel-card.solved-err { background: var(--err-bg); border-left-color: var(--err-border); }
+    .duel-q { font-size: 0.98rem; font-weight: 600; margin-bottom: 0.6rem; color: var(--text-primary); }
+    .duel-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .duel-btn {
+      padding: 0.42rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .duel-btn:hover:not(:disabled) { border-color: var(--brand-navy); background: #edf2f7; }
+    .duel-exp { margin-top: 0.6rem; font-size: 0.87rem; display: none; }
+    .duel-exp.show { display: block; }
+    .score-chip {
+      display: inline-block;
+      background: #fffaf0;
+      border: 1px solid var(--accent-gold);
+      color: #7c5210;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    footer {
+      background: var(--brand-navy);
+      color: #a0aec0;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="course-tag">Final Çekirdek Modül • 41 Slayt Tam Kapsam</span>
+      <h1>Noktalama İşaretleri Atölyesi</h1>
+      <p>Canlı örnek çözümleyici, sınav formatında ( ) boşluk doldurma kampı ve 15 kırmızı UYARI tuzak düellosuyla noktalama sorularını garantile.</p>
+    </div>
+  </header>
+
+  <nav class="portal-nav">
+    <div class="portal-nav-inner">
+      <a href="index.html" class="nav-link">🏠 Ana Sayfa</a>
+      <a href="konu_calisma_rehberi.html" class="nav-link">📖 12 Ünite Konu Rehberi</a>
+      <a href="noktalama_atolyesi.html" class="nav-link active">✒️ Noktalama Atölyesi</a>
+      <a href="alfabe_ve_dil_atolyesi.html" class="nav-link">🌍 Alfabe, Dil &amp; Ses</a>
+      <a href="final_deneme_sinavi.html" class="nav-link gold-pill">✍️ 6 Final Provası (200 Soru)</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="ws-tabs">
+      <button type="button" class="ws-tab active" onclick="switchTab('inspector', this)">1. Canlı Örnek İnceleyici (10 Set)</button>
+      <button type="button" class="ws-tab" onclick="switchTab('blanks', this)">2. ( ) Boşluğa İşaret Koyma (12 Set)</button>
+      <button type="button" class="ws-tab" onclick="switchTab('duel', this)">3. 15 Kırmızı UYARI Düellosu</button>
+    </div>
+
+    <!-- TAB 1: INSPECTOR -->
+    <section class="panel active" id="tab-inspector">
+      <div class="card">
+        <h2>Slayt Örnekleri Üzerinde Canlı İnceleme</h2>
+        <p class="lead">Sarı kutudaki her noktalama işaretine tıkla; hangi kuraldan konduğunu ve varsa kırmızı uyarısını anında gör.</p>
+        <div class="pill-bar" id="inspPills"></div>
+        <div class="sentence-box" id="inspSentence"></div>
+        <div class="rule-detail" id="inspDetail">
+          Yukarıdaki örnekte sarı işaretli bir noktalamaya tıklayarak slayt kuralını açabilirsin.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ( ) BLANKS -->
+    <section class="panel" id="tab-blanks">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
+          <h2 style="margin:0;">( ) Boşluğa Doğru Noktalamayı Yerleştir</h2>
+          <span class="score-chip" id="blankProgressChip">Tamamlanan Set: 0 / 12</span>
+        </div>
+        <p class="lead">Gerçek sınavlardaki “ayraçlarla belirtilen yerlere sırasıyla hangi işaretler gelmelidir?” kalıbı için hazırlanmış 12 pratik set.</p>
+        <div class="pill-bar" id="blankPills"></div>
+        <div id="blankTitle" style="font-weight:700; color:var(--brand-navy); margin-bottom:0.5rem;"></div>
+        <div class="blank-sentence" id="blankSentence"></div>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <button type="button" class="btn gold" onclick="checkBlankSet()">Kontrol Et</button>
+          <button type="button" class="btn secondary" onclick="showBlankAnswers()">Doğru Cevapları Göster</button>
+          <button type="button" class="btn secondary" onclick="loadBlankSet(currentBlankIdx)">Temizle</button>
+        </div>
+        <div class="feedback-box" id="blankFeedback"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DUEL -->
+    <section class="panel" id="tab-duel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
+          <h2 style="margin:0;">15 Kırmızı UYARI — Doğru mu / Yanlış mı?</h2>
+          <span class="score-chip" id="duelScoreChip">Skor: 0 / 15</span>
+        </div>
+        <p class="lead">41 slayt boyunca kırmızıyla vurgulanan yasak ve istisnalar. Her cümlenin yazım ve noktalaması doğru mu, yoksa hata var mı?</p>
+        <div style="margin-bottom:0.9rem;">
+          <button type="button" class="btn secondary" onclick="resetDuel()">Düelloyu Sıfırla</button>
+        </div>
+        <div class="duel-list" id="duelList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Aksaray Üniversitesi (ASÜ) — TDB101 Türk Dili I</strong></p>
+    <p>Noktalama İşaretleri Atölyesi • 41 slaytlık ders notlarına dayalıdır.</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'tdb101_final_progress';
+    function getProgress() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
+    }
+    function saveProgress(p) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.ws-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+    }
+
+    // ---- TAB 1 DATA: 10 SLIDE SETS ----
+    const INSPECTOR_SETS = [
+      {
+        label: "1. Tarih ve Saat",
+        parts: [
+          "Tören 29 Mayıs 1453 tarihinde değil",
+          { m: ",", name: "Virgül", rule: "Zıt iki yargıyı/söz grubunu ayırır.", warn: false },
+          " 29",
+          { m: ".", name: "Nokta (Tarih)", rule: "Slayt 4: Rakamla yazılan tarihlerde gün, ay ve yıl arasına nokta konur. Yazıyla yazılan ay adından (29 Mayıs 1453) önce ve sonra nokta KONMAZ.", warn: true },
+          "X",
+          { m: ".", name: "Nokta (Tarih)", rule: "Romen rakamıyla yazılan ay adından sonra da nokta konur.", warn: false },
+          "1923’te saat 09",
+          { m: ".", name: "Nokta (Saat)", rule: "Slayt 5: Saat ve dakika gösteren sayılar arasına iki nokta (09:15) değil, TEK NOKTA (09.15’te) konur.", warn: true },
+          "15’te başladı; toplantı 13",
+          { m: ".", name: "Nokta (Saat)", rule: "13.00’te — tam saatlerde de nokta kullanılır.", warn: true },
+          "00",
+          { m: "’", name: "Kesme (Sayı)", rule: "Slayt 41: Sayılara getirilen ekleri ayırmak için kesme işareti kullanılır (09.15’te, 13.00’te).", warn: false },
+          "te bitti",
+          { m: ".", name: "Nokta (Cümle Sonu)", rule: "Slayt 3: Tamamlanmış cümlenin sonuna nokta konur.", warn: false }
+        ]
+      },
+      {
+        label: "2. Özne & Ara Söz",
+        parts: [
+          "Saniye Hanımefendi",
+          { m: ",", name: "Virgül (Uzak Özne)", rule: "Slayt 7: Uzun cümlelerde yüklemden uzak düşmüş özneyi belirtmek için virgül konur.", warn: false },
+          " merdivenlerde ayak seslerini duyunca",
+          { m: ",", name: "Virgül (Ara Söz)", rule: "Slayt 7: Cümle içindeki ara söz ve ara cümlelerin başına ve sonuna virgül konur.", warn: false },
+          " bir an için de olsa",
+          { m: ",", name: "Virgül (Ara Söz)", rule: "Ara sözün kapanış virgülü.", warn: false },
+          " koltuğundan fırladı",
+          { m: ".", name: "Nokta", rule: "Yargı bildiren cümlenin sonu.", warn: false }
+        ]
+      },
+      {
+        label: "3. Noktalı Virgül",
+        parts: [
+          "Erkek çocuklara Doğan",
+          { m: ",", name: "Virgül (Eş Görev)", rule: "Slayt 6: Eş görevli isimler arasına virgül konur.", warn: false },
+          " Tuğrul",
+          { m: ",", name: "Virgül (Eş Görev)", rule: "Eş görevli isimler arasına virgül.", warn: false },
+          " Aslan",
+          { m: ";", name: "Noktalı Virgül (Takım Ayrımı)", rule: "Slayt 15: Cümle içinde virgüllerle ayrılmış tür veya takımları birbirinden ayırmak için noktalı virgül konur.", warn: false },
+          " kız çocuklara ise İnci",
+          { m: ",", name: "Virgül (Eş Görev)", rule: "Eş görevli kız adları arasına virgül.", warn: false },
+          " Çiçek",
+          { m: ",", name: "Virgül (Eş Görev)", rule: "Eş görevli kız adları arasına virgül.", warn: false },
+          " Gönül adları verilir",
+          { m: ".", name: "Nokta", rule: "Cümle sonu.", warn: false }
+        ]
+      },
+      {
+        label: "4. İki Nokta & Uzun Ünlü",
+        parts: [
+          "Bilge Kağan",
+          { m: ":", name: "İki Nokta (Diyalog)", rule: "Slayt 17: Karşılıklı konuşmalarda konuşan kişiyi belirten sözlerden sonra iki nokta konur.", warn: false },
+          " Türklerim",
+          { m: ",", name: "Virgül (Hitap)", rule: "Slayt 10: Hitaptan sonra virgül veya ünlem gelebilir.", warn: false },
+          " işitin",
+          { m: "!", name: "Ünlem", rule: "Slayt 24: Seslenme, hitap ve uyarı sözlerinden sonra ünlem konur.", warn: false },
+          " Ses bilgisinde uzun ünlüler",
+          { m: ":", name: "İki Nokta (Örnek/Açıklama)", rule: "Slayt 16: Örnek verilecek cümlenin sonuna iki nokta konur.", warn: false },
+          " a",
+          { m: ":", name: "İki Nokta (Uzun Ünlü)", rule: "Slayt 16: Ses bilgisinde uzun ünlüyü göstermek için iki nokta kullanılır (a:ile, ka:til, usu:le, i:cat).", warn: true },
+          "ile",
+          { m: ",", name: "Virgül", rule: "Eş görevli örnekler.", warn: false },
+          " ka",
+          { m: ":", name: "İki Nokta (Uzun Ünlü)", rule: "Uzun /a:/ ünlüsünü gösterir.", warn: false },
+          "til",
+          { m: ".", name: "Nokta", rule: "Cümle sonu.", warn: false }
+        ]
+      },
+      {
+        label: "5. Üç Nokta & !..",
+        parts: [
+          "Gök ekini biçer gibi",
+          { m: "!..", name: "Ünlem + İki Nokta", rule: "Slayt 21 UYARI: Ünlem ve soru işaretinden sonra üç nokta yerine iki nokta konulması yeterlidir (!.. / ?..).", warn: true },
+          " Başaklar daha dolmadan",
+          { m: ".", name: "Nokta", rule: "Cümle sonu.", warn: false },
+          " Nasıl da akşam oldu",
+          { m: "?..", name: "Soru + İki Nokta", rule: "Slayt 21 UYARI: Soru işaretinden sonra iki nokta yeterlidir (?..).", warn: true },
+          " Arabacı B",
+          { m: "...", name: "Üç Nokta (Gizli Ad)", rule: "Slayt 19: Açık yazılmak istenmeyen ad veya kaba sözlerin yerine üç nokta konur.", warn: false },
+          "’a yaklaştı",
+          { m: ".", name: "Nokta", rule: "Cümle sonu.", warn: false }
+        ]
+      },
+      {
+        label: "6. Sıralı Soru",
+        parts: [
+          "Üsküdar",
+          { m: "’", name: "Kesme", rule: "Slayt 37: Özel adlara getirilen durum ekleri kesmeyle ayrılır.", warn: false },
+          "dan mı",
+          { m: ",", name: "Virgül (Sıralı Soru)", rule: "Slayt 23 UYARI: Soru ifadesi taşıyan sıralı cümlelerde araya virgül konur; soru işareti en sona bırakılır.", warn: true },
+          " Hisar",
+          { m: "’", name: "Kesme", rule: "Slayt 37: Yer bildiren özel adlarda kısaltmalı söyleyişte kesme konur (Hisar’dan, Boğaz’dan).", warn: true },
+          "dan mı",
+          { m: ",", name: "Virgül", rule: "Sıralı soru ögesi.", warn: false },
+          " Kavaklardan mı",
+          { m: "?", name: "Soru İşareti", rule: "Slayt 23: Sıralı soruda soru işareti en sona konur.", warn: false }
+        ]
+      },
+      {
+        label: "7. Kısa & Eğik Çizgi",
+        parts: [
+          "Küçük bir sürü ",
+          { m: "-", name: "Kısa Çizgi (Ara Söz)", rule: "Slayt 25: Ara sözün başına konan kısa çizgi ara söze BİTİŞİK yazılır.", warn: true },
+          "dört inekle birkaç koyun",
+          { m: "-", name: "Kısa Çizgi (Ara Söz)", rule: "Ara sözün sonuna bitişik kapanır.", warn: false },
+          " Aydın",
+          { m: "-", name: "Kısa Çizgi (Arasında)", rule: "Slayt 26: 'Arasında, ve, ile, -den ...-e' anlamlarında kullanılır (1914-1918, 09.30-10.30).", warn: false },
+          "İzmir yolunda 80 g",
+          { m: "/", name: "Eğik Çizgi (Birim)", rule: "Slayt 29: Birimler arası orantıda eğik çizgi araya boşluk konmadan yazılır (g/sn).", warn: true },
+          "sn hızla ilerledi",
+          { m: ".", name: "Nokta", rule: "Cümle sonu.", warn: false }
+        ]
+      },
+      {
+        label: "8. Tırnak & Tek Tırnak",
+        parts: [
+          "Öğretmen ",
+          { m: "“", name: "Çift Tırnak (Açılış)", rule: "Slayt 30: Doğrudan alıntı cümlesi tırnak içine alınır.", warn: false },
+          "Şiirler içinde ",
+          { m: "‘", name: "Tek Tırnak (Açılış)", rule: "Slayt 32: Tırnak içinde yeniden tırnağa alınacak sözler tek tırnak içine alınır.", warn: false },
+          "Han Duvarları",
+          { m: "’", name: "Tek Tırnak (Kapanış)", rule: "Tek tırnak kapanışı.", warn: false },
+          " gibisi var mı",
+          { m: "?", name: "Soru (Tırnak İçi)", rule: "Slayt 30 UYARI: Alıntının sonundaki işaret tırnak içinde kalır.", warn: true },
+          "”",
+          " dedi ve Elif Şafak’ın “Bit Palas”ını",
+          { m: "”ını", name: "Tırnak Sonrası Ek", rule: "Slayt 32 UYARI: Tırnak içine alınan sözden sonra gelen ekler için KESME İŞARETİ KULLANILMAZ.", warn: true },
+          " önerdi",
+          { m: ".", name: "Nokta", rule: "Cümle sonu.", warn: false }
+        ]
+      },
+      {
+        label: "9. Ayraçlar",
+        parts: [
+          "Halikarnas Balıkçısı ",
+          { m: "[", name: "Köşeli Ayraç", rule: "Slayt 36: Ayraç içinde ayraç gerektiğinde dıştaki yay ayraç yerine köşeli ayraç konur.", warn: true },
+          "Cevat Şakir Kabaağaçlı ",
+          { m: "(", name: "Yay Ayraç", rule: "İçteki doğum-ölüm yılı ayracı.", warn: false },
+          "1886-1973",
+          { m: ")", name: "Yay Ayraç Kapanış", rule: "İçteki ayraç kapanışı.", warn: false },
+          "]",
+          " ve Yunus Emre",
+          { m: "’", name: "Kesme (Ayraçtan Önce)", rule: "Slayt 34: Özel veya cins isme ait ek, YAY AYRAÇTAN ÖNCE yazılır (Yunus Emre’nin (1240?-1320)).", warn: true },
+          "nin (1240",
+          { m: "?", name: "Şüphe (?) ", rule: "Slayt 35: Kesin olmayan, şüpheli tarihler için kullanılır.", warn: false },
+          "-1320) eserleri anıldı",
+          { m: ".", name: "Nokta", rule: "Cümle sonu.", warn: false }
+        ]
+      },
+      {
+        label: "10. Kesme İstisnaları",
+        parts: [
+          "Türk Dil Kurumundan",
+          { m: "∅", name: "Kesme KONMAZ (Kurum)", rule: "Slayt 39 UYARI: Kurum, kuruluş, kurul, birleşim, oturum ve iş yeri adlarına gelen ekler kesmeyle AYRILMAZ.", warn: true },
+          " Türkçenin",
+          { m: "∅", name: "Kesme KONMAZ (Yapım Eki)", rule: "Slayt 39 UYARI: Özel ada getirilen yapım ekleri, çokluk eki ve sonrası kesmeyle AYRILMAZ.", warn: true },
+          " yeni kılavuzu Avrupa Birliği",
+          { m: "’", name: "Kesme KONUR (İstisna)", rule: "Slayt 38: Avrupa Birliği’ne ek getirildiğinde kesme işareti ile kullanılır.", warn: true },
+          "ne ve Boğaz Köprümüzün",
+          { m: "∅", name: "Kesme KONMAZ (3. İyelik)", rule: "Slayt 38 UYARI: Sonunda 3. teklik iyelik eki olan özel ada başka iyelik eki gelirse kesme KONMAZ.", warn: true },
+          " çevresine gönderildi",
+          { m: ".", name: "Nokta", rule: "Cümle sonu.", warn: false }
+        ]
+      }
+    ];
+
+    function initInspector() {
+      const bar = document.getElementById('inspPills');
+      bar.innerHTML = INSPECTOR_SETS.map((s, i) =>
+        `<button type="button" class="pill${i === 0 ? ' active' : ''}" onclick="loadInspector(${i}, this)">${s.label}</button>`
+      ).join('');
+      loadInspector(0, bar.querySelector('.pill'));
+    }
+
+    function loadInspector(idx, btn) {
+      document.querySelectorAll('#inspPills .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const set = INSPECTOR_SETS[idx];
+      const box = document.getElementById('inspSentence');
+      box.innerHTML = set.parts.map((part, pi) => {
+        if (typeof part === 'string') return part;
+        const safeName = part.name.replace(/'/g, '&#39;');
+        const safeRule = part.rule.replace(/'/g, '&#39;');
+        return `<button type="button" class="pmark" data-pi="${pi}" onclick="showRule(${idx}, ${pi}, this)">${part.m}</button>`;
+      }).join('');
+      document.getElementById('inspDetail').className = 'rule-detail';
+      document.getElementById('inspDetail').innerHTML = 'Sarı işaretli noktalama kutucuklarına tıklayarak kuralı gör.';
+    }
+
+    function showRule(setIdx, partIdx, el) {
+      document.querySelectorAll('#inspSentence .pmark').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      const item = INSPECTOR_SETS[setIdx].parts[partIdx];
+      const d = document.getElementById('inspDetail');
+      d.className = 'rule-detail' + (item.warn ? ' warn' : '');
+      d.innerHTML = `<strong>${item.name}:</strong> ${item.rule}`;
+    }
+
+    // ---- TAB 2 DATA: 12 ( ) BLANK SETS ----
+    const MARK_OPTS = ["", ".", ",", ";", ":", "...", "?", "!", "–", "—", "/", "\\", "’", "“", "”", "‘", "(", ")", "∅"];
+    const BLANK_SETS = [
+      { id: "b1", title: "Set 1 — Sıralı Cümle & Tür Takım", tokens: ["Türkiye, İngiltere, Azerbaycan", " Ankara, Londra, Bakü", " At ölür", " meydan kalır", " yiğit ölür", " şan kalır", ""], ans: [";", ".", ",", ";", ",", "."], exp: "Virgüllerle ayrılmış takımlar ve virgüllü sıralı cümleler arasına noktalı virgül (;) konur." },
+      { id: "b2", title: "Set 2 — Tarih, Ay Adı ve Saat", tokens: ["Tören 29 Mayıs 1453", " değil 29", "10", "1453’te anıldı", " tren 09", "15’te kalktı", ""], ans: ["∅", ".", ".", ";", ".", "."], exp: "Yazıyla ay adında nokta konmaz (∅); rakamla tarihte ve saatte nokta konur." },
+      { id: "b3", title: "Set 3 — Örnek ve Açıklama", tokens: ["Kendimi takdim edeyim", " Meclis kâtiplerindenim", " Millî Edebiyat yazarları şunlardır", " Ömer Seyfettin, Ziya Gökalp, Halide Edip", ""], ans: [":", ".", ":", "."], exp: "Açıklama ve örnek verilecek cümlenin sonuna iki nokta (:) konur." },
+      { id: "b4", title: "Set 4 — Sıralı Soru ve Zarf Tümleci mı/mi", tokens: ["Akşam oldu mu sürüler döner", " Üsküdar’dan mı", " Hisar’dan mı", " Kavaklardan mı", ""], ans: [".", ",", ",", "?"], exp: "Zarf tümleci olan mı/mi cümlesi noktayla biter. Sıralı soruda ? en sona konur." },
+      { id: "b5", title: "Set 5 — Ünlem/Soru Sonrası Eksiltme", tokens: ["Gök ekini biçer gibi!.. Başaklar daha dolmadan", " Peki", " nereden geliyor bu ses", " Arabacı B", "’a yaklaştı", ""], ans: [".", ",", "?", "...", "."], exp: "Ünlem sonrası iki nokta (..) yeterlidir; gizlenen özel ad yerine üç nokta (...) konur." },
+      { id: "b6", title: "Set 6 — Virgülün Kırmızı Yasakları", tokens: ["Gerek nesirde", " gerek nazımda yenilik var", " Okula giderken", " arkadaşını gördü; lisanımız da", " düzelecektir", ""], ans: ["∅", ".", "∅", "∅", "."], exp: "Tekrarlı bağlaç (gerek...gerek), tek zarf-fiil (-ken) ve da/de bağlacından sonra virgül KONMAZ (∅)." },
+      { id: "b7", title: "Set 7 — Künye ve Soyadı Önde", tokens: ["ERGİN", " Muharrem", " Dede Korkut Kitabı", " Ankara", " 1958", ""], ans: [",", ",", ",", ",", "."], exp: "Soyadı öndeyse soyadından sonra virgül, tüm künye maddeleri arasında virgül, en sona nokta konur." },
+      { id: "b8", title: "Set 8 — Konuşma Çizgisi ve Tırnaksız Alıntı", tokens: ["Ziraatçı sayar", " Yulaf, pancar, tütün", " Bu akşam Datça’ya gidiyor musunuz", " diye sordu", ""], ans: [":", "...", ",", "."], exp: "Konuşma öncesi (:), eksik sıralama (...), konuşma çizgisinden sonraki alıntı bitimi (,)." },
+      { id: "b9", title: "Set 9 — Kesme İşareti Tuzakları", tokens: ["Türk Dil Kurumu", "ndan gelen yazı Türkçe", "nin kurallarını Avrupa Birliği", "ne de gönderdi", ""], ans: ["∅", "∅", "’", "."], exp: "Kurum adı ve yapım eki almış özel adda kesme KONMAZ (∅); Avrupa Birliği’ne istisnadır (’)." },
+      { id: "b10", title: "Set 10 — Eğik Çizgi, Kısa Çizgi, Ters Eğik", tokens: ["Kurtuluş ", " ANKARA", " hız 80 g", "sn", " dizin C:", "Belgelerim", "Kitapçık.indd", ""], ans: ["/", ";", "/", ";", "\\", "\\", "."], exp: "Semt-şehir ve boşluksuz birimde (/); bilişim dizininde (\\) kullanılır." },
+      { id: "b11", title: "Set 11 — Tırnak Sonrası Ek & Sayı Yineleme", tokens: ["Elif Şafak’ın “Bit Palas”", "ını on", "on beş günde bitirdim", ""], ans: ["∅", "∅", "."], exp: "Tırnak sonrası ekte kesme KONMAZ; sayı adlarının yinelenmesinde kısa çizgi KONMAZ (∅)." },
+      { id: "b12", title: "Set 12 — Eş Değer Ögeli Özne & Alay", tokens: ["Yeni usul şiirimiz", " zevksiz, köksüz, acemice görünüyordu", " Adam, akıllı (", ") olduğunu söylüyor", ""], ans: [";", ".", "!", "."], exp: "İkiden fazla virgüllü eş değer ögede özneden sonra (;); alay ve küçümsemede (!) kullanılır." }
+    ];
+
+    let currentBlankIdx = 0;
+
+    function initBlanks() {
+      renderBlankPills();
+      loadBlankSet(0);
+    }
+
+    function renderBlankPills() {
+      const p = getProgress();
+      const done = p.punctSets || {};
+      const doneCount = BLANK_SETS.filter(b => done[b.id]).length;
+      document.getElementById('blankProgressChip').textContent = `Tamamlanan Set: ${doneCount} / 12`;
+      document.getElementById('blankPills').innerHTML = BLANK_SETS.map((b, i) => {
+        const cls = ['pill'];
+        if (i === currentBlankIdx) cls.push('active');
+        if (done[b.id]) cls.push('done');
+        return `<button type="button" class="${cls.join(' ')}" onclick="loadBlankSet(${i})">Set ${i+1}${done[b.id] ? ' ✓' : ''}</button>`;
+      }).join('');
+    }
+
+    function loadBlankSet(idx) {
+      currentBlankIdx = idx;
+      const b = BLANK_SETS[idx];
+      document.getElementById('blankTitle').textContent = b.title;
+      const optsHtml = MARK_OPTS.map(o => `<option value="${o}">${o === '' ? 'seç' : (o === '∅' ? '∅ (işaret yok)' : o)}</option>`).join('');
+      let html = '';
+      for (let i = 0; i < b.tokens.length; i++) {
+        html += b.tokens[i];
+        if (i < b.ans.length) {
+          html += `<select class="pselect" id="bsel-${i}">${optsHtml}</select>`;
+        }
+      }
+      document.getElementById('blankSentence').innerHTML = html;
+      const fb = document.getElementById('blankFeedback');
+      fb.className = 'feedback-box';
+      fb.innerHTML = '';
+      renderBlankPills();
+    }
+
+    function checkBlankSet() {
+      const b = BLANK_SETS[currentBlankIdx];
+      let okCount = 0;
+      b.ans.forEach((rightVal, i) => {
+        const sel = document.getElementById('bsel-' + i);
+        const userVal = sel.value;
+        sel.classList.remove('ok', 'err');
+        if (userVal === rightVal) {
+          sel.classList.add('ok');
+          okCount++;
+        } else {
+          sel.classList.add('err');
+        }
+      });
+      const fb = document.getElementById('blankFeedback');
+      if (okCount === b.ans.length) {
+        const p = getProgress();
+        p.punctSets = p.punctSets || {};
+        p.punctSets[b.id] = true;
+        saveProgress(p);
+        renderBlankPills();
+        fb.className = 'feedback-box show ok';
+        fb.innerHTML = `<strong>Harika! ${okCount}/${b.ans.length} doğru.</strong> ${b.exp}`;
+      } else {
+        fb.className = 'feedback-box show err';
+        fb.innerHTML = `<strong>${okCount}/${b.ans.length} doğru.</strong> Kırmızı kutuları yeniden dene. <em>İpucu:</em> ${b.exp}`;
+      }
+    }
+
+    function showBlankAnswers() {
+      const b = BLANK_SETS[currentBlankIdx];
+      b.ans.forEach((rightVal, i) => {
+        const sel = document.getElementById('bsel-' + i);
+        sel.value = rightVal;
+        sel.classList.remove('err');
+        sel.classList.add('ok');
+      });
+      const fb = document.getElementById('blankFeedback');
+      fb.className = 'feedback-box show ok';
+      fb.innerHTML = `<strong>Doğru sıra:</strong> ${b.ans.join('  |  ')} — ${b.exp}`;
+    }
+
+    // ---- TAB 3 DATA: 15 RED-WARNING DUELS ----
+    const DUEL_ITEMS = [
+      { id: "d1", stmt: "“Okula giderken, yolda arkadaşına rastladı.”", ok: false, exp: "YANLIŞ — Slayt 11 UYARI: Tek zarf-fiil ekinden (-ken, -ıp, -meden) sonra virgül konmaz." },
+      { id: "d2", stmt: "“Hem gider, hem ağlar.”", ok: false, exp: "YANLIŞ — Slayt 13 UYARI: Tekrarlı bağlaçlardan (hem...hem, ne...ne, gerek...gerek) önce ve sonra virgül konmaz." },
+      { id: "d3", stmt: "“Lisanımız da kafamız düzelince düzelecek.”", ok: true, exp: "DOĞRU — Slayt 13: da/de bağlacından sonra virgül konmamış." },
+      { id: "d4", stmt: "“Aklın yatarsa, anlatıver millete.”", ok: false, exp: "YANLIŞ — Slayt 14 UYARI: Şart ekinden (-sa/-se) sonra virgül konmaz." },
+      { id: "d5", stmt: "“Ben aç yattım mı, kötü rüyalar görürüm.”", ok: false, exp: "YANLIŞ — Slayt 14 UYARI: -ınca anlamlı mı/mi zarf-fiil görevindeyken virgül konmaz." },
+      { id: "d6", stmt: "“Türk Dil Kurumundan yeni açıklama geldi.”", ok: true, exp: "DOĞRU — Slayt 39 UYARI: Kurum ve kuruluş adlarına gelen ekler kesmeyle ayrılmaz." },
+      { id: "d7", stmt: "“Atatürkçülüğün ve Türkçe’nin önemi büyüktür.”", ok: false, exp: "YANLIŞ — Slayt 39 UYARI: Yapım ekli özel adlarda kesme konmaz ('Türkçenin')." },
+      { id: "d8", stmt: "“Boğaz Köprümüzün güzelliği herkesi etkiledi.”", ok: true, exp: "DOĞRU — Slayt 38 UYARI: 3. teklik iyelikli özel ada başka iyelik eki gelince kesme konmaz." },
+      { id: "d9", stmt: "“Avrupa Birliği’ne üye ülkeler toplandı.”", ok: true, exp: "DOĞRU — Slayt 38: Avrupa Birliği’ne ek getirildiğinde kesme işaretiyle yazılır (istisna!)." },
+      { id: "d10", stmt: "“Elif Şafak’ın “Bit Palas”’ını okudunuz mu?”", ok: false, exp: "YANLIŞ — Slayt 32 UYARI: Tırnak içine alınan sözden sonra gelen ekte ayrıca kesme konmaz." },
+      { id: "d11", stmt: "“Tören 29. Mayıs. 1453 tarihinde yapıldı.”", ok: false, exp: "YANLIŞ — Slayt 4 UYARI: Tarihte ay adı yazıyla yazılırsa önce ve sonra nokta kullanılmaz." },
+      { id: "d12", stmt: "“Toplantı saat 13.00’te başlayacak.”", ok: true, exp: "DOĞRU — Slayt 5: Saat ve dakika arasına iki nokta değil nokta konur." },
+      { id: "d13", stmt: "“Toplantıda on-on beş kişi vardı.”", ok: false, exp: "YANLIŞ — Slayt 27 UYARI: Sayı adlarının yinelenmesinde araya kısa çizgi konmaz." },
+      { id: "d14", stmt: "“Gök ekini biçer gibi!.. Başaklar daha dolmadan.”", ok: true, exp: "DOĞRU — Slayt 21 UYARI: Ünlem ve soru işaretinden sonra iki nokta (..) yeterlidir." },
+      { id: "d15", stmt: "“Üsküdar’dan mı, Hisar’dan mı, Kavaklardan mı?”", ok: true, exp: "DOĞRU — Slayt 23 UYARI: Sıralı soru cümlesinde soru işareti en sona konur." }
+    ];
+
+    function renderDuel() {
+      const p = getProgress();
+      const map = p.trapDuels || {};
+      const okCnt = DUEL_ITEMS.filter(d => map[d.id] === true).length;
+      document.getElementById('duelScoreChip').textContent = `Skor: ${okCnt} / ${DUEL_ITEMS.length}`;
+      document.getElementById('duelList').innerHTML = DUEL_ITEMS.map((d, idx) => {
+        const st = map[d.id];
+        const cls = st === true ? 'duel-card solved-ok' : (st === false ? 'duel-card solved-err' : 'duel-card');
+        return `
+          <div class="${cls}" id="duel-${d.id}">
+            <div class="duel-q">${idx + 1}. ${d.stmt}</div>
+            <div class="duel-actions">
+              <button type="button" class="duel-btn" onclick="answerDuel('${d.id}', true)">✓ Doğru</button>
+              <button type="button" class="duel-btn" onclick="answerDuel('${d.id}', false)">✗ Yanlış</button>
+            </div>
+            <div class="duel-exp${st !== undefined ? ' show' : ''}">${st !== undefined ? d.exp : ''}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerDuel(id, choice) {
+      const item = DUEL_ITEMS.find(x => x.id === id);
+      const isRight = choice === item.ok;
+      const p = getProgress();
+      p.trapDuels = p.trapDuels || {};
+      p.trapDuels[id] = isRight;
+      saveProgress(p);
+      renderDuel();
+    }
+
+    function resetDuel() {
+      const p = getProgress();
+      p.trapDuels = {};
+      saveProgress(p);
+      renderDuel();
+    }
+
+    initInspector();
+    initBlanks();
+    renderDuel();
+  </script>
+</body>
+</html>

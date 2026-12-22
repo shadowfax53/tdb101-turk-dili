@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 Üniteli Konu Çalışma Rehberi | TDB101 Türk Dili I Final</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #e2e8f0;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+      --amber-bg: #fffbeb;
+      --amber-border: #d97706;
+      --amber-text: #92400e;
+      --blue-bg: #eff6ff;
+      --blue-border: #2563eb;
+      --blue-text: #1e40af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.62;
+      padding-bottom: 60px;
+    }
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 1.85rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-inner { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.22rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+    header h1 { font-size: 1.75rem; margin-bottom: 0.35rem; }
+    header p { color: #cbd5e0; font-size: 0.96rem; max-width: 850px; }
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      padding: 0.45rem 0.92rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+    .nav-link.gold-pill { border: 1px solid var(--accent-gold); background: #fffaf0; color: #8c631e; }
+    .nav-link.gold-pill:hover { background: var(--accent-gold); color: #fff; }
+    main { max-width: 1140px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .toolbar {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
+    .unit-pill {
+      padding: 0.42rem 0.88rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: var(--brand-navy);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .unit-pill.final-pill { border-color: var(--accent-gold); background: #fffaf0; color: #7c5210; }
+    .unit-pill.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    .jump-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .jump-chip {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      color: var(--brand-navy);
+      background: #f8fafc;
+    }
+    .jump-chip.final { border-color: var(--accent-gold); background: #fffbeb; color: #7c5210; }
+    .jump-chip:hover { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .unit-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .unit-section.hidden { display: none; }
+    .unit-header {
+      background: #eef2f6;
+      border-bottom: 1px solid var(--border-color);
+      border-left: 5px solid var(--brand-navy);
+      padding: 1rem 1.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .unit-header.final { border-left-color: var(--accent-gold); background: #fcf8ee; }
+    .unit-title { font-size: 1.15rem; font-weight: 800; color: var(--brand-navy); display: block; }
+    .unit-badge { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      cursor: pointer;
+    }
+    .unit-body { padding: 1.3rem 1.45rem; }
+    .topic-group { margin-bottom: 1.35rem; }
+    .topic-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.65rem;
+    }
+    .topic-text { font-size: 0.94rem; margin-bottom: 0.65rem; color: var(--text-primary); }
+    .academic-list { padding-left: 1.3rem; font-size: 0.93rem; }
+    .academic-list li { margin-bottom: 0.38rem; }
+    .academic-list ul { padding-left: 1.25rem; margin-top: 0.25rem; }
+    .callout-box {
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      margin: 0.85rem 0;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-color);
+    }
+    .callout-title { font-weight: 800; margin-bottom: 0.3rem; }
+    .callout-blue { background: var(--blue-bg); border-color: #bfdbfe; border-left: 4px solid var(--blue-border); color: var(--blue-text); }
+    .callout-amber { background: var(--amber-bg); border-color: #fde68a; border-left: 4px solid var(--amber-border); color: var(--amber-text); }
+    .callout-red { background: var(--err-bg); border-color: #fecaca; border-left: 4px solid var(--err-border); color: var(--err-text); }
+    .callout-green { background: var(--ok-bg); border-color: #bbf7d0; border-left: 4px solid var(--ok-border); color: var(--ok-text); }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.7rem 0; }
+    .mini-table th, .mini-table td { border: 1px solid var(--border-color); padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    .mini-table th { background: #f1f5f9; color: var(--brand-navy); font-weight: 700; }
+    .checkpoint-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin-top: 1.25rem;
+    }
+    .checkpoint-header { font-weight: 800; color: var(--brand-navy); margin-bottom: 0.75rem; font-size: 0.98rem; }
+    .mini-q { margin-bottom: 0.9rem; padding-bottom: 0.75rem; border-bottom: 1px solid #e2e8f0; }
+    .mini-q:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .mini-q-title { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.5rem; }
+    .mini-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.45rem; }
+    .mini-opt-btn {
+      text-align: left;
+      padding: 0.48rem 0.75rem;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .mini-opt-btn:hover:not(:disabled) { border-color: var(--brand-navy); background: #edf2f7; }
+    .mini-opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .mini-opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .mini-feedback { display: none; margin-top: 0.45rem; font-size: 0.84rem; }
+    .mini-feedback.show { display: block; }
+    footer {
+      background: var(--brand-navy);
+      color: #a0aec0;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="course-tag">Aksaray Üniversitesi • TDB101 Ortak Sınav</span>
+      <h1>Türk Dili I — 12 Üniteli Konu Çalışma Rehberi</h1>
+      <p>Final slaytları (Noktalama İşaretleri, 13 Alfabe ve Dil Aileleri) ile vize kapsamındaki tüm haftalık notlar, video ders vurguları ve 36 çözümlü kontrol sorusu tek sayfada.</p>
+    </div>
+  </header>
+
+  <nav class="portal-nav">
+    <div class="portal-nav-inner">
+      <a href="index.html" class="nav-link">🏠 Ana Sayfa</a>
+      <a href="konu_calisma_rehberi.html" class="nav-link active">📖 12 Ünite Konu Rehberi</a>
+      <a href="noktalama_atolyesi.html" class="nav-link">✒️ Noktalama Atölyesi</a>
+      <a href="alfabe_ve_dil_atolyesi.html" class="nav-link">🌍 Alfabe, Dil &amp; Ses</a>
+      <a href="final_deneme_sinavi.html" class="nav-link gold-pill">✍️ 6 Final Provası (200 Soru)</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+          <button type="button" class="unit-pill active" data-filter="all" onclick="filterGroup('all', this)">Tümü (12)</button><button type="button" class="unit-pill final-pill" data-filter="final" onclick="filterGroup('final', this)">Final Çekirdek (4)</button><button type="button" class="unit-pill" data-filter="vize" onclick="filterGroup('vize', this)">Vize &amp; Tüm Dönem (8)</button>
+        </div>
+        <input type="text" id="topicSearch" class="search-input" placeholder="Konu, işaret, alfabe, eser veya yazar ara..." oninput="searchContent()">
+      </div>
+      <div class="toolbar-row">
+        <span style="font-size:0.82rem; font-weight:700; color:var(--text-secondary);">Hızlı Geçiş:</span>
+        <div class="jump-bar"><a class="jump-chip final" href="#u1" onclick="jumpToUnit('u1'); return false;">U1</a><a class="jump-chip final" href="#u2" onclick="jumpToUnit('u2'); return false;">U2</a><a class="jump-chip final" href="#u3" onclick="jumpToUnit('u3'); return false;">U3</a><a class="jump-chip final" href="#u4" onclick="jumpToUnit('u4'); return false;">U4</a><a class="jump-chip vize" href="#u5" onclick="jumpToUnit('u5'); return false;">U5</a><a class="jump-chip vize" href="#u6" onclick="jumpToUnit('u6'); return false;">U6</a><a class="jump-chip vize" href="#u7" onclick="jumpToUnit('u7'); return false;">U7</a><a class="jump-chip vize" href="#u8" onclick="jumpToUnit('u8'); return false;">U8</a><a class="jump-chip vize" href="#u9" onclick="jumpToUnit('u9'); return false;">U9</a><a class="jump-chip vize" href="#u10" onclick="jumpToUnit('u10'); return false;">U10</a><a class="jump-chip vize" href="#u11" onclick="jumpToUnit('u11'); return false;">U11</a><a class="jump-chip vize" href="#u12" onclick="jumpToUnit('u12'); return false;">U12</a></div>
+      </div>
+    </div>
+
+    
+    <section class="unit-section" id="u1" data-group="final">
+      <div class="unit-header final">
+        <div>
+          <span class="unit-title">Ünite 1 — Noktalama İşaretleri I (Nokta–Ünlem)</span>
+          <span class="unit-badge">Final Çekirdek • Slayt 1–24</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u1" onchange="toggleUnitDone('u1', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        
+<div class="topic-group">
+  <div class="topic-title">Noktalama İşaretlerinin Amacı ve Boşluk Kuralı (Slayt 2)</div>
+  <p class="topic-text">
+    Duygu ve düşünceleri daha açık ifade etmek, cümlenin yapısını ve duraklama noktalarını belirlemek, okumayı ve anlamayı kolaylaştırmak, sözün vurgu ve ton gibi özelliklerini belirtmek üzere noktalama işaretleri kullanılır.
+  </p>
+  <div class="callout-box callout-blue">
+    <div class="callout-title">📌 Temel Yazım ve Boşluk Kuralı</div>
+    Nokta, virgül, noktalı virgül, iki nokta, üç nokta, soru, ünlem, tırnak, ayraç ve kesme işaretleri ait oldukları kelimelere <strong>bitişik</strong> olarak yazılır ve <strong>kesme işareti dışındaki</strong> işaretlerden sonra <strong>bir harf boşluğu</strong> ara verilir.
+  </div>
+</div>
+
+<div class="topic-group">
+  <div class="topic-title">1. Nokta ( . ) — 11 Temel Görev (Slayt 3–5)</div>
+  <ul class="academic-list">
+    <li><strong>1. Cümlenin sonuna konur:</strong> <em>Türk Dil Kurumu, 1932 yılında kurulmuştur.</em> / <em>Saatler geçtikçe yollara daha mahzun bir ıssızlık çöküyordu. (Reşat Nuri Güntekin)</em></li>
+    <li><strong>2. Bazı kısaltmaların sonuna konur:</strong> <em>Alb.</em> (albay), <em>Dr.</em> (doktor), <em>Yrd. Doç.</em>, <em>Prof.</em>, <em>Cad.</em>, <em>Sok.</em>, <em>s.</em> (sayfa), <em>sf.</em> (sıfat), <em>vb.</em>, <em>Alm.</em>, <em>Ar.</em>, <em>İng.</em></li>
+    <li><strong>3. Sayılardan sonra sıra bildirmek için konur:</strong> <em>3.</em> (üçüncü), <em>15.</em> (on beşinci); <em>II. Mehmet, XIV. Louis, XV. yüzyıl; 2. Cadde, 20. Sokak, 4. Levent.</em></li>
+    <li><strong>4. Arka arkaya sıralanan virgüllü veya çizgili rakamlarda yalnızca sonuncusundan sonra konur:</strong> <em>3, 4 ve 7. maddeler; XII – XIV. yüzyıllar arasında.</em></li>
+    <li><strong>5. Bir yazının maddelerini gösteren rakam veya harflerden sonra konur:</strong> <em>I., II., 1., 2., A., B., a., b.</em></li>
+    <li><strong>6. Tarihlerin yazılışında gün, ay ve yılı ayıran sayılar arasına konur:</strong> <em>29.5.1453, 29.X.1923.</em></li>
+    <li><strong>7. Saat ve dakika gösteren sayıları birbirinden ayırmak için konur:</strong> <em>Tren 09.15’te kalktı. Toplantı 13.00’te başladı. Tören 17.30’da… (Tarık Buğra)</em></li>
+    <li><strong>8. Kitap, dergi vb.nin künyelerinin sonuna konur:</strong> <em>Agâh Sırrı Levend, Türk Dilinde Gelişme ve Sadeleşme Evreleri, TDK Yayınları, Ankara, 1960.</em></li>
+    <li><strong>9. Dört ve dörtten çok rakamlı sayılarda sondan üçlü gruplamada kullanılır:</strong> <em>1.000, 326.197, 49.750.812.</em></li>
+    <li><strong>10. Genel ağ adreslerinde kullanılır:</strong> <em>http://tdk.gov.tr</em></li>
+    <li><strong>11. Matematikte çarpma işareti yerine kullanılır:</strong> <em>4.5=20, 12.6=72.</em></li>
+  </ul>
+  <div class="callout-box callout-red">
+    <div class="callout-title">⚠️ Kırmızı Uyarı — Tarihte Ay Adı &amp; Saat Tuzağı</div>
+    • Tarihlerde ay adları <strong>yazıyla</strong> yazılırsa ay adlarından önce ve sonra nokta kullanılmaz: <em>29 Mayıs 1453, 29 Ekim 1923.</em><br>
+    • Saatlerde dijital ekran alışkanlığıyla iki nokta (<code>09:15</code>) değil, <strong>tek nokta</strong> (<code>09.15’te</code>, <code>13.00’te</code>) kullanılır!
+  </div>
+</div>
+
+<div class="topic-group">
+  <div class="topic-title">2. Virgül ( , ) — 16 Görev ve 5 Kırmızı Uyarı (Slayt 6–14)</div>
+  <ul class="academic-list">
+    <li><strong>1. Eş görevli kelime ve kelime gruplarının arasına:</strong> <em>Fırtınadan, soğuktan, karanlıktan…</em> / <em>Sessiz dereler, solgun ağaçlar, sarı güller</em> / <em>titreşerek, haykırarak…</em> / <em>Köyde kim çaresiz kalırsa, kimin işi bozulursa…</em></li>
+    <li><strong>2. Sıralı cümleleri ayırmak için:</strong> <em>Umduk, bekledik, düşündük. (Yakup Kadri Karaosmanoğlu)</em></li>
+    <li><strong>3. Uzun cümlede yüklemden uzak düşmüş özneyi belirtmek için:</strong> <em>Saniye Hanımefendi, merdivenlerde oğlunun ayak seslerini duyar duymaz…</em></li>
+    <li><strong>4. Ara sözleri veya ara cümleleri ayırmak için (başına ve sonuna):</strong> <em>Zemin bu kadar koyu bir kırmızıya dönüşünce, bir an için de olsa, belirginliğini yitiriverdi sivilceleri. (Elif Şafak)</em> / <em>Şimdi, efendiler, müsaade buyurursanız… (Atatürk)</em></li>
+    <li><strong>5. Anlama güç kazandırmak için tekrarlanan kelimeler arasına:</strong> <em>Akşam, yine akşam, yine akşam… (Ahmet Haşim)</em></li>
+    <li><strong>6. Tırnak içinde olmayan alıntı cümlelerinden sonra:</strong> <em>Adana’ya yarın gideceğim, dedi.</em> / <em>Aç karnına sigara içmekle hiç de iyi etmiyorsun, dedi. (Necati Cumalı)</em></li>
+    <li><strong>7. Konuşma çizgisinden sonraki alıntı cümlesinin bitimine:</strong> <em>– Bu akşam Datça’ya gidiyor musunuz, diye sordu.</em></li>
+    <li><strong>8. Edebî eserlerde konuşma bölümünden önceki ifadenin sonuna:</strong> <em>Bahçe kapısını açtı. Sermet Bey’e, / – Bu anahtar köşkü de açar, dedi. (Ömer Seyfettin)</em></li>
+    <li><strong>9. Ret, kabul ve teşvik bildiren sözlerden sonra:</strong> <em>hayır, yok, evet, peki, pekâlâ, tamam, olur, hayhay, başüstüne, öyle, haydi, elbette</em> → <em>Peki, gideriz. Olur, ben de size katılırım.</em></li>
+    <li><strong>10. Anlam karışıklığını önlemek için:</strong> <em>Bu, tek gözlü, genç fakat ihtiyar görünen bir adamcağızdır.</em> / <em>Bu gece, eğlenceleri içlerine sinmedi.</em></li>
+    <li><strong>11. Hitap sözlerinden sonra:</strong> <em>Efendiler, bilirsiniz ki…</em> / <em>Sayın Başkan,</em> / <em>Sevgili Kardeşim,</em></li>
+    <li><strong>12. Sayılarda kesirleri ayırmak için:</strong> <em>38,6; 0,45.</em></li>
+    <li><strong>13. Metin içinde art arda gelen zarf-fiil eki almış kelimelerden sonra:</strong> <em>Ancak yemekte bir karara varıp, arkadaşına dikkatli dikkatli bakarak konuştu.</em></li>
+    <li><strong>14. Özne olarak kullanılan bu, şu, o zamirlerinden sonra:</strong> <em>Bu, benim gibi yazarlar için hiç kolay olmaz.</em> / <em>O, eski defterleri çoktan kapatmış…</em></li>
+    <li><strong>15. Kitap, dergi künyelerinde maddeler arasına:</strong> <em>Falih Rıfkı ATAY, Tuna Kıyıları, Remzi Kitabevi, İstanbul, 1938.</em></li>
+    <li><strong>16. Yazarın soyadı önce yazılmışsa soyadından sonra:</strong> <em>ERGİN, Muharrem, Dede Korkut Kitabı, Ankara, 1958.</em></li>
+  </ul>
+  <div class="callout-box callout-red">
+    <div class="callout-title">🚫 Virgülün 5 Kırmızı Yasağı (Sınavların En Çok Gelen Tuzağı)</div>
+    <strong>1. Tek zarf-fiil yasağı:</strong> Metin içinde tek başına zarf-fiil eki almış kelimelerden sonra virgül <u>konmaz</u>: <em>Cumaları bahçede buluştukça kıza…</em>, <em>kaçıp da</em>, <em>Meydanlığa varmadan baktı.</em><br>
+    <strong>2. Bağlaç yasağı:</strong> <em>ve, veya, yahut, ya … ya</em> bağlaçlarından önce de sonra da virgül <u>konmaz</u>.<br>
+    <strong>3. Tekrarlı bağlaç yasağı:</strong> <em>hem…hem, ya…ya, gerek…gerek, ister…ister, ne…ne, de…de</em> bağlaçlarından önce ve sonra virgül <u>konmaz</u>.<br>
+    <strong>4. da / de bağlacı yasağı:</strong> Pekiştirme ve bağlama görevindeki <em>da / de</em> bağlacından sonra virgül <u>konmaz</u>.<br>
+    <strong>5. -ınca anlamlı mı/mi ve şart eki yasağı:</strong> <em>Ben aç yattım mı kötü rüyalar görürüm.</em> / <em>Aklın yatarsa anlatıver millete.</em> — virgül <u>konmaz</u>!
+  </div>
+</div>
+
+<div class="topic-group">
+  <div class="topic-title">3. Noktalı Virgül ( ; ) ve 4. İki Nokta ( : ) (Slayt 15–18)</div>
+  <table class="mini-table">
+    <thead><tr><th style="width:170px;">İşaret</th><th>Slaytlardaki Görevler</th><th>Asıl Örnekler</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Noktalı Virgül ( ; )</strong><br>(3 görev)</td>
+        <td>1. Virgüllerle ayrılmış tür veya takımları ayırır.<br>2. Ögeleri arasında virgül bulunan sıralı cümleleri ayırır.<br>3. İkiden fazla virgüllü eş değer öge olan cümlede özneden sonra konabilir.</td>
+        <td><em>Erkek çocuklara Doğan, Tuğrul, Aslan, Orhan; kız çocuklara ise İnci, Çiçek, Gönül, Yonca…</em><br><em>At ölür, meydan kalır; yiğit ölür, şan kalır.</em><br><em>Yeni usul şiirimiz; zevksiz, köksüz, acemice görünüyordu.</em></td>
+      </tr>
+      <tr>
+        <td><strong>İki Nokta ( : )</strong><br>(7 görev)</td>
+        <td>1. Örnek verilecek cümlenin sonu.<br>2. Açıklama yapılacak cümlenin sonu.<br>3. <strong>Ses bilgisinde uzun ünlü.</strong><br>4. Karşılıklı konuşmada kişi adından sonra.<br>5. Edebî eserlerde konuşmadan önceki ifade.<br>6. Genel ağ adresleri (<code>http://tdk.gov.tr</code>).<br>7. Matematikte bölme (<code>56:8=7</code>).</td>
+        <td><em>Millî Edebiyat… sıralayalım: Ömer Seyfettin, Halide Edip…</em><br><em>Kendimi takdim edeyim: Meclis kâtiplerindenim.</em><br><em>a:ile, ka:til, usu:le, i:cat</em><br><em>Bilge Kağan: Türklerim, işitin!</em><br><em>Ziraatçı sayar: – Yulaf, pancar…</em></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="topic-group">
+  <div class="topic-title">5. Üç Nokta ( … ), 6. Soru İşareti ( ? ) ve 7. Ünlem ( ! ) (Slayt 19–24)</div>
+  <ul class="academic-list">
+    <li><strong>Üç Nokta ( … ) — 6 Görev:</strong> (1) Tamamlanmamış cümle sonu. (2) Kaba sayılan veya gizlenen kelime/bölüm (<em>b…tan</em>, <em>Arabacı B…’a</em>). (3) Alıntılarda baş/orta/sonda alınmayan kısımlar. (4) Sözün okuyucunun hayal dünyasına bırakılması. (5) Ünlem/seslenmede pekiştirme (<em>Koca Ali… Koca Ali, be!..</em>). (6) Karşılıklı konuşmada eksik/yetersiz cevaplar (<em>— Ali… — Hangi Ali? — …</em>).</li>
+    <li><strong>Üç Nokta Uyarıları:</strong> Ünlem ve soru işaretinden sonra üç nokta yerine <strong>iki nokta yeterlidir</strong> (<em>Gök ekini biçer gibi!..</em>, <em>Nasıl da akşam oldu?..</em>). Bunun dışında üç nokta yerine iki veya daha çok nokta <u>kullanılmaz</u>.</li>
+    <li><strong>Soru İşareti ( ? ) — 3 Görev + 2 Uyarı:</strong> (1) Soru eki veya sözü içeren cümle sonu. (2) Soru eki/sözü olmadan soru bildiren cümle sonu (<em>— Adınız?</em>). (3) Bilinmeyen, kesin olmayan, şüpheli yer/tarih (<em>1496 (?)</em>, <em>üç saatte (?) gitmiş</em>).</li>
+    <li><strong>Soru İşareti Uyarıları:</strong> <em>mı/mi</em> alan yan cümle zarf tümleciyse soru işareti <u>konmaz</u> (<em>Akşam oldu mu sürüler döner. Hava karardı mı eve gideriz.</em>). Sıralı/bağlı sorularda <code>?</code> <strong>en sona</strong> konur (<em>Üsküdar’dan mı, Hisar’dan mı, Kavaklardan mı?</em>).</li>
+    <li><strong>Ünlem İşareti ( ! ) — 2 Görev:</strong> (1) Sevinç, kıvanç, acı, korku, şaşma cümleleri (<em>Ne mutlu Türk’üm diyene!</em>). (2) Seslenme, hitap, uyarı (<em>Ordular! İlk hedefiniz Akdeniz’dir, ileri!</em>, <em>Dur, yolcu!</em>).</li>
+  </ul>
+</div>
+
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 1 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u1-q1">
+<div class="mini-q-title">1. Saat ve dakika gösteren sayılar arasına hangi noktalama işareti konur?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u1-q1', 'Noktalama Slayt 5: Saat ve dakika arasına nokta konur (09.15’te, 13.00’te).')">A) İki nokta (09:15’te)</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u1-q1', 'Noktalama Slayt 5: Saat ve dakika arasına nokta konur (09.15’te, 13.00’te).')">B) Nokta (09.15’te)</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u1-q1', 'Noktalama Slayt 5: Saat ve dakika arasına nokta konur (09.15’te, 13.00’te).')">C) Virgül (09,15’te)</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u1-q1', 'Noktalama Slayt 5: Saat ve dakika arasına nokta konur (09.15’te, 13.00’te).')">D) Kısa çizgi (09-15’te)</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u1-q2">
+<div class="mini-q-title">2. Aşağıdaki cümlelerden hangisinde virgül kullanımı doğrudur?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u1-q2', 'Slayt 10–11: Tek zarf-fiilden sonra virgül konmaz; art arda gelen zarf-fiillerden sonra konur.')">A) Okula giderken, arkadaşıyla karşılaştı.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u1-q2', 'Slayt 10–11: Tek zarf-fiilden sonra virgül konmaz; art arda gelen zarf-fiillerden sonra konur.')">B) Lisanımız da, kafamız da düzelecektir.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u1-q2', 'Slayt 10–11: Tek zarf-fiilden sonra virgül konmaz; art arda gelen zarf-fiillerden sonra konur.')">C) Aklın yatarsa, hemen anlatıver.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u1-q2', 'Slayt 10–11: Tek zarf-fiilden sonra virgül konmaz; art arda gelen zarf-fiillerden sonra konur.')">D) Karara varıp, dikkatli bakarak konuştu.</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u1-q3">
+<div class="mini-q-title">3. Soru ifadesi taşıyan sıralı cümlelerde soru işareti nereye konur?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u1-q3', 'Slayt 23 UYARI: Üsküdar’dan mı, Hisar’dan mı, Kavaklardan mı? örneğindeki gibi en sona konur.')">A) Her yargıdan sonra ayrı konur.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u1-q3', 'Slayt 23 UYARI: Üsküdar’dan mı, Hisar’dan mı, Kavaklardan mı? örneğindeki gibi en sona konur.')">B) Yalnız ilk sorunun sonuna konur.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u1-q3', 'Slayt 23 UYARI: Üsküdar’dan mı, Hisar’dan mı, Kavaklardan mı? örneğindeki gibi en sona konur.')">C) Sıralı cümlenin en sonuna konur.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u1-q3', 'Slayt 23 UYARI: Üsküdar’dan mı, Hisar’dan mı, Kavaklardan mı? örneğindeki gibi en sona konur.')">D) Hiçbirine soru işareti konmaz.</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+    <section class="unit-section" id="u2" data-group="final">
+      <div class="unit-header final">
+        <div>
+          <span class="unit-title">Ünite 2 — Noktalama İşaretleri II (Çizgiler–Kesme)</span>
+          <span class="unit-badge">Final Çekirdek • Slayt 25–41</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u2" onchange="toggleUnitDone('u2', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        
+<div class="topic-group">
+  <div class="topic-title">8. Kısa Çizgi ( – ) — 9 Görev ve Uyarı (Slayt 25–27)</div>
+  <ul class="academic-list">
+    <li><strong>1.</strong> Satıra sığmayan kelimeler bölünürken satır sonuna konur.</li>
+    <li><strong>2. Ara söz ve ara cümleleri ayırmak için başına ve sonuna konur, <u>bitişik</u> yazılır:</strong> <em>Küçük bir sürü -dört inekle birkaç koyun- köye giren geniş yolun ağzında durmuştu.</em></li>
+    <li><strong>3.</strong> Kelimelerin kökleri, gövdeleri ve eklerini ayırmak için: <em>al-ış, dur-ak, gör-gü-süz-lük.</em></li>
+    <li><strong>4.</strong> Fiil kök ve gövdelerini göstermek için: <em>al-, dur-, gör-, başar-, okut-, yazdır-.</em></li>
+    <li><strong>5.</strong> <strong>İsim yapma eklerinin başına</strong> (<em>-ak, -den, -ış, -lık</em>), <strong>fiil yapma eklerinin hem başına hem sonuna</strong> (<em>-ımsa-, -la-, -tır-</em>) konur.</li>
+    <li><strong>6.</strong> Heceleri göstermek için: <em>a-raş-tır-ma, bi-le-zik, prog-ram.</em></li>
+    <li><strong>7.</strong> <em>Arasında, ve, ile, ila, …-den …-e</em> anlamlarıyla: <em>Aydın-İzmir yolu, Türk-Alman ilişkileri, Ural-Altay dil grubu, 09.30-10.30, 1914-1918 Birinci Dünya Savaşı, Türkçe-Fransızca Sözlük.</em></li>
+    <li><strong>8.</strong> Matematikte çıkarma işareti: <em>50-20=30.</em></li>
+    <li><strong>9.</strong> Sıfırdan küçük değerlerde: <em>-2 °C.</em></li>
+  </ul>
+  <div class="callout-box callout-red">
+    <div class="callout-title">⚠️ Kısa Çizgi Uyarısı (Slayt 27)</div>
+    Cümle içinde <strong>sayı adlarının yinelenmesinde</strong> araya kısa çizgi <u>konmaz</u>: <em>On on beş yıl. Üç beş kişi geldi.</em>
+  </div>
+</div>
+
+<div class="topic-group">
+  <div class="topic-title">9. Uzun Çizgi ( — ), 10. Eğik Çizgi ( / ) ve 11. Ters Eğik Çizgi ( \ ) (Slayt 27–29)</div>
+  <ul class="academic-list">
+    <li><strong>Uzun Çizgi ( — ) — Konuşma Çizgisi:</strong> Satır başına alınan konuşmalarda kullanılır. Oyunlarda konuşanın adından sonra da konabilir: <em>Sıtkı Bey — Kaleyi kurtarmak için daha güzel bir çare var.</em></li>
+    <li><strong>Eğik Çizgi ( / ) — 7 Görev:</strong> (1) Yan yana yazılan dizeler arasında (<em>Korkma! … al sancak / Sönmeden…</em>). (2) Adreste apartman-daire ve semt-şehir arasında (<em>Altay Sokağı No.: 21/6 Kurtuluş / ANKARA</em>). (3) Tarihlerde (<em>18/11/1969, 15/IX/1994</em>). (4) Eklerin farklı biçimlerinde (<em>-a /-e, -lık /-lik, -madan /-meden</em>). (5) Genel ağ adreslerinde (<em>http://tdk.gov.tr</em>). (6) Bölme işareti (<em>70/2=35</em>). (7) Birimler arası orantıda <strong>boşluksuz</strong>: <em>g/sn</em> (gram/saniye).</li>
+    <li><strong>Ters Eğik Çizgi ( \ ):</strong> Bilişimde art arda dizinleri ayırt etmek için: <em>C:\Belgelerim\Türk İşaret Dili\Kitapçık.indd</em></li>
+  </ul>
+</div>
+
+<div class="topic-group">
+  <div class="topic-title">12. Tırnak ( “ ” ), 13. Tek Tırnak ( ‘ ’ ) ve 14. Denden ( “ ) (Slayt 30–33)</div>
+  <ul class="academic-list">
+    <li><strong>Tırnak İşareti ( “ ” ):</strong> (1) Doğrudan alıntılanan sözler tırnak içine alınır. (2) Özel vurgulanmak istenen sözler (<em>“barış taarruzu”</em>). (3) Eser, yazı adları ve bölüm başlıkları (<em>“Kendi Gök Kubbemiz”</em>, <em>“Yazım Kuralları”</em>). (4) Bilimsel künyelerde makale adları.</li>
+    <li><strong>Tırnak Uyarıları:</strong> Alıntının sonundaki noktalama işareti <strong>tırnak içinde kalır</strong> (<em>“İzmir üzerine dünyada bir şehir daha yoktur!” diyorlar.</em>). Özel sözler ve kitap/dergi adları tırnak yerine <strong>eğik yazı</strong> ile de verilebilir. <strong>Tırnak içine alınan sözden sonra gelen ekleri ayırmak için kesme işareti <u>kullanılmaz</u></strong> (<em>Elif Şafak’ın “Bit Palas”ını okudunuz mu?</em>).</li>
+    <li><strong>Tek Tırnak ( ‘ ’ ):</strong> Tırnak içindeki cümlede yeniden tırnağa alınacak söz için: <em>“Şiirler içinde ‘Han Duvarları’ gibisi var mı?”</em></li>
+    <li><strong>Denden İşareti ( “ ):</strong> Çizelgede alt alta gelen aynı sözlerin tekrar yazılmasını önler: <em>a. Etken fiil / b. Edilgen “ / c. Dönüşlü “</em>.</li>
+  </ul>
+</div>
+
+<div class="topic-group">
+  <div class="topic-title">15. Yay Ayraç ( ) ve 16. Köşeli Ayraç ( [ ] ) (Slayt 33–36)</div>
+  <ul class="academic-list">
+    <li><strong>Yay Ayraç ( ) — 8 Görev:</strong> (1) Ek bilgi (yargı bildiriyorsa uygun noktalama içinde kalır). (2) <strong>Özel veya cins isme ait ek ayraçtan önce yazılır:</strong> <em>Yunus Emre’nin (1240?-1320)…</em>, <em>İmek fiilinin (ek fiil) geniş zamanı…</em> (3) Tiyatro/senaryoda hareket-durum açıklaması. (4) Alıntı künyesi (<em>Zülfikar 1991: 45</em>). (5) Alınmayan yerde üç nokta. (6) Alay, kinaye, küçümseme için <code>(!)</code>: <em>Adam, akıllı (!) olduğunu söylüyor.</em> (7) Şüpheli/kesin olmayan bilgi için <code>(?)</code>: <em>1496 (?)</em>. (8) Madde işaretlerinde kapama ayracı: <em>I) 1) A) a)</em>.</li>
+    <li><strong>Köşeli Ayraç ( [ ] ) — 3 Görev:</strong> (1) Ayraç içinde ayraç gerektiğinde dıştaki ayraç: <em>Halikarnas Balıkçısı [Cevat Şakir Kabaağaçlı (1886-1973)]</em>. (2) Çeviri ve alıntıda çalışmayı yapanın eklediği sözler: <em>fark[ın], çık[tığını]</em>. (3) Künye ayrıntıları: <em>Reşat Nuri [Güntekin]</em>, <em>Server Bedi [Peyami Safa]</em>.</li>
+  </ul>
+</div>
+
+<div class="topic-group">
+  <div class="topic-title">17. Kesme İşareti ( ’ ) — 7 Görev ve 5 Kırmızı Uyarı (Slayt 37–41)</div>
+  <ul class="academic-list">
+    <li><strong>1. Özel adlara getirilen iyelik, durum ve bildirme ekleri:</strong> <em>Kurtuluş Savaşı’nı, Atatürk’üm, Türkiye’mizin, Resmî Gazete’de, Eski Çağ’ın, Yükselme Dönemi’nin, Batı’da, 1919 senesi Mayıs’ının.</em> Yer adlarında kısaltmalı söyleyişte: <em>Hisar’dan, Boğaz’dan.</em> Belli bir kanun/tüzük/yönetmelik kastedildiğinde: <em>Bu Kanun’un 17. maddesi, Yönetmelik’in 2’nci maddesi.</em> <strong>İstisna:</strong> <em>Avrupa Birliği’ne üye ülkeler…</em></li>
+    <li><strong>2. Kişi adından sonraki saygı ve unvan sözleri:</strong> <em>Nihat Bey’e, Ayşe Hanım’dan, Enver Paşa’ya, Türk Dil Kurumu Başkanı’na.</em></li>
+    <li><strong>3. Kısaltmalara gelen ekler:</strong> <em>TBMM’nin, TDK’nin, BM’de, ABD’de, TV’ye.</em></li>
+    <li><strong>4. Sayılara gelen ekler:</strong> <em>1985’te, 8’inci madde, 2’nci kat, 7,65’lik, 657’yle.</em></li>
+    <li><strong>5. Belirli tarih bildiren ay ve gün adları:</strong> <em>17 Aralık’a kadar, 12 Temmuz 2010 Pazartesi’nin…</em></li>
+    <li><strong>6. Ölçü ve söyleyiş gereği ses düşmesi:</strong> <em>Düştü m’ola, n’eyleyim (Karacaoğlan), Dostum ne’n var?</em></li>
+    <li><strong>7. Ek veya harften sonraki ekler:</strong> <em>a’dan z’ye kadar, -lık’la yapılmış sözler.</em></li>
+  </ul>
+  <div class="callout-box callout-red">
+    <div class="callout-title">🚫 Kesme İşaretinin 5 Kırmızı Yasağı &amp; Uyarısı (Slayt 38–40)</div>
+    <strong>1. 3. teklik iyelik uyarısı:</strong> Sonunda 3. teklik iyelik eki olan özel ada başka bir iyelik eki gelirse kesme <u>konmaz</u>: <em>Boğaz Köprümüzün güzelliği, Amik Ovamızın bitki örtüsü, Kuşadamızdaki liman.</em><br>
+    <strong>2. Kurum, kuruluş, kurul, birleşim, oturum, iş yeri yasağı:</strong> Kesme <u>konmaz</u>: <em>Türkiye Büyük Millet Meclisine, Türk Dil Kurumundan, Bakanlar Kurulunun, 112’nci Birleşiminin 2’nci Oturumunda, Mavi Köşe Bakkaliyesinden.</em> (<em>Başbakanlığa, Rektörlüğe</em> yazımlarında yumuşama olur.)<br>
+    <strong>3. Yapım ve çokluk eki yasağı:</strong> Özel ada gelen yapım eki, çokluk eki ve sonrasındaki ekler kesmeyle <u>ayrılmaz</u>: <em>Türklük, Türkçe, Türkçenin, Müslümanlıkta, Konyalı, Ahmetler, Yakup Kadriler, Atatürkçülüğün.</em><br>
+    <strong>4. p, ç, t, k özel ad uyarısı:</strong> Yazıda sert ve kesmeli yazılır (<em>Ahmet’i, Halit’i, Şahap’ı, Bosna-Hersek’i, Sinop’u, Tokat’ı, Zonguldak’ı</em>), söyleyişte yumuşatılarak okunur.<br>
+    <strong>5. “o” zamiri uyarısı:</strong> Özel ad yerine kullanılan “o” zamiri cümle içinde büyük harfle yazılmaz ve eki kesmeyle ayrılmaz.
+  </div>
+</div>
+
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 2 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u2-q1">
+<div class="mini-q-title">1. Aşağıdaki cümlelerin hangisinde kesme işareti yanlış kullanılmıştır?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u2-q1', 'Slayt 38–39: Kurum ve kuruluş adlarına gelen ekler kesmeyle ayrılmaz (Türk Dil Kurumundan).')">A) Avrupa Birliği’ne üye ülkeler toplandı.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u2-q1', 'Slayt 38–39: Kurum ve kuruluş adlarına gelen ekler kesmeyle ayrılmaz (Türk Dil Kurumundan).')">B) Türk Dil Kurumu’ndan açıklama geldi.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u2-q1', 'Slayt 38–39: Kurum ve kuruluş adlarına gelen ekler kesmeyle ayrılmaz (Türk Dil Kurumundan).')">C) Bu Kanun’un 17. maddesi değiştirildi.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u2-q1', 'Slayt 38–39: Kurum ve kuruluş adlarına gelen ekler kesmeyle ayrılmaz (Türk Dil Kurumundan).')">D) Başvurular 17 Aralık’a kadar sürer.</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u2-q2">
+<div class="mini-q-title">2. Tırnak içine alınan eser adlarından sonra ek gelirken doğru yazım hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u2-q2', 'Slayt 32 UYARI: Tırnak içine alınan sözden sonra gelen ek için ayrıca kesme konmaz.')">A) “Bit Palas”ını okudunuz mu?</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u2-q2', 'Slayt 32 UYARI: Tırnak içine alınan sözden sonra gelen ek için ayrıca kesme konmaz.')">B) “Bit Palas”’ını okudunuz mu?</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u2-q2', 'Slayt 32 UYARI: Tırnak içine alınan sözden sonra gelen ek için ayrıca kesme konmaz.')">C) ‘Bit Palas’ını okudunuz mu?</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u2-q2', 'Slayt 32 UYARI: Tırnak içine alınan sözden sonra gelen ek için ayrıca kesme konmaz.')">D) “Bit Palas”-ını okudunuz mu?</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u2-q3">
+<div class="mini-q-title">3. Özel veya cins isme ait ek yay ayraçla birlikte nasıl yazılır?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u2-q3', 'Slayt 34: Özel veya cins isme ait ek, yay ayraçtan önce yazılır.')">A) Yunus Emre (1240?-1320)’nin</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u2-q3', 'Slayt 34: Özel veya cins isme ait ek, yay ayraçtan önce yazılır.')">B) Yunus Emre (1240?-1320)nin</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u2-q3', 'Slayt 34: Özel veya cins isme ait ek, yay ayraçtan önce yazılır.')">C) Yunus Emre’nin (1240?-1320)…</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u2-q3', 'Slayt 34: Özel veya cins isme ait ek, yay ayraçtan önce yazılır.')">D) Yunus Emre [1240?-1320]’nin</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+    <section class="unit-section" id="u3" data-group="final">
+      <div class="unit-header final">
+        <div>
+          <span class="unit-title">Ünite 3 — Tarihten Günümüze 13 Alfabe ve Nedenleri</span>
+          <span class="unit-badge">Final Çekirdek • Slayt 1–15</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u3" onchange="toggleUnitDone('u3', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        
+<div class="topic-group">
+  <div class="topic-title">Yazının Doğuşu, Damgalar ve Alfabe Değiştirme Sebepleri (Slayt 2–4)</div>
+  <p class="topic-text">
+    Türk tarihinde söz öncelikle kaya resimlerine çizgi ve şekillerle kaydedilmiştir. Örneğin kayalara çizilmiş <strong>“dağ keçisi”</strong> resmi binlerce yılda boy işareti olan <strong>damgalara</strong>, damgalar da <strong>harflere</strong> (Köktürk harfleri / Runik yazı) dönüşmüştür.
+  </p>
+  <ul class="academic-list">
+    <li><strong>Damgaların çift işlevi:</strong> Hem totemin ve koruyucu ruhların işareti olarak <strong>ilahî ve sihrî</strong> boyutta hem de mülkiyet nişanı olarak <strong>ticari ve iktisadi</strong> işlevlerde kullanılmıştır.</li>
+    <li><strong>Yazının kutsallığı:</strong> Eski Türklerde yazıyı ruhânîler ve seçkinler sınıfı öğrenip kullanmıştır. <strong>Hiyeroglif</strong> “kutsal yazı”, Batı’da Köktürk alfabesine verilen <strong>runik</strong> adı ise “esrarlı, mistik, esrarengiz” demektir.</li>
+    <li><strong>Alfabe değiştirme sebebi:</strong> Türkler geniş coğrafyaya yayılıp farklı kültür ve inançlarla etkileşime girdiği için <strong>tamamı dil dışı olan</strong> dinî, siyasi, sosyal, ekonomik, kültürel nedenlerle ve baskıyla 13 farklı alfabe kullanmıştır.</li>
+  </ul>
+</div>
+
+<div class="topic-group">
+  <div class="topic-title">Tarihten Günümüze 13 Alfabe (Slayt 5–15 — Tam Karşılaştırma Tablosu)</div>
+  <table class="mini-table">
+    <thead>
+      <tr>
+        <th style="width:120px;">Alfabe</th>
+        <th style="width:125px;">Yazım Yönü</th>
+        <th style="width:110px;">Dönem</th>
+        <th>Kullanıcı / Neden ve Sınav Anahtarı</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. Köktürk</strong></td><td>Yukarıdan aşağı, sağdan sola</td><td>687–692 → (1300 yıl)</td><td>İlk düzenli/resmî <strong>millî alfabe</strong> (damgalardan doğdu). Esik çanağı (MÖ 4–5. yy) çözümlenemediğinden en eski metin 6 satırlık <strong>Çoyr Yazıtı</strong>, en gelişmişi Orhun Yazıtları. Yalnız <em>Irk Bitig</em>’de kâğıda fırçayla yazıldı.</td></tr>
+      <tr><td><strong>2. Mani</strong></td><td>Sağdan sola</td><td>8–9. yy</td><td>İranlı Mani’nin (3. yy) iyilik-kötülük dinini <strong>Bögü Kağan</strong> döneminde kabul eden Uygurlar. <strong>İnanç etkisiyle kullanılan ilk alfabe.</strong></td></tr>
+      <tr><td><strong>3. Soğut</strong></td><td>Sağdan sola</td><td>8–11. yy</td><td>4–10. yy Orta Asya ortak iletişim dili; Soğutların ticari ve dinî üstünlüğüyle Uygurlar tarafından sınırlı kullanıldı.</td></tr>
+      <tr><td><strong>4. Uygur</strong></td><td>Sağdan sola</td><td>8–17. yy</td><td>Doğu Türkistan, Harezm, Altın Ordu’dan Osmanlı sarayına binlerce eser (din, hukuk, tıp, astroloji). <strong>İkinci millî alfabe</strong>; Kaşgarlı Mahmud <em>“Türk alfabesi”</em> dedi.</td></tr>
+      <tr><td><strong>5. Brahmi</strong></td><td>Soldan sağa</td><td>Eski Uygur</td><td>Kast sistemine dayalı Brahmanizm’i benimseyen Uygurların çok az kullandığı <strong>hece alfabesi</strong>.</td></tr>
+      <tr><td><strong>6. Tibet</strong></td><td>Soldan sağa</td><td>Eski Uygur</td><td>Tibetli Budist misyonerlerden öğrenilip sınırlı belgede kullanılan <strong>hece alfabesi</strong>.</td></tr>
+      <tr><td><strong>7. Süryani</strong></td><td>Sağdan sola</td><td>Eski Uygur</td><td>Âramî kolunun doğu Hristiyan topluluğu; Hristiyan Uygurlarca kullanıldı.</td></tr>
+      <tr><td><strong>8. İbrani (Asurî)</strong></td><td>Sağdan sola</td><td>16–18. yy</td><td>Museviliğin Karay mezhebine mensup <strong>Hazar Türkleri</strong> ile Litvanya, Polonya ve Kırım <strong>Karay Türkleri</strong> dinî eserlerde kullandı.</td></tr>
+      <tr><td><strong>9. Grek</strong></td><td>Soldan sola</td><td>Orta Çağ</td><td>Bizans’ın esir alıp sınırlara ücretli asker yerleştirdiği <strong>Hun, Avar, Peçenek, Uz ve Kuman</strong> grupları Hristiyanlaşınca kullandı.</td></tr>
+      <tr><td><strong>10. Ermeni</strong></td><td>Soldan sağa</td><td>Osmanlı / Modern</td><td><strong>Türkler tarafından kullanılmayan, ancak Türkçenin yazımı için kullanılan alfabe!</strong> Ukrayna, Polonya ve Osmanlı Ermenileri Türkçe pek çok eser verdi.</td></tr>
+      <tr><td><strong>11. Arap</strong></td><td>Sağdan sola</td><td>10–20. yy (+bugün)</td><td><strong>En uzun süre ve en yaygın</strong> kullanılan alfabe. Bugün İran/Irak Azerileri-Türkmenleri ile Doğu Türkistan Uygur/Kazakları kullanır. Kutsallık algısı <strong>Hurûfilik</strong> mezhebini doğurdu. Hat sanatı zirveye çıktı ama ünsüz sistemli olduğundan Türkçeye uymadı. İlk reform: <strong>Tanzimat</strong>. 1 Kasım 1928’de Latin’e geçildi.</td></tr>
+      <tr><td><strong>12. Kiril</strong></td><td>Soldan sola</td><td>1937/38 sonrası</td><td>9. yy’da <strong>Aziz Cyrill ve Methodius</strong>’un Grek alfabesinden oluşturduğu alfabe. Arap’tan sonra en geniş kullanım. <strong>Nikolay İlminsky</strong>’nin asimilasyonu ve <strong>1938 zorunlu kararı</strong>yla: 1939 Azeri/Tatar/Yakut/Hakas; 1940 Kazak/Kırgız/Başkurt/Karakalpak/Özbek; 1943 Tuva; 1957 Gagavuz. <strong>21 farklı yazı dili</strong> doğurdu. <strong>Zorla kabul ettirilmiş tek alfabe!</strong></td></tr>
+      <tr><td><strong>13. Latin</strong></td><td>Soldan sola</td><td>1920’ler →</td><td><strong>Dinî neden veya baskı olmadan kullanılan tek alfabe!</strong> Yabancılar 14. yy’da Türkçeyi Latin harfleriyle yazdı. Eski SSCB’de ilk <strong>Yakut (1917)</strong> ve <strong>Azerbaycan (1922)</strong>; 1928–1937 arası yaygın. 1991 sonrası Azerbaycan, Özbekistan, Türkmenistan, Kırım ve Tatar Türkleri Latin kararı aldı.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout-box callout-amber">
+    <div class="callout-title">🎙️ Slayt 15 — II. Abdülhamit’in Latin Alfabesi Değerlendirmesi</div>
+    <em>“Halkımızın okuma yazma bilmemesinde şaşılacak bir şey yoktur. Çünkü bizim yazımızın (Arap yazısı) sırlarına alışmak kolay değildir. Latin alfabesini almakla belki halkımızın işini kolaylaştırabiliriz.”</em>
+  </div>
+</div>
+
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 3 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u3-q1">
+<div class="mini-q-title">1. Türkçenin Köktürk harfleriyle yazılmış en eski çözümlenmiş metni hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u3-q1', 'Alfabeler Slayt 5: Çanak yazısı çözümlenemediğinden en eski metin 6 satırlık Çoyr Yazıtı kabul edilir.')">A) Esik Çanağı (MÖ 4. yy)</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u3-q1', 'Alfabeler Slayt 5: Çanak yazısı çözümlenemediğinden en eski metin 6 satırlık Çoyr Yazıtı kabul edilir.')">B) Çoyr Yazıtı (687–692)</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u3-q1', 'Alfabeler Slayt 5: Çanak yazısı çözümlenemediğinden en eski metin 6 satırlık Çoyr Yazıtı kabul edilir.')">C) Bugut Yazıtı (582 yılı)</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u3-q1', 'Alfabeler Slayt 5: Çanak yazısı çözümlenemediğinden en eski metin 6 satırlık Çoyr Yazıtı kabul edilir.')">D) Altun Yaruk eseri</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u3-q2">
+<div class="mini-q-title">2. Türkler tarafından kullanılmayıp Türkçenin yazımında kullanılan alfabe hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u3-q2', 'Alfabeler Slayt 9: Osmanlı ve Polonya/Ukrayna Ermenileri Türkçe eser bırakmıştır.')">A) Ermeni alfabesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u3-q2', 'Alfabeler Slayt 9: Osmanlı ve Polonya/Ukrayna Ermenileri Türkçe eser bırakmıştır.')">B) Süryani alfabesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u3-q2', 'Alfabeler Slayt 9: Osmanlı ve Polonya/Ukrayna Ermenileri Türkçe eser bırakmıştır.')">C) İbrani (Asurî) alfabesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u3-q2', 'Alfabeler Slayt 9: Osmanlı ve Polonya/Ukrayna Ermenileri Türkçe eser bırakmıştır.')">D) Grek alfabesi</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u3-q3">
+<div class="mini-q-title">3. Türklere zorla kabul ettirilmiş tek alfabe hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u3-q3', 'Alfabeler Slayt 12–13: 1938 kararıyla SSCB’de zorunlu tutulan tek alfabe Kiril’dir.')">A) Arap alfabesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u3-q3', 'Alfabeler Slayt 12–13: 1938 kararıyla SSCB’de zorunlu tutulan tek alfabe Kiril’dir.')">B) Mani alfabesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u3-q3', 'Alfabeler Slayt 12–13: 1938 kararıyla SSCB’de zorunlu tutulan tek alfabe Kiril’dir.')">C) Grek alfabesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u3-q3', 'Alfabeler Slayt 12–13: 1938 kararıyla SSCB’de zorunlu tutulan tek alfabe Kiril’dir.')">D) Kiril alfabesi</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+    <section class="unit-section" id="u4" data-group="final">
+      <div class="unit-header final">
+        <div>
+          <span class="unit-title">Ünite 4 — Dil Aileleri ve Yapı Bakımından Diller</span>
+          <span class="unit-badge">Final Çekirdek + Vize • Slayt 1–16</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u4" onchange="toggleUnitDone('u4', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        
+<div class="topic-group">
+  <div class="topic-title">A. Köken (Kaynak) Bakımından 5 Dil Ailesi (Slayt 2–10)</div>
+  <ul class="academic-list">
+    <li><strong>1. Hint-Avrupa Dil Ailesi:</strong> Dünyanın en büyük ailesidir; <strong>2,5 milyarı aşkın</strong> konuşuru vardır ve en çok konuşulan <strong>20 dilden 12’si</strong> bu ailedendir (İngilizce, İspanyolca, Hintçe, Portekizce, Bengalce, Rusça, Almanca, Fransızca, Marati, İtalyanca, Puncapca, Urduca).
+      <ul>
+        <li><em>Avrupa Kolu:</em> <strong>Germen</strong> (Almanca, Felemenkçe, İngilizce, İsveççe, Norveççe), <strong>Roman / Latin</strong> (Latince, Fransızca, İspanyolca, İtalyanca, Portekizce, Rumence), <strong>Slav</strong> (Rusça, Bulgarca, Sırpça, Hırvatça, Lehçe, Çekçe, Slovakça, Baltık dilleri) + <strong>Yunanca, Arnavutça, Keltçe, Litvanca, Hititçe</strong>.</li>
+        <li><em>Asya (Hint-İran) Kolu:</em> Sanskritçe ve bugünkü Hint dilleri (Hintçe, Urduca), Tarihî Avestçe, Farsça, Peştunca, Tacikçe, Ermenice.</li>
+      </ul>
+    </li>
+    <li><strong>2. Hami-Sami Dilleri:</strong> Orta Doğu ve Kuzey Afrika’da ~<strong>250 dil</strong>. <strong>Hami:</strong> Eski Mısır, Kuşi, Libya-Berber, Çad. <strong>Sami:</strong> Arapça, İbranice (Kenanca), Habeşçe, Akatça. Yaşayan en önemli ikisi <strong>Arapça ve İbranice</strong>dir.</li>
+    <li><strong>3. Bantu Dilleri:</strong> Orta ve Güney Afrika’da <strong>400’den fazla</strong> dil (Lingalaca, Lubaca, Kongoca, Swahili, Pölce, Susuca, Gurca, Akanca). “Bantu” birçok dilde <strong>“insan”</strong> demektir; tek bir aileden ziyade bölge adı olarak kullanılır.</li>
+    <li><strong>4. Çin-Tibet Dilleri:</strong> Doğu Asya’da ~<strong>300 dil</strong>: Çince, Tibetçe, Dzongka, Birmanca, Vietnamca, Kmerce.</li>
+    <li><strong>5. Ural-Altay Dilleri:</strong> İki kolun akrabalığı öteden beri tartışmalıdır; zamanla bağlar çok zayıflamıştır. <strong>Ural:</strong> Fin-Ugor (Fince, Macarca, Ugorca, Permce, Estonca) ve Samoyed. <strong>Altay:</strong> Türkçe, Moğolca, Mançu-Tunguz, Japonca, Korece.</li>
+  </ul>
+  <div class="callout-box callout-blue">
+    <div class="callout-title">🗺️ Dünya Dilleri Haritası Notu (Slayt 9)</div>
+    Günümüzde <strong>Amerika</strong> kıtasında daha çok Hint-Avrupa dilleri; <strong>Okyanusya</strong>’da (Avustralya ve Yeni Zelanda) ise daha çok İngilizce konuşulmaktadır.
+  </div>
+</div>
+
+<div class="topic-group">
+  <div class="topic-title">B. Yapı Bakımından 3 Dil Grubu (Slayt 11–14)</div>
+  <table class="mini-table">
+    <thead><tr><th style="width:170px;">Grup</th><th>Yapısal Özellikleri</th><th>Örnek Diller</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Tek Heceli</strong><br>(Ayrımlı / Yalınlayan)</td><td>Kelimeler tek heceli ve hep kök hâlindedir. <strong>Yapım ve çekim eki yoktur.</strong> Anlam söz diziminden ve zengin vurgu/tonlama sisteminden çıkar. Aynı kelime isim, sıfat, fiil olabilir.</td><td>Çince, Tibetçe, Vietnamca, bazı Himalaya/Afrika dilleri ve Avrupa’da <strong>Baskça</strong>.</td></tr>
+      <tr><td><strong>2. Eklemeli</strong><br>(Bitişken)</td><td>Kök değişmez; yeni kelimeler ve çekimler eklere dayanır. Türkçe <strong>sondan eklemeli</strong> en belirgin örnektir: <em>göz-le-m-ci, gel-ecek-ler-miş</em>.</td><td>Türkçe, Moğolca, Mançuca, Tunguzca, Macarca, Fince, Japonca, Korece.</td></tr>
+      <tr><td><strong>3. Çekimli</strong><br>(Bükümlü)</td><td><strong>Ön-ek, iç-ek, son-ek</strong> vardır. Kök çekim ve türetimde değişip kırılabilir. Sami dillerinde kökler ünsüz iskelettir (<em>k-t-b → kitap, kâtip, mektep, mektup</em>).</td><td>Hint-Avrupa dilleri (Almanca, Fransızca, İngilizce, Farsça, Hintçe) ve Sami dilleri (Arapça, İbranice).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="topic-group">
+  <div class="topic-title">C. Türkçenin Yer Aldığı Altay Dil Ailesinin 10 Özelliği (Slayt 15–16)</div>
+  <ul class="academic-list">
+    <li>1. Yapı bakımından <strong>eklemeli (sondan eklemeli)</strong> dillerdir; sözcük kökleri değişmez.</li>
+    <li>2. Sözcük türetme ve çekim <strong>son ekler</strong>le yapılır; eklerde çeşitlilik dikkat çekicidir.</li>
+    <li>3. Bazı ekler çekim eki olmalarına rağmen <strong>yapım eki olarak da</strong> kullanılır.</li>
+    <li>4. <strong>Gramatikal cinsiyet (erillik-dişillik) yoktur</strong> (Arapçadaki <em>memur-memure, kâtip-kâtibe, müdür-müdire</em> ayrımı bulunmaz).</li>
+    <li>5. Söz dizimi (tümce yapısı) aynıdır: Özne + Nesne + Yüklem (SOV).</li>
+    <li>6. Tamlamalarda <strong>tamlayan önce, tamlanan sonra</strong> gelir: <em>köyün yolu, kapı kolu, dar geçit</em>.</li>
+    <li>7. Sıfatlar isimden önce gelir ve <strong>sayı sıfatlarından sonra gelen isimler çoğul eki almaz</strong>: <em>son durak, kara kutu, yedi gün, kırk yıl</em>.</li>
+    <li>8. Ses, yapı ve söz dizisi benzerlikleri vardır; <strong>ünlü uyumu</strong> (kalınlık-incelik; düzlük-yuvarlaklık) bulunur.</li>
+    <li>9. <strong>Ünsüz uyumu</strong> (sertlik-yumuşaklık) ve genellikle <strong>soru eki</strong> vardır.</li>
+    <li>10. Türkçe ile Macarcada <strong>durum ekleri, çoğul ve iyelik eklerinden sonra</strong> gelir (<em>ev-ler-imiz-den</em>).</li>
+  </ul>
+</div>
+
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 4 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u4-q1">
+<div class="mini-q-title">1. Hint-Avrupa ailesinde en çok konuşulan ilk 20 dünya dilinden kaçı yer alır?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u4-q1', 'Dil Aileleri Slayt 3: Dünyada en çok konuşulan 20 dilden 12’si Hint-Avrupa ailesindendir.')">A) 8 dil</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u4-q1', 'Dil Aileleri Slayt 3: Dünyada en çok konuşulan 20 dilden 12’si Hint-Avrupa ailesindendir.')">B) 12 dil</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u4-q1', 'Dil Aileleri Slayt 3: Dünyada en çok konuşulan 20 dilden 12’si Hint-Avrupa ailesindendir.')">C) 15 dil</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u4-q1', 'Dil Aileleri Slayt 3: Dünyada en çok konuşulan 20 dilden 12’si Hint-Avrupa ailesindendir.')">D) 5 dil</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u4-q2">
+<div class="mini-q-title">2. Avrupa’da konuşulup tek heceli (ayrımlı) diller grubuna giren dil hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u4-q2', 'Dil Aileleri Slayt 12: Çince, Tibetçe, Vietnamca yanında Avrupa’da Baskça tek hecelidir.')">A) Fince</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u4-q2', 'Dil Aileleri Slayt 12: Çince, Tibetçe, Vietnamca yanında Avrupa’da Baskça tek hecelidir.')">B) Macarca</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u4-q2', 'Dil Aileleri Slayt 12: Çince, Tibetçe, Vietnamca yanında Avrupa’da Baskça tek hecelidir.')">C) Baskça</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u4-q2', 'Dil Aileleri Slayt 12: Çince, Tibetçe, Vietnamca yanında Avrupa’da Baskça tek hecelidir.')">D) Arnavutça</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u4-q3">
+<div class="mini-q-title">3. Türkçe ile Macarcadaki ortak ek dizilişi aşağıdakilerden hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u4-q3', 'Dil Aileleri Slayt 16: Durum ekleri, çoğul ve iyelik eklerinden sonra gelir.')">A) Ön ekler kökten önce gelir.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u4-q3', 'Dil Aileleri Slayt 16: Durum ekleri, çoğul ve iyelik eklerinden sonra gelir.')">B) Durum eki iyelikten sonradır.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u4-q3', 'Dil Aileleri Slayt 16: Durum ekleri, çoğul ve iyelik eklerinden sonra gelir.')">C) Sayıdan sonra çoğul eki gelir.</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u4-q3', 'Dil Aileleri Slayt 16: Durum ekleri, çoğul ve iyelik eklerinden sonra gelir.')">D) Kök her zaman kırılıp değişir.</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+    <section class="unit-section" id="u5" data-group="vize">
+      <div class="unit-header vize">
+        <div>
+          <span class="unit-title">Ünite 5 — Dil Nedir? Doğuş Kuramları ve Efsaneler</span>
+          <span class="unit-badge">Vize / Tüm Dönem • Hafta 1</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u5" onchange="toggleUnitDone('u5', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <div class="topic-title">Canlılarda İletişim ve İnsanın Farkı</div>
+          <p class="topic-text">
+            Yeryüzündeki tüm canlıların kendi türlerine özgü bir iletişim sistemi vardır. Hayvanlar kimyasal salgılarla (koku), seslerle (havlama, miyavlama, kişneme, ötüş) ve görsel hareketlerle haberleşirler. Bu iletişimler <strong>türlerine özgü ve içgüdüseldir</strong>.
+          </p>
+          <p class="topic-text">
+            En gelişmiş varlık olan insan ise ses aygıtı vasıtasıyla çıkardığı sesler, beden dili, jest (el-kol) ve mimikler (yüz hareketleri) ve sembolik nesnelerle iletişim kurar. Tarihte Türklerde mendil ve çiçek kullanımı zarif bir iletişim biçimidir (kırmızı gül günümüzde de yaşamaktadır). İnsanın sahip olduğu en gelişmiş, kusursuz iletişim aracı ise <strong>dildir</strong>. Dil, öncelikle <strong>sözlü bir iletişim aracıdır</strong>.
+          </p>
+        </div>
+
+        <div class="topic-group">
+          <div class="topic-title">Muharrem Ergin'in Klasik Dil Tanımı (Ezber Tanım)</div>
+          <p class="topic-text">
+            Türk dil biliminin duayenlerinden Prof. Dr. Muharrem Ergin dili 4 ana sütunla tanımlar:
+          </p>
+          <ul class="academic-list">
+            <li><strong>1.</strong> İnsanlar arasında anlaşmayı sağlayan <strong>tabiî bir vasıta</strong>,</li>
+            <li><strong>2.</strong> Kendisine mahsus kanunları olan ve ancak bu kanunlar çerçevesinde gelişen <strong>canlı bir varlık</strong>,</li>
+            <li><strong>3.</strong> Temeli bilinmeyen zamanlarda atılmış bir <strong>gizli anlaşmalar sistemi</strong>,</li>
+            <li><strong>4.</strong> Seslerden örülmüş <strong>içtimâî (toplumsal) bir müessese</strong>.</li>
+          </ul>
+          <div class="callout-box callout-amber">
+            <div class="callout-title">⚠️ 2022-2023 Çıkmış Sınav Sorusu 1:</div>
+            "Aşağıdakilerden hangisi dilin özelliklerinden değildir?" sorusunun doğru yanıtı: <em>"Dillerin nasıl doğduğu net olarak bellidir"</em> şıkkıdır. Çünkü dillerin nasıl doğduğu kesin olarak BİLİNMEMEKTEDİR!
+          </div>
+        </div>
+
+        <div class="topic-group">
+          <div class="topic-title">Dilin Kökenine Dair Kuramlar ve Efsaneler</div>
+          <p class="topic-text">
+            Yazı (MÖ 3500 Sümerler) öncesine ait sesli veya yazılı kayıt bulunmadığı için dillerin ortaya çıkışını artzamanlı bilimsel incelemeyle kesin saptamak mümkün değildir. Bu sebeple bilimsel ve felsefi kuramlar ileri sürülmüştür:
+          </p>
+          <ul class="academic-list">
+            <li><strong>Yansıma Kuramı:</strong> İlk insanların doğadaki tabiat seslerini (şırıltı, pat, çat, gürültü) taklit etmesiyle doğmuştur.</li>
+            <li><strong>İş Kuramı:</strong> Toplu halde çalışan ilk insanların iş yaparken çıkardıkları ritmik seslerden doğmuştur.</li>
+            <li><strong>Ünlem Kuramı:</strong> İlk insanların sevinç, korku, acı gibi duygu patlamalarında çıkardıkları ünlemlerden türemiştir.</li>
+            <li><strong>Kutsal Kitaplar Yaklaşımı:</strong>
+              <ul>
+                <li><em>Tevrat (Tekvin 2/18-20):</em> Tüm varlıkların adlarını ilk insan (Adem) koymuştur.</li>
+                <li><em>İncil (Yuhanna 1/1-3):</em> "Başlangıçta kelam (söz/dil) vardı ve kelam Allah idi."</li>
+                <li><em>Kur'an-ı Kerim (Bakara 2/31):</em> "Ve alleme Âdeme'l-esmâe küllehâ" (Allah Âdem'e bütün isimleri öğretti). Varlıklar yaratılmadan önce de söz/dil mevcuttu.</li>
+              </ul>
+            </li>
+            <li><strong>Babil Kulesi Efsanesi:</strong> Tevrat Genesis 11/1-9'a göre; insanlar Tanrı'ya ulaşmak için göğe yükselen bir kule inşa etmeye başladılar. Tanrı bu kibri cezalandırmak için çalışan herkese farklı bir dil verdi. İnsanlar anlaşamadığı için kule yarım kaldı ve dünyaya binlerce dil yayıldı.</li>
+            <li><strong>Tarihçi Heredot ve Firavun Psammetik Deneyi:</strong> MÖ VII. yy'da Mısır hükümdarı Psammetik, en eski dili bulmak için iki yeni doğan çocuğu kimseyle konuşturmadan bir kulübede büyüttü. Çocukların ilk söylediği kelime <strong>"bekos"</strong> oldu. Araştırılınca bunun <em>Frigya dilinde "ekmek"</em> anlamına geldiği anlaşıldı ve en eski dilin Frigce olduğu varsayıldı.</li>
+            <li><strong>Feraizcizâde Mehmed Şâkir:</strong> <em>Persenk</em> adlı eserinde dünyanın ilk dilinin Türkçe olduğunu iddia etmiştir.</li>
+          </ul>
+        </div>
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 5 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u5-q1">
+<div class="mini-q-title">1. Muharrem Ergin’in tanımında dil aşağıdakilerden hangisi değildir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u5-q1', 'Hafta 1: Dil masa başında kurulan yapay bir araç değil, doğal ve canlı bir sistemdir.')">A) Tabiî bir vasıta</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u5-q1', 'Hafta 1: Dil masa başında kurulan yapay bir araç değil, doğal ve canlı bir sistemdir.')">B) Canlı bir varlık</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u5-q1', 'Hafta 1: Dil masa başında kurulan yapay bir araç değil, doğal ve canlı bir sistemdir.')">C) Yapay kanun metni</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u5-q1', 'Hafta 1: Dil masa başında kurulan yapay bir araç değil, doğal ve canlı bir sistemdir.')">D) Gizli anlaşmalar sistemi</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u5-q2">
+<div class="mini-q-title">2. Firavun Psammetik deneyinde çocukların ilk söylediği 'bekos' ne demektir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u5-q2', 'Hafta 1 Slayt 16: &#39;bekos&#39; Frigya dilinde &#39;ekmek&#39; anlamına gelir.')">A) Frigcede ekmek</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u5-q2', 'Hafta 1 Slayt 16: &#39;bekos&#39; Frigya dilinde &#39;ekmek&#39; anlamına gelir.')">B) Sümercede güneş</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u5-q2', 'Hafta 1 Slayt 16: &#39;bekos&#39; Frigya dilinde &#39;ekmek&#39; anlamına gelir.')">C) Hititçede anne</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u5-q2', 'Hafta 1 Slayt 16: &#39;bekos&#39; Frigya dilinde &#39;ekmek&#39; anlamına gelir.')">D) Fenikecede su</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u5-q3">
+<div class="mini-q-title">3. Dilin doğuşunu doğadaki seslerin taklidine bağlayan kuram hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u5-q3', 'Hafta 1: Doğa ve hayvan seslerinin taklidi Yansıma Kuramı ile açıklanır.')">A) İş Kuramı</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u5-q3', 'Hafta 1: Doğa ve hayvan seslerinin taklidi Yansıma Kuramı ile açıklanır.')">B) Ünlem Kuramı</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u5-q3', 'Hafta 1: Doğa ve hayvan seslerinin taklidi Yansıma Kuramı ile açıklanır.')">C) Güneş-Dil Kuramı</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u5-q3', 'Hafta 1: Doğa ve hayvan seslerinin taklidi Yansıma Kuramı ile açıklanır.')">D) Yansıma Kuramı</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+    <section class="unit-section" id="u6" data-group="vize">
+      <div class="unit-header vize">
+        <div>
+          <span class="unit-title">Ünite 6 — Dilin Özellikleri, Göstergebilim ve İşletim Sistemi</span>
+          <span class="unit-badge">Vize / Tüm Dönem • Hafta 1–4 + Video</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u6" onchange="toggleUnitDone('u6', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <div class="topic-title">Dilin Temel Özellikleri (Slayt 20)</div>
+          <ul class="academic-list">
+            <li><strong>İnsana Özgüdür:</strong> Konuşmak eylemi sadece insana aittir. Papağan ve muhabbet kuşlarının yaptığı sadece öğretilen sesleri mekanik taklittir.</li>
+            <li><strong>Sözlüdür:</strong> Dil insanlık tarihi kadar eskidir. MÖ 3500'de yazının icadına kadar binlerce yıl sadece sözlü kullanılmıştır. Yazı, dili kalıcı kılmaya yarayan yapay simgeler sistemidir.</li>
+            <li><strong>Doğuştandır:</strong> İnsan doğuştan bir dili edinebilme yeteneğiyle dünyaya gelir:
+              <ul>
+                <li><strong>Dil Yetisi (Langage):</strong> İnsanın doğuştan getirdiği biyolojik ve zihinsel dil potansiyeli.</li>
+                <li><strong>Dil (Langue):</strong> Toplumun ortaklaşa kullandığı dizge (ana dili).</li>
+                <li><strong>Söz (Parole):</strong> Bireyin bu dili kişisel olarak icra edip kullanması.</li>
+              </ul>
+            </li>
+            <li><strong>Toplumsaldır:</strong> Aynı nesneleri aynı seslerle işaretleyen ve aynı anlamı veren insanlar bir toplumu oluşturur. <em>"Dil içi dünya görüşü"</em> dillerin dünyayı farklı biçimde algılamasını açıklar.</li>
+            <li><strong>Sistemdir (Dizge):</strong> Ses, şekil (biçim), söz dizimi ve anlam düzlemlerinden oluşan organik bir bütündür.</li>
+            <li><strong>Göstergelerden Oluşur:</strong> Dilde her kelime bir göstergedir.</li>
+            <li><strong>İşletim ve Veri Saklama Sistemidir:</strong> Dil beynin işletim sistemidir. Kelimeler sayesinde hatıralar zihne kodlanır ve saklanır. Çocukluk anılarının veya rüyaların tam hatırlanamaması, o yaşta henüz dile dökülememiş olmasındandır.</li>
+            <li><strong>Aktarım Sistemidir & Üretkendir & Değişkendir:</strong> Zaman ve mekan sınırlarını aşar, canlı bir organizma gibi ses ve anlam değişmelerine uğrar.</li>
+          </ul>
+
+          <div class="callout-box callout-amber">
+            <div class="callout-title">🎙️ Recep Hoca Video Dersi Vurgusu: Dil Bir İşletim Sistemi ve Sabit Disktir</div>
+            <p style="margin: 0.25rem 0 0.5rem 0;">
+              Hoca derste sordu: <em>"Bir bilgisayar düşünün; RAM'i, işlemcisi, ekran kartı son model olsun. İşletim sistemi (Windows/Linux) yoksa o bilgisayar çalışır mı? Bir demir yığınıdır. İşte insan bedeni ve beyni donanım ise, onu çalıştıran düşünceyi üreten dil ve kelimelerdir. İnsan ancak dili kadar düşünebilir."</em>
+            </p>
+            <p style="margin: 0;">
+              <strong>Dil Kültürü Kodlar (Taziye ve Akrabalık İsimleri Kanıtı):</strong> Türkçede vefat durumunda kullanılan taziye sözcükleri (<em>başınız sağ olsun, nur içinde yatsın, mekânı cennet olsun, Allah korktuğundan emin eylesin</em>) onlarcayken İngilizcede tek tük kalıp (<em>sorry for your loss</em>) vardır. Türkçede akrabalık için <em>amca, dayı, hala, teyze, elti, görümce, baldız, bacanak, kayınbirader, ece</em> gibi onlarca spesifik isim varken İngilizcede amca ve dayı için tek bir <em>uncle</em>, hala ve teyze için tek bir <em>aunt</em> vardır. Bu durum Türk toplumunun aileye verdiği olağanüstü değeri ve kültürün dilde nasıl kodlandığını gösterir.
+            </p>
+          </div>
+        </div>
+
+        <div class="topic-group">
+          <div class="topic-title">Göstergebilim (Semiology) ve Gösterge Türleri</div>
+          <p class="topic-text">
+            Gösterge: Kendi dışında başka bir şeyi temsil eden her türlü nesne, ses veya şekildir. İkiye ayrılır:
+          </p>
+          <ul class="academic-list">
+            <li><strong>1. Doğal Gösterge (Belirti):</strong> Amacı olmadan gerçekleşen, insan iradesi dışındaki doğal durumlardır. (Örnek: Gökyüzünde kara bulutların toplanması yağmurun belirtisidir; ateşin dumanı yangının belirtisidir; hastanın ateşinin çıkması enfeksiyon belirtisidir).</li>
+            <li><strong>2. Yapay Göstergeler:</strong> İnsanlar tarafından üretilen göstergelerdir:
+              <ul>
+                <li><strong>Görüntüsel Gösterge (İkon):</strong> Temsil ettiği nesneye doğrudan benzeyen şekiller (fotoğraf, resim, trafik levhasındaki geyik veya tren görseli).</li>
+                <li><strong>Belirtke:</strong> İletişim kurmak için özel olarak tasarlanmış yapay işaretler (trafik ışıkları, zil sesi).</li>
+                <li><strong>Simge:</strong> Temsil ettiği şeyle arasında uzlaşmaya dayalı, soyut bağ bulunan göstergeler (Türk bayrağı bağımsızlık simgesi, güvercin barış simgesi).</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="callout-box callout-blue">
+            <div class="callout-title">📌 DİL GÖSTERGESİNİN ÖZELLİĞİ: "NEDENSİZLİK" (ARBITRARY)</div>
+            Dilde <strong>gösteren (kelime/sesler)</strong> ile <strong>gösterilen (zihindeki kavram)</strong> arasındaki bağ <strong>tamamen nedensizdir (saymacadır)</strong>. Bir nesneye neden "masa" veya "kitap" dendiğinin mantıksal veya fiziksel bir gerekçesi yoktur; toplumun ortak uzlaşması sonucudur.
+          </div>
+        </div>
+
+        <div class="topic-group">
+          <div class="topic-title">Alman Dilbilimci Prof. Dr. Giesela Klan-Delius'un Tespiti</div>
+          <p class="topic-text">
+            Klan-Delius araştırmasında; ana dillerini dünyada en erken yaşta (2-3 yaş) dilbilgisi kurallarına uygun konuşabilen çocukların <strong>Türk çocukları</strong> olduğunu belirtmiştir. Bunun sebebi: Türkçenin eklerinin lego taşları gibi son derece düzenli, kuralcı ve mantıksal olmasıdır. (Arapçada ise çocukların kural hakimiyeti yaklaşık 12 yıl sürmektedir).
+          </p>
+        </div>
+
+        <div class="topic-group">
+          <div class="topic-title">Dil Araştırmaları: Dil Bilgisi, Filoloji ve Dilbilim Farkı</div>
+          <ul class="academic-list">
+            <li><strong>Dil Bilgisi:</strong> Yazı dilinin kurallarını öğretmeyi ve dili korumayı hedefler. Gerçekleşmiş olan yazılı metinlerden soyutlanmış kural dağarcığıdır. Konuşma dilini pek içermez.</li>
+            <li><strong>Filoloji:</strong> Bir milleti ve kültürü, ürettiği yazılı dil ve edebiyat belgeleri aracılığıyla tarihsel bağlamda inceleyen bilimdir. (Türk filolojisi uzmanlarına <strong>Türkolog</strong> denir).</li>
+            <li><strong>Dil Bilimi (Linguistics):</strong> Dili bağımsız bir sistem olarak eşzamanlı ve artzamanlı yöntemlerle, kurallarıyla, ses ve yapı mekanizmalarıyla inceleyen modern bilim dalıdır.</li>
+          </ul>
+        </div>
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 6 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u6-q1">
+<div class="mini-q-title">1. Saussure’ün üçlüsünde bireyin dili kişisel olarak icra etmesine ne denir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u6-q1', 'Langage = yeti, Langue = toplumsal dil, Parole = bireysel konuşma/icra.')">A) Langage (Dil yetisi)</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u6-q1', 'Langage = yeti, Langue = toplumsal dil, Parole = bireysel konuşma/icra.')">B) Langue (Ortak dizge)</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u6-q1', 'Langage = yeti, Langue = toplumsal dil, Parole = bireysel konuşma/icra.')">C) Parole (Kişisel söz)</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u6-q1', 'Langage = yeti, Langue = toplumsal dil, Parole = bireysel konuşma/icra.')">D) Gösteren (Ses imgesi)</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u6-q2">
+<div class="mini-q-title">2. Gösteren ile gösterilen arasındaki bağın özelliği aşağıdakilerden hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u6-q2', 'Dil göstergeleri nedensizdir (saymacadır); toplumun uzlaşmasına dayanır.')">A) Doğal benzerliktir</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u6-q2', 'Dil göstergeleri nedensizdir (saymacadır); toplumun uzlaşmasına dayanır.')">B) Nedensizlik ve uzlaşmadır</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u6-q2', 'Dil göstergeleri nedensizdir (saymacadır); toplumun uzlaşmasına dayanır.')">C) Zorunlu sebep-sonuçtur</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u6-q2', 'Dil göstergeleri nedensizdir (saymacadır); toplumun uzlaşmasına dayanır.')">D) Tarihsel değişmezliktir</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u6-q3">
+<div class="mini-q-title">3. Akrabalık adlarının ve taziye kalıplarının zenginliği neyi kanıtlar?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u6-q3', 'Video H4: Dil, bir sabit disk gibi toplumun kültürünü ve aile bağlarını kodlar.')">A) Türkçenin yeni olduğunu</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u6-q3', 'Video H4: Dil, bir sabit disk gibi toplumun kültürünü ve aile bağlarını kodlar.')">B) Dilin bükümlü yapısını</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u6-q3', 'Video H4: Dil, bir sabit disk gibi toplumun kültürünü ve aile bağlarını kodlar.')">C) Dilin kültürü kodladığını</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u6-q3', 'Video H4: Dil, bir sabit disk gibi toplumun kültürünü ve aile bağlarını kodlar.')">D) Gramerin düzensizliğini</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+    <section class="unit-section" id="u7" data-group="vize">
+      <div class="unit-header vize">
+        <div>
+          <span class="unit-title">Ünite 7 — Türk Dünyası Coğrafyası ve Lehçe Tasnifi</span>
+          <span class="unit-badge">Vize / Tüm Dönem • Hafta 2</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u7" onchange="toggleUnitDone('u7', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <div class="topic-title">Türkçenin Bugünkü Durumu ve Yayılma Sahası</div>
+          <p class="topic-text">
+            Kuzeydoğuda Sahalin Adası ve güneydoğuda Çin Seddi'nden, batıda Atlas Okyanusu'na; Kuzey Buz Denizi'nden Basra Körfezi'ne kadar uzanan yaklaşık <strong>12 milyon km²'lik bir coğrafyada</strong> ana dili Türkçe olan <strong>202 milyondan fazla insan</strong> yaşamaktadır.
+          </p>
+          <p class="topic-text">
+            Kaşgarlı Mahmud 11. yüzyılda Dîvânu Lugâti't-Türk'te Türk ülkesinin sınırlarını: <em>"Rum diyarından Maçin'e değin bütün Türk ülkeleri beş bin fersah (28.000 km) uzunluğunda ve üç bin fersah (16.800 km) enindedir, tamamı ise sekiz bin fersah (44.800 km)"</em> olarak tarif etmiştir.
+          </p>
+        </div>
+
+        <div class="topic-group">
+          <div class="topic-title">Türk Boylarının Dağılmasının ve Lehçeleşmenin Tarihî Nedenleri</div>
+          <ul class="academic-list">
+            <li><strong>1. Göçler:</strong> Ana vatan Orta Asya (Altaylar ve Türkistan) bozkırlarıdır. Göçerevli (atlı göçebe) hayat tarzı batıya doğru hareketi doğurmuştur. İlk büyük göç Balamir önderliğindeki Avrupa Hunları (MS 370-469) ile başlamış ve Kavimler Göçü'nü (350-380) tetiklemiştir. Bilge Kağan Orhun Abidelerinde Ötüken'den ayrılmanın tehlikelerini öğütlemiştir.</li>
+            <li><strong>2. Fetih Politikası & Cihan Hâkimiyeti Düşüncesi:</strong> Hükümdarın Tanrı tarafından kutlandığı (Kut anlayışı) inancı. "Güneş bayrak, gök çadır" düsturu (Oğuz Kağan Destanı). Bu mefkure İslamiyet sonrası <strong>"cihad"</strong> anlayışıyla birleşmiş ve <strong>"Kızıl Elma"</strong> adıyla sembolleşmiştir.</li>
+            <li><strong>3. İstilalar:</strong> 
+              <ul>
+                <li><em>13. Yüzyıl Moğol İstilası:</em> Cengiz Han orduları önünden kaçan boylar Türkistan'dan batıya ve kuzeye dağılmış; Karadeniz'in kuzeyi "Kıpçak Bozkırı", Anadolu ise Türk yurdu olmuştur. Bu istila Eski Türkçenin doğu, kuzey ve batı olarak 3 ana yazı diline ayrılmasına yol açmıştır.</li>
+                <li><em>Rus İşgalleri (16-19. yy):</em> 1552 Kazan Hanlığı'nın işgaliyle başlamış; 1883 Hive ve Buhara'nın düşmesiyle Orta Asya tamamen Rus egemenliğine girmiştir. Kıpçak yazı dili geleneği bıçak gibi kesilmiştir.</li>
+                <li><em>Çin İşgali:</em> Doğu Türkistan (Uygur) topraklarının işgali.</li>
+              </ul>
+            </li>
+            <li><strong>4. Sürgünler ve Siyasi Asimilasyon:</strong> Kırım Tatarlarının 1771 Rus işgalinden itibaren sürgünü; Balkan Savaşları ve 1877-78 93 Harbi sonrası Anadolu'ya göçler; Bulgaristan'daki Belene kampı mezalimi; Stalin döneminde (1922-1953) Ahıska, Karaçay, Balkar, Çeçen ve Kırım Türklerinin Sibirya'ya sürülmesi. Rusların "Türkçe diye bir dil yoktur, her boy ayrı bir millettir" politikasıyla 20. yüzyılda Türkçeyi 21 yazı diline bölmeleri.</li>
+          </ul>
+        </div>
+
+        <div class="topic-group">
+          <div class="topic-title">Türk Lehçelerinin Coğrafi ve Yön Bazlı Tasnifi (Slayt 54)</div>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Grup</th>
+                <th>Tarihî Boy</th>
+                <th>Başlıca Lehçeler / Yazı Dilleri</th>
+                <th>Kullanılan Alfabe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Güney-Batı</strong></td>
+                <td>Oğuz Grubu</td>
+                <td>Türkiye Türkçesi, Azerbaycan T., Türkmen T., Gagavuz T. (ayrıca Kaşgay, Afşar, Horasan)</td>
+                <td>Latin</td>
+              </tr>
+              <tr>
+                <td><strong>Güney-Doğu</strong></td>
+                <td>Karluk-Uygur Grubu</td>
+                <td>Özbek Türkçesi (Latin), Yeni Uygur Türkçesi (Arap, Kiril), Sarı Uygur, Salar</td>
+                <td>Latin / Arap / Kiril</td>
+              </tr>
+              <tr>
+                <td><strong>Kuzey-Batı</strong></td>
+                <td>Kıpçak Grubu</td>
+                <td>Kazak, Kırgız, Tatar, Başkurt, Karakalpak, Nogay, Karaçay-Balkar, Kumuk, Kırım Tatar</td>
+                <td>Kiril</td>
+              </tr>
+              <tr>
+                <td><strong>Kuzey-Doğu</strong></td>
+                <td>Sibirya Grubu</td>
+                <td>Saha (Yakut), Tuva, Altay (Oyrot), Hakas, Şor, Dolgan</td>
+                <td>Kiril</td>
+              </tr>
+              <tr>
+                <td><strong>Bulgar Grubu</strong></td>
+                <td>Eski Lir Grubu</td>
+                <td>Çuvaş Türkçesi (Çuvaşça)</td>
+                <td>Kiril</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 7 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u7-q1">
+<div class="mini-q-title">1. Aşağıdaki Türk lehçelerinden hangisi Kıpçak (Kuzey-Batı) grubundadır?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u7-q1', 'Oğuz grubu Türkiye, Azerbaycan, Türkmen, Gagavuz; Kazak ise Kıpçak grubudur.')">A) Azerbaycan Türkçesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u7-q1', 'Oğuz grubu Türkiye, Azerbaycan, Türkmen, Gagavuz; Kazak ise Kıpçak grubudur.')">B) Türkmen Türkçesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u7-q1', 'Oğuz grubu Türkiye, Azerbaycan, Türkmen, Gagavuz; Kazak ise Kıpçak grubudur.')">C) Gagavuz Türkçesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u7-q1', 'Oğuz grubu Türkiye, Azerbaycan, Türkmen, Gagavuz; Kazak ise Kıpçak grubudur.')">D) Kazak Türkçesi</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u7-q2">
+<div class="mini-q-title">2. Eski Lir (Bulgar) grubunun günümüzde yaşayan temsilcisi hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u7-q2', 'Bulgar grubunun günümüzdeki temsilcisi Çuvaşçadır (Çuvaş Türkçesi).')">A) Çuvaş Türkçesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u7-q2', 'Bulgar grubunun günümüzdeki temsilcisi Çuvaşçadır (Çuvaş Türkçesi).')">B) Saha (Yakut) Türkçesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u7-q2', 'Bulgar grubunun günümüzdeki temsilcisi Çuvaşçadır (Çuvaş Türkçesi).')">C) Özbek Türkçesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u7-q2', 'Bulgar grubunun günümüzdeki temsilcisi Çuvaşçadır (Çuvaş Türkçesi).')">D) Hakas Türkçesi</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u7-q3">
+<div class="mini-q-title">3. 13. yüzyılda Türkçenin üç yazı diline ayrılmasını hızlandıran olay nedir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u7-q3', '13. yy Moğol İstilası boyları doğu, kuzey ve batıya dağıtmıştır.')">A) Talas Savaşı</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u7-q3', '13. yy Moğol İstilası boyları doğu, kuzey ve batıya dağıtmıştır.')">B) Moğol İstilası</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u7-q3', '13. yy Moğol İstilası boyları doğu, kuzey ve batıya dağıtmıştır.')">C) 93 Harbi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u7-q3', '13. yy Moğol İstilası boyları doğu, kuzey ve batıya dağıtmıştır.')">D) Haçlı Seferleri</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+    <section class="unit-section" id="u8" data-group="vize">
+      <div class="unit-header vize">
+        <div>
+          <span class="unit-title">Ünite 8 — Karanlık Çağlar ve Eski Türkçe (Göktürk & Uygur)</span>
+          <span class="unit-badge">Vize / Tüm Dönem • Hafta 3–4 + Video</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u8" onchange="toggleUnitDone('u8', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <div class="topic-title">Türkçenin Tarih Öncesi: "Karanlık Çağlar"</div>
+          <p class="topic-text">
+            Tarih belgelerle başlar. Dillerin tarihi de ancak yazılı belgelerle incelenebilir. Bir dilin yazılı belgesi bulunmayan sözlü dönemine <strong>"Karanlık Çağlar"</strong> denir.
+          </p>
+          <div class="callout-box callout-amber">
+            <div class="callout-title">⚠️ 2022-2023 Çıkmış Sınav Sorusu 7 & 8:</div>
+            <strong>Karanlık Çağlar Teriminin Sebebi:</strong> Bu dönemlere ait elde yazılı ve sözlü hiçbir belge bulunmamasıdır! (Tarih Sümer'le başlar).<br>
+            <strong>Karanlık Çağlar Dönemleri:</strong> 1. Altay Dil Birliği (MÖ 9000), 2. En Eski Türkçe (MÖ 5000-4000 Sümer ilişkileri), 3. İlk Türkçe (MÖ 10 - MS 4 Çuvaş-Türk birliği).
+          </div>
+          <ul class="academic-list">
+            <li><strong>Sümerce ile İlişkiler:</strong> MÖ 4000-2000 yıllarında Mezopotamya'da konuşulan Sümercede <strong>149 Türkçe kelime</strong> tespit edilmiştir. Bu veri Türkçenin en az 5500 yıllık bir geçmişe sahip olduğunu kanıtlar.</li>
+            <li><strong>Esik Kurganı Çanağı (MÖ 4. yy):</strong> Kazakistan Almatı'da bulunan gümüş çanak üzerindeki 26 harflik yazı henüz kesin çözümlenememiştir.</li>
+            <li><strong>Çoyr (Çoyren) Yazıtı (MS 687-692):</strong> 6 satırlık bu taş yazıt, şu an için Türkçenin <strong>tarihlenen en eski yazılı metni</strong> kabul edilir.</li>
+          </ul>
+        </div>
+
+        <div class="topic-group">
+          <div class="topic-title">Aydınlık Çağın Başlangıcı: Eski Türkçe Dönemi (VI - XII. Yüzyıllar)</div>
+          <p class="topic-text">
+            Türk dilinin belgelerle takip edilen ilk dönemidir. I. Köktürk Kağanlığı'nın kuruluşuyla (MS 552) başlar. İki ana evresi vardır: <strong>Köktürkçe</strong> ve <strong>Eski Uygurca</strong>.
+          </p>
+          <ul class="academic-list">
+            <li><strong>Bugut Yazıtı (582):</strong> I. Köktürk dönemine aittir. <strong>Soğdca ve Sanskritçe/Brahmi</strong> dillerindedir. Tepeliğinde <em>kurttan süt emen çocuk figürü</em> yer alır.</li>
+            <li><strong>Orhun (Köktürk) Abideleri (VIII. Yüzyıl):</strong> Moğolistan'da Orhon vadisinde dikilmiştir:
+              <ul>
+                <li><strong>Tonyukuk Yazıtı (725 / 716-725):</strong> İki taştan oluşur. Vezir Tonyukuk bizzat kendisi yazdırmıştır (hatırat üslubu).</li>
+                <li><strong>Köl Tigin Yazıtı (732):</strong> Köl Tigin'in ölümü üzerine ağabeyi Bilge Kağan tarafından diktirilmiştir. Yazarı <em>Yollug Tigin</em>'dir.</li>
+                <li><strong>Bilge Kağan Yazıtı (735):</strong> Bilge Kağan'ın ölümünden sonra oğlu tarafından diktirilmiştir. Yazarı yine <em>Yollug Tigin</em>'dir.</li>
+                <li><strong>Önemi:</strong> <strong>"Türk" adının, Türk milletinin adının geçtiği ilk Türkçe yazılı belgelerdir</strong> (2022 Vize Soru 11). 38 harfli millî Runik Göktürk alfabesiyle yazılmıştır. Muazzam bir hitabet ve edebi dil örneğidir.</li>
+              </ul>
+            </li>
+            <li><strong>Eski Uygurca Dönemi (VIII - XII. Yüzyıllar):</strong>
+              <ul>
+                <li>Uygurlar yerleşik hayata geçmiş, Manihaizm ve Budizm dinlerini kabul etmişlerdir.</li>
+                <li><strong>Ağız farklılıkları ilk defa bu dönemde yazılı metinlere yansımıştır.</strong></li>
+                <li><em>Alfabeler:</em> Göktürk, Uygur (Soğd kökenli 18 harf), Mani, Soğd, Brahmi, Tibet.</li>
+                <li><em>Eserler:</em> <strong>Irk Bitig (Fal Kitabı):</strong> 65 faldan oluşur, Köktürk harflidir, kağıt üzerinedir. <strong>Huastuanift:</strong> Maniheist tövbe duasıdır. Altun Yaruk ve Sekiz Yükmek (Budist tercümeler). <em>Kalyanamkara ve Papamkara</em> (İyi düşünceli şehzade ile kötü düşünceli şehzade). Ayrıca tıp metinleri ve tarla/köle alım-satım senetleri kalmıştır.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="callout-box callout-amber">
+            <div class="callout-title">🎙️ Recep Hoca Video Dersi Vurgusu: Uygurların Yerleşik Hayata Geçiş Nedeni</div>
+            <p style="margin: 0.25rem 0 0.5rem 0;">
+              Hoca derste üzerine basa basa sordu: <em>"Türkler ite ayağı ermiş gibi gezerken neden birdenbire yerleşik hayata geçti? Maniheizm dini 'canlı öldürmeyeceksin, et yemeyeceksin' dedi. Avcılık yasaklanınca mecburen tarım yapmaya ve yerleşik hayata geçtiler. Askeri ve savaşçı güçlerini kaybettiler ama sanat ve edebiyatta muazzam bir külliyat bıraktılar."</em>
+            </p>
+          </div>
+        </div>
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 8 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u8-q1">
+<div class="mini-q-title">1. Sümercede kaç Türkçe kelime tespit edilmiştir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u8-q1', 'MÖ 4000–2000 Sümercesinde 149 Türkçe sözcük saptanmıştır.')">A) 58 kelime</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u8-q1', 'MÖ 4000–2000 Sümercesinde 149 Türkçe sözcük saptanmıştır.')">B) 149 kelime</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u8-q1', 'MÖ 4000–2000 Sümercesinde 149 Türkçe sözcük saptanmıştır.')">C) 285 kelime</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u8-q1', 'MÖ 4000–2000 Sümercesinde 149 Türkçe sözcük saptanmıştır.')">D) 410 kelime</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u8-q2">
+<div class="mini-q-title">2. Uygurların yerleşik hayata geçmesindeki temel etken nedir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u8-q2', 'Video H4: Maniheizm canlı öldürmeyi yasakladığından tarıma ve yerleşik düzene geçildi.')">A) Deniz ticaretine yöneliş</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u8-q2', 'Video H4: Maniheizm canlı öldürmeyi yasakladığından tarıma ve yerleşik düzene geçildi.')">B) Maniheizm’in yaşam kuralları</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u8-q2', 'Video H4: Maniheizm canlı öldürmeyi yasakladığından tarıma ve yerleşik düzene geçildi.')">C) Madenlerin erken tükenmesi</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u8-q2', 'Video H4: Maniheizm canlı öldürmeyi yasakladığından tarıma ve yerleşik düzene geçildi.')">D) Çin’le askerî ittifak</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u8-q3">
+<div class="mini-q-title">3. Köktürk harfleriyle kâğıt üzerine yazılmış 65 fallı Uygur eseri hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u8-q3', 'Irk Bitig 65 fal içeren Köktürk harfli Uygur eseridir.')">A) Huastuanift</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u8-q3', 'Irk Bitig 65 fal içeren Köktürk harfli Uygur eseridir.')">B) Altun Yaruk</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u8-q3', 'Irk Bitig 65 fal içeren Köktürk harfli Uygur eseridir.')">C) Irk Bitig</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u8-q3', 'Irk Bitig 65 fal içeren Köktürk harfli Uygur eseridir.')">D) Sekiz Yükmek</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+    <section class="unit-section" id="u9" data-group="vize">
+      <div class="unit-header vize">
+        <div>
+          <span class="unit-title">Ünite 9 — Orta Türkçe: Karahanlı, Harezm ve Kıpçak</span>
+          <span class="unit-badge">Vize / Tüm Dönem • Hafta 5 + Video</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u9" onchange="toggleUnitDone('u9', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <div class="topic-title">Orta Türkçe Dönemi (XI - XIV. Yüzyıllar) ve Türk-İslam Eserleri</div>
+          <p class="topic-text">
+            İslamiyet'in kabulüyle başlayan dönemdir. 3 ayrı coğrafyada 3 ayrı yazı dili gelişmiştir:
+          </p>
+          <ul class="academic-list">
+            <li><strong>1. Karahanlı Türkçesi (Doğu / Hakaniye Türkçesi, 11-13. yy):</strong>
+              <ul>
+                <li>İlk Müslüman Türk devleti olan Karahanlılar (912-1212) devridir.</li>
+                <li><strong>Kutadgu Bilig (Yusuf Has Hacib, 1069-1070):</strong> <strong>Türk-İslam edebiyatının İLK ürünüdür</strong> (2022 Vize Soru 12). Mesnevi tarzında yazılmış manzum siyasetnamedir (Adalet, İkbal, Akıl, Akıbet sembolleri). Tabgaç Buğra Han'a sunulmuştur.</li>
+                <li><strong>Dîvânu Lugâti't-Türk (Kaşgarlı Mahmud, 1074):</strong> <strong>Türk dilinin ilk ansiklopedik sözlüğüdür</strong> (2022 Vize Soru 13). Araplara Türkçeyi öğretmek ve Türkçenin üstünlüğünü kanıtlamak için Bağdat'ta Halife El-Muktedî'ye sunulmuştur. İlk Türk dünyası haritasını içerir.</li>
+                <li><strong>Atebetü'l-Hakayık (Edib Ahmed Yükneki):</strong> Hadis ve ayetlere dayalı ahlak ve öğüt kitabı.</li>
+                <li><strong>Dîvân-ı Hikmet (Ahmed Yesevî):</strong> Tasavvufi şiirler mecmuası.</li>
+              </ul>
+            </li>
+            <li><strong>2. Harezm Türkçesi (13-14. yy):</strong> Gazneli Mahmud'un Harezm'i fethiyle Türkleşen bölgede Karahanlı ile Kıpçak/Oğuz sentezi yazı dilidir. Eserler: <em>Kısasu'l-Enbiya (Rabguzî), Muhabbetnâme (Harezmî), Nehcü'l-Ferâdis (Kerderli Ali Oğlu Mahmud)</em>.</li>
+            <li><strong>3. Kıpçak (Kuzey/Kuzeybatı) Türkçesi (13-16. yy):</strong> Altın Ordu ve Mısır-Suriye Memlûk sahası dilidir. En önemli sözlük: <strong>Codex Cumanicus</strong> (Kumanların Kitabı/İtalyan-Alman Kıpçak sözlüğü). Eserler: <em>Gülistan Tercümesi (Seyf-i Sarayi), Hüsrev ü Şirin (Kutb)</em>.</li>
+          </ul>
+        </div>
+<div class="topic-group">
+  <div class="topic-title">Kutadgu Bilig’in 4 Alegorik Karakteri ve İki Büyük Sözlük (Video H5)</div>
+  <table class="mini-table">
+    <thead><tr><th>Karakter</th><th>Görevi</th><th>Temsil Ettiği Değer</th><th>Türkçe Kavram</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Kün Togdı</strong></td><td>Hükümdar</td><td>Adalet / Kanun</td><td>Törü (Doğru yasa)</td></tr>
+      <tr><td><strong>Ay Toldı</strong></td><td>Vezir</td><td>Saadet / Devlet / İkbal</td><td>Kut</td></tr>
+      <tr><td><strong>Ögdülmiş</strong></td><td>Vezirin Oğlu</td><td>Akıl / Anlayış</td><td>Ukuş</td></tr>
+      <tr><td><strong>Odgurmış</strong></td><td>Zahit / Derviş</td><td>Akıbet / Kanaat / Gelecek</td><td>Ölüm ve gelecek bilinci</td></tr>
+    </tbody>
+  </table>
+  <p class="topic-text">
+    <strong>Karahanlı Döneminin İki Kritik Karşılaştırması:</strong> <em>Kutadgu Bilig</em> (1069–1070) Kaşgar’da yazılıp Doğu Karahanlı hükümdarı <strong>Tabgaç Buğra Han</strong>’a sunulmuş, aruz ölçüsünün kullanıldığı ilk Türkçe mesnevi ve siyasetname olmuştur. <em>Dîvânu Lugâti't-Türk</em> (1072–1077) ise Araplara Türkçeyi öğretmek ve Türkçenin Arapça kadar zengin bir dil olduğunu göstermek amacıyla yazılıp Bağdat’ta Abbasi Halifesi <strong>El-Muktedî Billah</strong>’a sunulmuştur.
+  </p>
+  <p class="topic-text">
+    <strong>Atabetü'l-Hakayık (12. yy):</strong> Edib Ahmed Yüknekî tarafından 14 bölüm hâlinde yazılmış, Muhammed Dâd İspehsalar Bey’e sunulmuş didaktik ahlak kitabıdır. <strong>Dîvân-ı Hikmet (12. yy):</strong> İlk Türk mutasavvıf şairi Hoca Ahmed Yesevî’nin hece ölçüsüyle ve yalın Türkçeyle halka tasavvufu öğrettiği hikmet dörtlükleridir.
+  </p>
+</div>
+
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 9 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u9-q1">
+<div class="mini-q-title">1. Kutadgu Bilig’de 'Akıl / Anlayış' değerini temsil eden karakter kimdir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u9-q1', 'Kün Togdı: Adalet, Ay Toldı: Saadet, Ögdülmiş: Akıl, Odgurmış: Akıbet.')">A) Ögdülmiş</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u9-q1', 'Kün Togdı: Adalet, Ay Toldı: Saadet, Ögdülmiş: Akıl, Odgurmış: Akıbet.')">B) Kün Togdı</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u9-q1', 'Kün Togdı: Adalet, Ay Toldı: Saadet, Ögdülmiş: Akıl, Odgurmış: Akıbet.')">C) Ay Toldı</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u9-q1', 'Kün Togdı: Adalet, Ay Toldı: Saadet, Ögdülmiş: Akıl, Odgurmış: Akıbet.')">D) Odgurmış</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u9-q2">
+<div class="mini-q-title">2. Dîvânu Lugâti't-Türk kime sunulmuştur?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u9-q2', 'Kaşgarlı Mahmud eserini Bağdat’ta Abbasi Halifesi El-Muktedî Billah’a sunmuştur.')">A) Tabgaç Buğra Han</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u9-q2', 'Kaşgarlı Mahmud eserini Bağdat’ta Abbasi Halifesi El-Muktedî Billah’a sunmuştur.')">B) Hüseyin Baykara</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u9-q2', 'Kaşgarlı Mahmud eserini Bağdat’ta Abbasi Halifesi El-Muktedî Billah’a sunmuştur.')">C) El-Muktedî Billah</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u9-q2', 'Kaşgarlı Mahmud eserini Bağdat’ta Abbasi Halifesi El-Muktedî Billah’a sunmuştur.')">D) Muhammed İspehsalar</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u9-q3">
+<div class="mini-q-title">3. Kıpçak Türkçesinin en ünlü iki dilli sözlüğü hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u9-q3', 'Codex Cumanicus (Kumanların Kitabı) en ünlü Kıpçak sözlüğüdür.')">A) Nehcü'l-Ferâdis</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u9-q3', 'Codex Cumanicus (Kumanların Kitabı) en ünlü Kıpçak sözlüğüdür.')">B) Codex Cumanicus</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u9-q3', 'Codex Cumanicus (Kumanların Kitabı) en ünlü Kıpçak sözlüğüdür.')">C) Kısasu'l-Enbiya</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u9-q3', 'Codex Cumanicus (Kumanların Kitabı) en ünlü Kıpçak sözlüğüdür.')">D) Muhabbetnâme</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+    <section class="unit-section" id="u10" data-group="vize">
+      <div class="unit-header vize">
+        <div>
+          <span class="unit-title">Ünite 10 — Yeni Türkçe, Çağatay, Batı Türkçesi ve Devrimler</span>
+          <span class="unit-badge">Vize / Tüm Dönem • Hafta 5–7</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u10" onchange="toggleUnitDone('u10', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <div class="topic-title">Yeni Türkçe Dönemi (XV - XX. Yüzyıllar)</div>
+          <p class="topic-text">
+            Doğuda <strong>Çağatay Türkçesi</strong>, Batıda ise <strong>Osmanlı Türkçesi</strong> olmak üzere iki büyük dev yazı dili hakim olmuştur:
+          </p>
+          <ul class="academic-list">
+            <li><strong>Çağatay Türkçesi:</strong> Timurlular devrinde şekillenmiştir. En büyük şairi <strong>Ali Şîr Nevâî</strong>'dir (Muhâkemetü'l-Lugateyn'de Türkçeyi Farsçayla kıyaslamıştır).</li>
+          </ul>
+
+          <div class="callout-box callout-amber">
+            <div class="callout-title">🎙️ Recep Hoca'nın Sınıfta Sorduğu Banko Artı Puan Sorusu!</div>
+            <p style="margin: 0.25rem 0 0.5rem 0;">
+              Hoca sınıfta sordu: <em>"Dîvânu Lugâti't-Türk'ten yaklaşık 400 yıl sonra, Farslara Türkçeyi öğretmek ve Türkçenin Farsçadan üstün bir edebi dil olduğunu kanıtlamak için yazılan eser ve yazarı kimdir?"</em>
+            </p>
+            <p style="margin: 0;">
+              <strong>Cevap:</strong> <strong>Ali Şîr Nevâî — Muhâkemetü'l-Lugateyn (1499)</strong>. Kaşgarlı Mahmud Araplara karşı Türkçenin üstünlüğünü savunmuşken, Ali Şîr Nevâî ise Farsçaya karşı Türkçenin kelime zenginliğini, fiil çekimlerini ve üstünlüğünü ispatlamıştır.
+            </p>
+          </div>
+
+          <div class="topic-title" style="margin-top: 1.5rem;">Batı Türkçesi Gelişim Evreleri (Slayt 26)</div>
+          <ul class="academic-list">
+                <li><em>1. Eski Anadolu Türkçesi (11-15. yy):</em> Selçuklu, Beylikler ve Erken Osmanlı dönemi. Ahmed Fakih (Çarhname), Şeyyad Hamza (Yusuf ü Züleyha), Hoca Dehhani, Yunus Emre (Risaletü'n-Nushiyye, Divan).</li>
+                <li><em>Karamanoğlu Mehmet Bey Fermanı (13 Mayıs 1277):</em> Türkçeciliğin sembolüdür: <em>"Şimden girü hiç kimesne kapuda ve divanda ve mecalis ve seyranda Türki dilinden gayrı dil söylemeye."</em></li>
+                <li><em>Türki-i Basit Akımı:</em> 15. yüzyılda Aydınlı Visali ve Tatavlalı Mahremi'nin Arapça/Farsça istilasına karşı başlattığı yalın Türkçe akımı.</li>
+                <li><em>2. Osmanlı Türkçesi (15-20. yy):</em> Türk dilinin en uzun süre kullanılmış yazı dilidir. Şemseddin Sami "Osmanlıca bir dil değil devlettir; dilimizin asıl adı Lisan-ı Türkî'dir" diyerek karşı çıkmıştır.</li>
+                <li><em>3. Türkiye Türkçesi (1911'den günümüze):</em> 1911'de Selanik'te yayımlanan <em>Genç Kalemler Dergisi</em>'nde Ömer Seyfettin'in "Yeni Lisan" makalesiyle başlayan Milli Edebiyat akımı. Ziya Gökalp ve Ali Canip Yöntem ile İstanbul konuşma dilini yazı dili yapma mücadelesi verilmiştir.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+<div class="topic-group">
+  <div class="topic-title">Harf Devrimi (1 Kasım 1928) ve Dil Devrimi (12 Temmuz 1932) Özeti</div>
+  <ul class="academic-list">
+    <li><strong>1 Kasım 1928 (1353 Sayılı Yasa):</strong> Arap alfabesi Türkçenin 8 ünlülü yapısını karşılamada yetersiz kaldığı, yazım birliği sağlanamadığı ve okur-yazarlık oranı yalnızca <strong>%7</strong> civarında olduğu için Latin esaslı yeni Türk alfabesi kabul edildi.</li>
+    <li><strong>12 Temmuz 1932 (TDK):</strong> Türk Dili Tetkik Cemiyeti (bugünkü Türk Dil Kurumu) kuruldu. Amaç Türkçeyi yabancı kurallardan arındırmak, konuşma dili ile yazı dili arasındaki uçurumu kapatıp İstanbul Türkçesini ortak yazı dili hâline getirmektir.</li>
+    <li><strong>26 Eylül 1932:</strong> I. Türk Dili Kurultayı toplandı. Her yıl 26 Eylül bu nedenle <strong>Dil Bayramı</strong> olarak kutlanır.</li>
+  </ul>
+  <div class="callout-box callout-blue">
+    <div class="callout-title">📌 Karahanlı ile Çağatay Köprüsü (Sınavda Çok Sorulur)</div>
+    Kaşgarlı Mahmud 11. yüzyılda <em>Dîvânu Lugâti't-Türk</em>’ü Araplara Türkçe öğretmek için yazarken; yaklaşık 400 yıl sonra <strong>Ali Şîr Nevâî</strong> 1499’da <em>Muhâkemetü'l-Lugateyn</em>’i Farslara karşı Türkçenin söz varlığı ve fiil çekimi bakımından üstünlüğünü kanıtlamak için yazmıştır.
+  </div>
+</div>
+
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 10 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u10-q1">
+<div class="mini-q-title">1. Farslara Türkçe öğretmek için Ali Şîr Nevâî’nin yazdığı eser hangisidir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u10-q1', 'Video H5 Banko Soru: Ali Şîr Nevâî — Muhâkemetü&#39;l-Lugateyn (1499).')">A) Kâmûs-ı Türkî</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u10-q1', 'Video H5 Banko Soru: Ali Şîr Nevâî — Muhâkemetü&#39;l-Lugateyn (1499).')">B) Tazarrûnâme</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u10-q1', 'Video H5 Banko Soru: Ali Şîr Nevâî — Muhâkemetü&#39;l-Lugateyn (1499).')">C) Muhâkemetü'l-Lugateyn</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u10-q1', 'Video H5 Banko Soru: Ali Şîr Nevâî — Muhâkemetü&#39;l-Lugateyn (1499).')">D) Risaletü'n-Nushiyye</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u10-q2">
+<div class="mini-q-title">2. 1911’de Genç Kalemler’de 'Yeni Lisan' makalesini kim yazmıştır?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u10-q2', 'Yeni Lisan makalesi Ömer Seyfettin’e aittir ve İstanbul ağzını esas alır.')">A) Ömer Seyfettin</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u10-q2', 'Yeni Lisan makalesi Ömer Seyfettin’e aittir ve İstanbul ağzını esas alır.')">B) Ziya Gökalp</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u10-q2', 'Yeni Lisan makalesi Ömer Seyfettin’e aittir ve İstanbul ağzını esas alır.')">C) Şemseddin Sami</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u10-q2', 'Yeni Lisan makalesi Ömer Seyfettin’e aittir ve İstanbul ağzını esas alır.')">D) Ali Canip Yöntem</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u10-q3">
+<div class="mini-q-title">3. Türk Harf Devrimi hangi tarihte ve kaç sayılı yasayla kabul edilmiştir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u10-q3', '1 Kasım 1928’de 1353 sayılı kanunla kabul edilmiştir.')">A) 12 Temmuz 1932 — 430</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u10-q3', '1 Kasım 1928’de 1353 sayılı kanunla kabul edilmiştir.')">B) 1 Kasım 1928 — 1353</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u10-q3', '1 Kasım 1928’de 1353 sayılı kanunla kabul edilmiştir.')">C) 26 Eylül 1932 — 1353</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u10-q3', '1 Kasım 1928’de 1353 sayılı kanunla kabul edilmiştir.')">D) 29 Ekim 1923 — 1928</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+    <section class="unit-section" id="u11" data-group="vize">
+      <div class="unit-header vize">
+        <div>
+          <span class="unit-title">Ünite 11 — Ses Bilgisi I: Temel Kurallar ve Ünlü Uyumları</span>
+          <span class="unit-badge">Vize / Tüm Dönem • Hafta 8–9</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u11" onchange="toggleUnitDone('u11', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <div class="topic-title">Türkçenin Temel Ses Özellikleri (Slayt 3)</div>
+          <ul class="academic-list">
+            <li>1. Ünlü ve ünsüz uyumları vardır.</li>
+            <li>2. <strong>/o/ ve /ö/ ünlüleri Türkçe sözcüklerde sadece İLK HECEDE bulunur!</strong> (Sonraki hecelerde o/ö varsa sözcük ya yabancıdır: tiyatro, motor, salon; ya da -yor eki almıştır: geliyor).</li>
+            <li>3. <strong>Kelime ve hece başında iki ünsüz yan yana bulunmaz!</strong> (tren, spor, kral, plan Türkçe değildir).</li>
+            <li>4. <strong>Türkiye Türkçesi yazı dilinde birincil (asli) uzun ünlü yoktur.</strong></li>
+            <li>5. <strong>Kelime başında /r/ ve /l/ ünsüzleri bulunmaz!</strong> (Recep, limon, radyo, lokma yabancıdır).</li>
+            <li>6. <strong>Kelime sonunda /b/, /c/, /d/, /g/ ünsüzleri bulunmaz!</strong> Bunlar sertleşerek p, ç, t, k olur (kitab → kitap, derd → dert).</li>
+            <li>7. Türkçede iki ünlü yan yana gelmez (saat, şiir, şair yabancıdır).</li>
+            <li>8. Türkçede ikiz ünlü ve kökte ikiz ünsüz bulunmaz (binaen, kuvvet, bakkal yabancıdır).</li>
+          </ul>
+
+          <div class="callout-box callout-amber">
+            <div class="callout-title">🎙️ Recep Hoca Video Dersi Vurgusu: Fonetik Espriler & Sınav Tuzakları</div>
+            <p style="margin: 0.25rem 0 0.5rem 0;">
+              • <strong>"Adana'da çirkin kız yoktur, varsa gelin gelmiştir":</strong> Hocanın esprisiyle; Türkçede kelime başında çift ünsüz <em>(plan, program, stres, spor, kral, tren, trafik)</em> bulunmaz; varsa yabancı dillerden gelin gelmiştir (alınmıştır).<br>
+              • <strong>"İrecep, İlimon, İleğen":</strong> Kelime başında /l/ ve /r/ sesleri olmadığı için Anadolu halkı bu kelimeleri söylerken başlarına otomatik olarak ünlü getirir.<br>
+              • <strong>Arapça Şeddeli Kelimelerin Aslına Rücu Etmesi:</strong> <em>Hak-k-ı, sır-r-ı, his-s-i</em> kelimeleri aslında Arapçada çift sesli/şeddelidir (hakk, sırr). Türkçeye tek sesle girmiş, ünlü ek alınca aslına dönmüştür (rücu etmiştir). Dilbilimciler buna "ünsüz türemesi" demiştir.<br>
+              • <strong>Türetilirken Ünlü Kaybeden Bankolar:</strong> <em>çevir- → çevre, eğir- → evre, kavuş- → kavşak, ayır- → ayrılmak, sıyır- → sıyrılmak, sızı- → sızlamak, sarı- → sararmak</em>.
+            </p>
+          </div>
+        </div>
+
+        <div class="topic-group">
+          <div class="topic-title">Büyük Ünlü Uyumu (Kalınlık-İncelik Uyumu)</div>
+          <p class="topic-text">
+            Kalın ünlülerden (a, ı, o, u) sonra kalın; ince ünlülerden (e, i, ö, ü) sonra ince ünlü gelir. <strong>Tek heceli ve birleşik kelimelerde uyum aranmaz!</strong>
+          </p>
+          <div class="callout-box callout-amber">
+            <div class="callout-title">⚠️ UYUMU BOZABİLEN 7 TEK ŞEKİLLİ EK (Slayt 4):</div>
+            <strong>-ki, -ken, -yor, -leyin, -gil, -(i)mtırak, -daş</strong><br>
+            • Uyumun bozulmasına örnekler: <em>akşam-ki, okur-ken, geli-yor, halam-gil, sabah-leyin</em>.<br>
+            • Ancak ek ince bir kelimeye gelirse uyumu bozmaz: <em>gece-ki, gelir-ken, oku-yor</em>.
+          </div>
+          <div class="callout-box callout-blue">
+            <div class="callout-title">⚠️ 2022 Vize Soru 17 Çözümü:</div>
+            "Dudakları iyice büzülüp kaldı" cümlesinde tüm sözcükler büyük ünlü uyumuna tam uyar:<br>
+            Du-dak-la-rı (u-a-a-ı: kalın), i-yi-ce (i-i-e: ince), bü-zü-lüp (ü-ü-ü: ince), kal-dı (a-ı: kalın).
+          </div>
+        </div>
+
+        <div class="topic-group">
+          <div class="topic-title">Küçük Ünlü Uyumu (Düzlük-Yuvarlaklık Uyumu)</div>
+          <ul class="academic-list">
+            <li><strong>Kural 1:</strong> Düz ünlüden (a, e, ı, i) sonra düz ünlü (a, e, ı, i) gelir.</li>
+            <li><strong>Kural 2:</strong> Yuvarlak ünlüden (o, ö, u, ü) sonra ya <strong>düz-geniş (a, e)</strong> ya da <strong>dar-yuvarlak (u, ü)</strong> gelebilir. Yuvarlak ünlüden sonra asla düz-dar (ı, i) veya geniş-yuvarlak (o, ö) GELEMEZ!</li>
+            <li><em>Bozan örnekler:</em> armut (u'dan sonra t gelmiş ama a'dan sonra u gelemez!), yağmur, çamur, karpuz, kavun.</li>
+          </ul>
+        </div>
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 11 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u11-q1">
+<div class="mini-q-title">1. Aşağıdaki eklerden hangisi büyük ünlü uyumunu bozabilen 7 ekten değildir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u11-q1', '7 ek: -ki, -ken, -yor, -leyin, -gil, -(i)mtırak, -daş. -ler çift şekillidir.')">A) -yor eki</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u11-q1', '7 ek: -ki, -ken, -yor, -leyin, -gil, -(i)mtırak, -daş. -ler çift şekillidir.')">B) -ken eki</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u11-q1', '7 ek: -ki, -ken, -yor, -leyin, -gil, -(i)mtırak, -daş. -ler çift şekillidir.')">C) -gil eki</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u11-q1', '7 ek: -ki, -ken, -yor, -leyin, -gil, -(i)mtırak, -daş. -ler çift şekillidir.')">D) -ler eki</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u11-q2">
+<div class="mini-q-title">2. Türkçe kökenli sözcüklerde /o/ ve /ö/ ünlüleri nerede bulunur?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u11-q2', 'Türkçede o/ö yalnız ilk hecede bulunur (-yor eki istisnadır).')">A) Yalnız ilk hecede</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u11-q2', 'Türkçede o/ö yalnız ilk hecede bulunur (-yor eki istisnadır).')">B) Her hecede serbestçe</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u11-q2', 'Türkçede o/ö yalnız ilk hecede bulunur (-yor eki istisnadır).')">C) Yalnız son hecede</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u11-q2', 'Türkçede o/ö yalnız ilk hecede bulunur (-yor eki istisnadır).')">D) Yalnız çift ünlülerde</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u11-q3">
+<div class="mini-q-title">3. Aşağıdaki sözcüklerden hangisi küçük ünlü uyumuna uymaz?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u11-q3', 'Yağmur (a → u): Düz ünlüden sonra yuvarlak ünlü gelemez.')">A) Bilezik</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u11-q3', 'Yağmur (a → u): Düz ünlüden sonra yuvarlak ünlü gelemez.')">B) Oduncu</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u11-q3', 'Yağmur (a → u): Düz ünlüden sonra yuvarlak ünlü gelemez.')">C) Yağmur</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u11-q3', 'Yağmur (a → u): Düz ünlüden sonra yuvarlak ünlü gelemez.')">D) Gözlük</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+    <section class="unit-section" id="u12" data-group="vize">
+      <div class="unit-header vize">
+        <div>
+          <span class="unit-title">Ünite 12 — Ses Bilgisi II: Ses Olayları ve Hoca Tuzakları</span>
+          <span class="unit-badge">Vize / Tüm Dönem • Hafta 6–9 + Video</span>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" data-unit-check="u12" onchange="toggleUnitDone('u12', this.checked)">
+          <span>Tamamlandı</span>
+        </label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <div class="topic-title">Sınavda Çıkan Ses Olayları Analiz Tablosu</div>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Ses Olayı</th>
+                <th>Kural ve Mantık</th>
+                <th>Sınav Örnekleri</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ünlü Düşmesi</strong></td>
+                <td>İkinci hecesinde dar ünlü (ı, i, u, ü) olan sözcüklere ünlüyle başlayan ek gelince orta hece ünlüsü düşer. Birleşik sözcüklerde "aşınma" olur.</td>
+                <td>gönül-ü → <strong>gönlü</strong>, fetih-i → <strong>fethi</strong>, bağır-ı → <strong>bağrı</strong>, hüküm-etmek → <strong>hükmetmek</strong>, kayıp-olmak → kaybolmak, kahve altı → kahvaltı, pazar ertesi → pazartesi</td>
+              </tr>
+              <tr>
+                <td><strong>Ünlü Daralması</strong></td>
+                <td>Son sesi düz-geniş (a, e) olan eylemlere <strong>-yor</strong> eki gelince veya "de-", "ye-" fiillerine <strong>-y-</strong> kaynaştırma gelince a/e sesleri ı, i, u, ü olur.</td>
+                <td>etki-le-yor → <strong>etkiliyor</strong>, inle-yor → <strong>inliyor</strong>, anla-yor → <strong>anlıyor</strong>, de-y-ecek → <strong>diyecek</strong>, ye-y-en → <strong>yiyen</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Ünsüz Yumuşaması (Tonlulaşma)</strong></td>
+                <td>Son sesi p, ç, t, k olan kelimeye ünlüyle başlayan ek gelince b, c, d, g/ğ sesine dönüşür.</td>
+                <td>ver-dik-i → <strong>verdiği</strong>, müzik-i → <strong>müziği</strong>, toprak-ı → <strong>toprağını</strong>, kanat-ı → kanadı</td>
+              </tr>
+              <tr>
+                <td><strong>Yumuşamaya Aykırılık</strong></td>
+                <td>Ünlüyle başlayan ek almasına rağmen p, ç, t, k seslerinin yumuşamaması durumudur: 1) Tek heceliler, 2) Yabancı sözcükler, 3) -t yapım eki.</td>
+                <td>ölç-üt-ü → <strong>ölçütü</strong>, üret-im-i → <strong>üretimi</strong>, taşıt-a → <strong>taşıta</strong>, hukuk-u → hukuku, hayat-ı → hayatı, ip-i → ipi, top-u → topu</td>
+              </tr>
+              <tr>
+                <td><strong>Ünsüz Benzeşmesi (Sertleşme)</strong></td>
+                <td>Fıstıkçı Şahap (f, s, t, k, ç, ş, h, p) ile biten kelimeye c, d, g ile başlayan ek gelince ç, t, k'ye sertleşir.</td>
+                <td>sanat-cı → <strong>sanatçı</strong>, yamaç-dan → <strong>yamaçtan</strong>, belirmiş-di → <strong>belirmişti</strong>, değiş-di → <strong>değişti</strong>, hükmetmek-den → <strong>hükmetmekten</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Ünsüz Düşmesi</strong></td>
+                <td>Genellikle -k ile biten sözcüklere -cık, -cik küçültme eki gelince k düşer.</td>
+                <td>küçük-cük → <strong>küçücük</strong>, yumuşak-cık → <strong>yumuşacık</strong>, ufak-cık → ufacık, alçak-l-mak → alçalmak</td>
+              </tr>
+              <tr>
+                <td><strong>Ünsüz Türemesi (İkizleşme)</strong></td>
+                <td>Arapça kökenli bazı kelimeler ünlü ek aldığında veya etmek/olmak yardımcı eylemi aldığında kökteki ünsüz ikizleşir.</td>
+                <td>af + etmek → <strong>affetmek</strong>, his + etmek → <strong>hissetmek</strong>, hak + ı → <strong>hakkı</strong>, ret + etmek → <strong>reddetmek</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Dudak Ünsüzü Benzeşmesi (n-m)</strong></td>
+                <td>/b/ ünsüzü kendinden önceki /n/ sesini /m/'ye dönüştürür. Özel isim ve birleşikte yazıda gösterilmez!</td>
+                <td>saklanbaç → <strong>saklambaç</strong>, penbe → <strong>pembe</strong>. (Değişmeyen: Safranbolu, sonbahar, onbaşı)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+<div class="callout-box callout-blue">
+  <div class="callout-title">📌 Hoca Vurgusu: Günlük Konuşmada Aşınma ve Kaynaştırma (Hafta 7)</div>
+  Hızlı konuşmada hece yutumu ve aşınma görülür: <em>“Ne yapıyorsun?” → “Napıyon?”</em>, <em>“Ne için?” → “Niçin?”</em>, <em>“Pazar ertesi” → “Pazartesi”</em>. İki ünlü yan yana gelemeyeceği için araya koruyucu kaynaştırma ünsüzleri (<strong>y, ş, s, n</strong>) girer: <em>kapı-y-a, iki-ş-er, masa-s-ı, ev-i-n-e</em>.
+</div>
+
+        <div class="checkpoint-card"><div class="checkpoint-header">🎯 Ünite 12 — Hızlı Kontrol (3 Soru)</div>
+<div class="mini-q" id="u12-q1">
+<div class="mini-q-title">1. Aşağıdaki sözcüklerin hangisinde türetme sırasında ünlü düşmesi vardır?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u12-q1', 'çevir-e → çevre türetme sırasındadır; diğerleri çekim ekiyledir.')">A) Burnu</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u12-q1', 'çevir-e → çevre türetme sırasındadır; diğerleri çekim ekiyledir.')">B) Aklı</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u12-q1', 'çevir-e → çevre türetme sırasındadır; diğerleri çekim ekiyledir.')">C) Oğlu</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u12-q1', 'çevir-e → çevre türetme sırasındadır; diğerleri çekim ekiyledir.')">D) Çevre</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u12-q2">
+<div class="mini-q-title">2. Hangi sözcükte ünsüz yumuşamasına aykırılık söz konusudur?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u12-q2', 'ölç-üt-ü (-t eki) sert kalır, yumuşamaz.')">A) Ağacı</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u12-q2', 'ölç-üt-ü (-t eki) sert kalır, yumuşamaz.')">B) Ölçütü</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u12-q2', 'ölç-üt-ü (-t eki) sert kalır, yumuşamaz.')">C) Müziği</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u12-q2', 'ölç-üt-ü (-t eki) sert kalır, yumuşamaz.')">D) Kanadı</button>
+</div><div class="mini-feedback"></div></div>
+<div class="mini-q" id="u12-q3">
+<div class="mini-q-title">3. 'Geçiyor' fiilinde ünlü daralması olmamasının sebebi nedir?</div>
+<div class="mini-options">
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, true, 'u12-q3', 'geç-i-yor fiilinde dar geniş ünlü (a/e) değil, yardımcı ünlü vardır.')">A) -i- yardımcı ünlü olması</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u12-q3', 'geç-i-yor fiilinde dar geniş ünlü (a/e) değil, yardımcı ünlü vardır.')">B) Fiilin tek heceli olmaması</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u12-q3', 'geç-i-yor fiilinde dar geniş ünlü (a/e) değil, yardımcı ünlü vardır.')">C) Sert ünsüzle başlamaması</button>
+<button type="button" class="mini-opt-btn" onclick="checkMini(this, false, 'u12-q3', 'geç-i-yor fiilinde dar geniş ünlü (a/e) değil, yardımcı ünlü vardır.')">D) Yabancı kökenli olması</button>
+</div><div class="mini-feedback"></div></div>
+</div>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer>
+    <p><strong>Aksaray Üniversitesi (ASÜ) — TDB101 Türk Dili I</strong></p>
+    <p>Final ve Tüm Dönem Konu Rehberi • Tüm ilerleme verileri tarayıcında (localStorage) saklanır.</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'tdb101_final_progress';
+
+    function getProgress() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+      catch (e) { return {}; }
+    }
+    function saveProgress(p) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+
+    function toggleUnitDone(uid, checked) {
+      const p = getProgress();
+      p.units = p.units || {};
+      p.units[uid] = !!checked;
+      saveProgress(p);
+    }
+
+    function syncCheckboxes() {
+      const p = getProgress();
+      const map = p.units || {};
+      document.querySelectorAll('[data-unit-check]').forEach(cb => {
+        cb.checked = !!map[cb.getAttribute('data-unit-check')];
+      });
+    }
+
+    function filterGroup(group, btn) {
+      document.querySelectorAll('.unit-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.unit-section').forEach(sec => {
+        const match = group === 'all' || sec.getAttribute('data-group') === group;
+        sec.classList.toggle('hidden', !match);
+      });
+    }
+
+    function jumpToUnit(uid) {
+      const sec = document.getElementById(uid);
+      if (!sec) return;
+      if (sec.classList.contains('hidden')) {
+        const allBtn = document.querySelector('.unit-pill[data-filter="all"]');
+        filterGroup('all', allBtn);
+      }
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', '#' + uid); } catch (e) {}
+    }
+
+    function openFromHash() {
+      const h = (location.hash || '').replace('#', '').trim();
+      if (h && document.getElementById(h)) {
+        const allBtn = document.querySelector('.unit-pill[data-filter="all"]');
+        filterGroup('all', allBtn);
+        setTimeout(() => document.getElementById(h).scrollIntoView({ behavior: 'auto', block: 'start' }), 30);
+      }
+    }
+
+    function searchContent() {
+      const term = document.getElementById('topicSearch').value.toLowerCase().trim();
+      document.querySelectorAll('.unit-section').forEach(sec => {
+        if (!term) {
+          sec.style.display = '';
+          sec.querySelectorAll('.topic-group, .mini-q').forEach(g => g.style.display = '');
+          return;
+        }
+        let anyVisible = false;
+        sec.querySelectorAll('.topic-group, .mini-q').forEach(g => {
+          const hit = g.innerText.toLowerCase().includes(term);
+          g.style.display = hit ? '' : 'none';
+          if (hit) anyVisible = true;
+        });
+        sec.style.display = anyVisible ? '' : 'none';
+      });
+    }
+
+    function checkMini(btn, isCorrect, qid, fbText) {
+      const box = document.getElementById(qid);
+      if (!box) return;
+      box.querySelectorAll('.mini-opt-btn').forEach(b => b.disabled = true);
+      const fb = box.querySelector('.mini-feedback');
+      if (isCorrect) {
+        btn.classList.add('correct');
+        fb.className = 'mini-feedback show callout-box callout-green';
+        fb.innerHTML = '<strong>Doğru:</strong> ' + fbText;
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'mini-feedback show callout-box callout-red';
+        fb.innerHTML = '<strong>Dikkat:</strong> ' + fbText;
+      }
+    }
+
+    window.addEventListener('hashchange', openFromHash);
+    syncCheckboxes();
+    openFromHash();
+  </script>
+</body>
+</html>

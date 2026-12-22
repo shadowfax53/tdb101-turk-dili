@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfabe, Dil Aileleri ve Ses Bilgisi Atölyesi | TDB101 Türk Dili I</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #e2e8f0;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+      --amber-bg: #fffbeb;
+      --amber-border: #d97706;
+      --amber-text: #92400e;
+      --blue-bg: #eff6ff;
+      --blue-border: #2563eb;
+      --blue-text: #1e40af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 1.85rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-inner { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.22rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+    header h1 { font-size: 1.75rem; margin-bottom: 0.35rem; }
+    header p { color: #cbd5e0; font-size: 0.96rem; max-width: 850px; }
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      padding: 0.45rem 0.92rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+    .nav-link.gold-pill { border: 1px solid var(--accent-gold); background: #fffaf0; color: #8c631e; }
+    .nav-link.gold-pill:hover { background: var(--accent-gold); color: #fff; }
+    main { max-width: 1140px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .ws-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .ws-tab {
+      background: #fff;
+      border: 2px solid var(--border-color);
+      color: var(--brand-navy);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .ws-tab.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.3rem 1.4rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card h2 { color: var(--brand-navy); font-size: 1.18rem; margin-bottom: 0.4rem; }
+    .card .lead { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.95rem; }
+    .pill-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+    .pill {
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--brand-navy);
+    }
+    .pill.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { border: 1px solid var(--border-color); padding: 0.52rem 0.68rem; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: var(--brand-navy); font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+    .tag {
+      display: inline-block;
+      padding: 0.14rem 0.48rem;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #edf2f7;
+      color: var(--brand-navy);
+      margin-right: 0.25rem;
+    }
+    .tag.gold { background: #fef3c7; color: #92400e; }
+    .tag.green { background: #dcfce7; color: #166534; }
+    .tag.red { background: #fee2e2; color: #991b1b; }
+    .tag.blue { background: #dbeafe; color: #1e40af; }
+    .quiz-grid { display: grid; gap: 0.85rem; margin-top: 0.85rem; }
+    .q-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.9rem 1.05rem;
+    }
+    .q-title { font-weight: 600; font-size: 0.93rem; margin-bottom: 0.55rem; }
+    .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.45rem; }
+    .q-btn {
+      text-align: left;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .q-btn:hover:not(:disabled) { border-color: var(--brand-navy); background: #edf2f7; }
+    .q-btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .q-btn.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .q-fb { margin-top: 0.45rem; font-size: 0.84rem; color: var(--text-secondary); }
+    .score-chip {
+      display: inline-block;
+      background: #fffaf0;
+      border: 1px solid var(--accent-gold);
+      color: #7c5210;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .paragraph-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.2rem;
+      font-size: 1.02rem;
+      line-height: 1.85;
+      margin-bottom: 0.95rem;
+    }
+    .st {
+      display: inline-block;
+      padding: 0.08rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0 1px;
+    }
+    .st-dusme { background: #fee2e2; color: #991b1b; border-bottom: 2px solid #ef4444; }
+    .st-daralma { background: #fef3c7; color: #92400e; border-bottom: 2px solid #f59e0b; }
+    .st-yumusama { background: #dcfce7; color: #166534; border-bottom: 2px solid #22c55e; }
+    .st-benzesme { background: #dbeafe; color: #1e40af; border-bottom: 2px solid #3b82f6; }
+    .st-aykiri { background: #f3e8ff; color: #6b21a8; border-bottom: 2px solid #a855f7; }
+    .st-tureme { background: #ffedd5; color: #9a3412; border-bottom: 2px solid #f97316; }
+    .breakdown-list { list-style: none; display: grid; gap: 0.45rem; }
+    .breakdown-list li {
+      background: #f8fafc;
+      border-left: 4px solid var(--brand-navy);
+      padding: 0.5rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.89rem;
+    }
+    .tester-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .tester-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .btn {
+      background: var(--brand-navy);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.6rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--brand-navy-light); }
+    .word-result {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      display: none;
+      font-size: 0.9rem;
+    }
+    .word-result.show { display: block; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.75rem; }
+    .mini-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-gold);
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+    }
+    footer {
+      background: var(--brand-navy);
+      color: #a0aec0;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="course-tag">Final + Vize Köprüsü • İnteraktif Laboratuvar</span>
+      <h1>Alfabe, Dil Aileleri ve Ses Bilgisi Atölyesi</h1>
+      <p>13 alfabeyi yön ve sebebe göre filtrele, 24 dünya dilinin köken-yapı sınıflamasını test et ve canlı kelime analiziyle ses bilgisi kurallarını pekiştir.</p>
+    </div>
+  </header>
+
+  <nav class="portal-nav">
+    <div class="portal-nav-inner">
+      <a href="index.html" class="nav-link">🏠 Ana Sayfa</a>
+      <a href="konu_calisma_rehberi.html" class="nav-link">📖 12 Ünite Konu Rehberi</a>
+      <a href="noktalama_atolyesi.html" class="nav-link">✒️ Noktalama Atölyesi</a>
+      <a href="alfabe_ve_dil_atolyesi.html" class="nav-link active">🌍 Alfabe, Dil &amp; Ses</a>
+      <a href="final_deneme_sinavi.html" class="nav-link gold-pill">✍️ 6 Final Provası (200 Soru)</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="ws-tabs">
+      <button type="button" class="ws-tab active" onclick="switchTab('alfabe', this)">1. 13 Alfabe Matrisi &amp; 15 Soru</button>
+      <button type="button" class="ws-tab" onclick="switchTab('dil', this)">2. 24 Dünya Dili &amp; 12 Soru</button>
+      <button type="button" class="ws-tab" onclick="switchTab('ses', this)">3. Ses Bilgisi Laboratuvarı</button>
+    </div>
+
+    <!-- TAB 1: ALFABE -->
+    <section class="panel active" id="tab-alfabe">
+      <div class="card">
+        <h2>13 Alfabe Karşılaştırma Matrisi</h2>
+        <p class="lead">Yön veya kullanım sebebine göre süzerek alfabelerin kritik sınav özelliklerini karşılaştır.</p>
+        <div class="pill-bar" id="alfDirFilters">
+          <button type="button" class="pill active" onclick="filterAlf('dir', 'all', this)">Tüm Yönler (13)</button>
+          <button type="button" class="pill" onclick="filterAlf('dir', 'sag', this)">Sağdan Sola</button>
+          <button type="button" class="pill" onclick="filterAlf('dir', 'sol', this)">Soldan Sağa</button>
+          <button type="button" class="pill" onclick="filterAlf('dir', 'yukari', this)">Yukarıdan Aşağı</button>
+        </div>
+        <div class="pill-bar" id="alfTypeFilters">
+          <button type="button" class="pill active" onclick="filterAlf('type', 'all', this)">Tüm Türler</button>
+          <button type="button" class="pill" onclick="filterAlf('type', 'milli', this)">Millî / Damga</button>
+          <button type="button" class="pill" onclick="filterAlf('type', 'dini', this)">Dinî</button>
+          <button type="button" class="pill" onclick="filterAlf('type', 'ticari', this)">Ticari</button>
+          <button type="button" class="pill" onclick="filterAlf('type', 'zorlama', this)">Zorlama</button>
+          <button type="button" class="pill" onclick="filterAlf('type', 'modern', this)">Baskısız / Modern</button>
+          <button type="button" class="pill" onclick="filterAlf('type', 'turkdisi', this)">Türk Dışı Kullanım</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Alfabe</th><th>Yön</th><th>Tür / Sebep</th><th>Dönem &amp; Kullanıcı</th><th>Sınav Anahtarı</th></tr>
+            </thead>
+            <tbody id="alfBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h2>“Hangi Alfabe?” — 15 Soruluk Eşleştirme Kampı</h2>
+          <span class="score-chip" id="alfQuizScore">Skor: 0 / 15</span>
+        </div>
+        <div class="quiz-grid" id="alfQuizGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DİL AİLELERİ -->
+    <section class="panel" id="tab-dil">
+      <div class="card">
+        <h2>24 Dünya Dili: Köken ve Yapı Tablosu</h2>
+        <p class="lead">Dil ailesi ve yapı tipine göre filtreleyip Türkçe ile akraba ve benzer dilleri ayırt et.</p>
+        <div class="pill-bar" id="dilFamilyFilters">
+          <button type="button" class="pill active" onclick="filterDil('fam', 'all', this)">Tüm Aileler (24)</button>
+          <button type="button" class="pill" onclick="filterDil('fam', 'Ural-Altay', this)">Ural-Altay</button>
+          <button type="button" class="pill" onclick="filterDil('fam', 'Hint-Avrupa', this)">Hint-Avrupa</button>
+          <button type="button" class="pill" onclick="filterDil('fam', 'Hami-Sami', this)">Hami-Sami</button>
+          <button type="button" class="pill" onclick="filterDil('fam', 'Çin-Tibet', this)">Çin-Tibet</button>
+          <button type="button" class="pill" onclick="filterDil('fam', 'Bantu', this)">Bantu</button>
+          <button type="button" class="pill" onclick="filterDil('fam', 'Bağımsız', this)">Baskça (Özel)</button>
+        </div>
+        <div class="pill-bar" id="dilStructFilters">
+          <button type="button" class="pill active" onclick="filterDil('str', 'all', this)">Tüm Yapılar</button>
+          <button type="button" class="pill" onclick="filterDil('str', 'Eklemeli', this)">Eklemeli (Bitişken)</button>
+          <button type="button" class="pill" onclick="filterDil('str', 'Çekimli', this)">Çekimli (Bükümlü)</button>
+          <button type="button" class="pill" onclick="filterDil('str', 'Tek Heceli', this)">Tek Heceli (Ayrımlı)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Dil</th><th>Dil Ailesi</th><th>Alt Kol</th><th>Yapı Tipi</th><th>Not</th></tr>
+            </thead>
+            <tbody id="dilBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h2>“Hangi Aile / Yapı?” — 12 Soruluk Hızlı Eşleştirme</h2>
+          <span class="score-chip" id="dilQuizScore">Skor: 0 / 12</span>
+        </div>
+        <div class="quiz-grid" id="dilQuizGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SES BİLGİSİ -->
+    <section class="panel" id="tab-ses">
+      <div class="card">
+        <h2>Paragraf Ses Olayı İnceleyici (Çıkmış 3 Soru + 3 Özgün)</h2>
+        <p class="lead">Renkler: <span class="st st-dusme">Ünlü/Ünsüz Düşmesi</span> <span class="st st-daralma">Daralma</span> <span class="st st-yumusama">Yumuşama</span> <span class="st st-benzesme">Benzeşme</span> <span class="st st-aykiri">Aykırılık</span> <span class="st st-tureme">Türeme</span></p>
+        <div class="pill-bar" id="sesPills"></div>
+        <div class="paragraph-box" id="sesParagraph"></div>
+        <ul class="breakdown-list" id="sesBreakdown"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Canlı Kelime Ses Kuralı Analiz Aracı</h2>
+        <p class="lead">Bir kelime yaz; Büyük Ünlü Uyumu, Küçük Ünlü Uyumu ve Türkçenin temel fonetik kurallarına (o/ö, l/r, çift ünsüz, b/c/d/g bitiş, iki ünlü yan yana, 7 uyum bozan ek) göre anında test et.</p>
+        <div class="tester-row">
+          <input type="text" id="wordInput" class="tester-input" placeholder="Örn: akşamki, limon, tiyatro, plan, gözlük, yağmur, kitap" onkeydown="if(event.key==='Enter') analyzeWord()">
+          <button type="button" class="btn" onclick="analyzeWord()">Analiz Et</button>
+        </div>
+        <div class="word-result" id="wordResult"></div>
+      </div>
+
+      <div class="card">
+        <h2>Yumuşamaya Aykırılık ve Hoca Tuzakları Özeti</h2>
+        <div class="grid-3">
+          <div class="mini-box">
+            <strong>1. Tek Heceliler</strong><br>
+            top → topu, ip → ipi, süt → sütü, saç → saçı, ok → oku, tek → teki (istisnalar: çok→çoğu, dip→dibi, kap→kabı).
+          </div>
+          <div class="mini-box">
+            <strong>2. -t Yapım Eki ve Yabancılar</strong><br>
+            ölçüt → ölçütü, üretim → üretimi, taşıt → taşıta; hukuk → hukuku, hayat → hayatı, millet → milleti, devlet → devleti.
+          </div>
+          <div class="mini-box">
+            <strong>3. Türetmede Düşme &amp; Şedde Rücu</strong><br>
+            çevir→çevre, eğir→evre, kavuş→kavşak, ayır→ayrılmak, sarı→sararmak. Arapça şeddeliler: hakkı, sırrı, hissi (aslına rücu).
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Aksaray Üniversitesi (ASÜ) — TDB101 Türk Dili I</strong></p>
+    <p>Alfabe, Dil Aileleri ve Ses Bilgisi Atölyesi • Tüm veriler çevrimdışı çalışır.</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'tdb101_final_progress';
+    function getProgress() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
+    }
+    function saveProgress(p) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+    function switchTab(id, btn) {
+      document.querySelectorAll('.ws-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+    }
+
+    // ---- 13 ALFABE ----
+    const ALFABELER = [
+      { n: "1. Köktürk (Runik)", dir: "yukari", dirLbl: "Yukarıdan aşağı, sağdan sola", type: "milli", typeLbl: "Millî / Damga", when: "687–692 → (~1300 yıl)", key: "Türk damgalarından doğdu. En eski metin: Çoyr Yazıtı. Yalnız Irk Bitig’de kâğıda fırçayla." },
+      { n: "2. Mani", dir: "sag", dirLbl: "Sağdan sola", type: "dini", typeLbl: "Dinî", when: "8–9. yy • Uygurlar", key: "İranlı Mani (3. yy), Bögü Kağan. İnanç etkisiyle kullanılan ilk alfabe." },
+      { n: "3. Soğut", dir: "sag", dirLbl: "Sağdan sola", type: "ticari", typeLbl: "Ticari", when: "8–11. yy • Uygurlar", key: "4–10. yy Orta Asya ortak iletişim dili; ticari üstünlükle sınırlı kullanıldı." },
+      { n: "4. Uygur", dir: "sag", dirLbl: "Sağdan sola", type: "milli", typeLbl: "Millî / Kültür", when: "8–17. yy • Doğu Türkistan–İstanbul", key: "İkinci millî alfabe. Kaşgarlı Mahmud 'Türk alfabesi' dedi." },
+      { n: "5. Brahmi", dir: "sol", dirLbl: "Soldan sağa", type: "dini", typeLbl: "Dinî (Hece)", when: "Eski Uygur • Çok az", key: "Kast sistemine dayalı Brahmanizm etkisi; hece alfabesi." },
+      { n: "6. Tibet", dir: "sol", dirLbl: "Soldan sağa", type: "dini", typeLbl: "Dinî (Hece)", when: "Eski Uygur • Sınırlı", key: "Tibetli Budist misyonerlerden öğrenilen hece alfabesi." },
+      { n: "7. Süryani", dir: "sag", dirLbl: "Sağdan sola", type: "dini", typeLbl: "Dinî", when: "Eski Uygur", key: "Âramî doğu Hristiyan topluluğu; Hristiyan Uygurlarca kullanıldı." },
+      { n: "8. İbrani (Asurî)", dir: "sag", dirLbl: "Sağdan sola", type: "dini", typeLbl: "Dinî", when: "16–18. yy • Hazar/Karay", key: "Musevî Karay ve Hazar Türkleri dinî eserlerde kullandı." },
+      { n: "9. Grek", dir: "sol", dirLbl: "Soldan sağa", type: "dini", typeLbl: "Dinî / Siyasi", when: "Orta Çağ • Bizans", key: "Hun, Avar, Peçenek, Uz ve Kuman sınır paralı askerleri kullandı." },
+      { n: "10. Ermeni", dir: "sol", dirLbl: "Soldan sağa", type: "turkdisi", typeLbl: "Türk Dışı", when: "Osmanlı / Modern", key: "Türkler kullanmadı; Ermeniler Türkçe eserler yazmakta kullandı." },
+      { n: "11. Arap", dir: "sag", dirLbl: "Sağdan sola", type: "dini", typeLbl: "Dinî / Yaygın", when: "10–20. yy (+İran/Irak/Uygur)", key: "En uzun ve en yaygın alfabe. Hurûfilik, hat sanatı, Tanzimat reformu." },
+      { n: "12. Kiril", dir: "sol", dirLbl: "Soldan sağa", type: "zorlama", typeLbl: "Zorlama", when: "1938 sonrası • SSCB", key: "Aziz Cyrill ve Methodius; İlminsky; 21 yazı dili. Zorla kabul ettirilen tek alfabe." },
+      { n: "13. Latin", dir: "sol", dirLbl: "Soldan sağa", type: "modern", typeLbl: "Baskısız / Modern", when: "1920’ler → • 1 Kas 1928", key: "Dinî neden/baskı olmadan kullanılan tek alfabe. 1917 Yakut, 1922 Azerbaycan." }
+    ];
+
+    let alfDir = 'all', alfType = 'all';
+    function filterAlf(kind, val, btn) {
+      if (kind === 'dir') {
+        alfDir = val;
+        document.querySelectorAll('#alfDirFilters .pill').forEach(p => p.classList.remove('active'));
+      } else {
+        alfType = val;
+        document.querySelectorAll('#alfTypeFilters .pill').forEach(p => p.classList.remove('active'));
+      }
+      if (btn) btn.classList.add('active');
+      renderAlfTable();
+    }
+    function renderAlfTable() {
+      const list = ALFABELER.filter(a =>
+        (alfDir === 'all' || a.dir === alfDir) &&
+        (alfType === 'all' || a.type === alfType)
+      );
+      document.getElementById('alfBody').innerHTML = list.map(a => `
+        <tr>
+          <td><strong>${a.n}</strong></td>
+          <td>${a.dirLbl}</td>
+          <td><span class="tag ${a.type === 'zorlama' ? 'red' : (a.type === 'modern' ? 'green' : 'gold')}">${a.typeLbl}</span></td>
+          <td>${a.when}</td>
+          <td>${a.key}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="5">Bu filtreye uyan alfabe yok.</td></tr>';
+    }
+
+    const ALF_QUIZ = [
+      { q: "Yalnızca Irk Bitig adlı fal kitabında kâğıt üzerine fırçayla yazılan alfabe?", opts: ["Mani", "Köktürk", "Uygur", "Soğut"], a: 1 },
+      { q: "İnanç sisteminin etkisiyle Türklerin kullandığı İLK alfabe?", opts: ["Arap", "Süryani", "Mani", "Brahmi"], a: 2 },
+      { q: "Kaşgarlı Mahmud’un 'Türk alfabesi' olarak adlandırdığı alfabe?", opts: ["Köktürk", "Arap", "Uygur", "Latin"], a: 2 },
+      { q: "Türkler tarafından kullanılmayıp Türkçe eser yazımında kullanılan alfabe?", opts: ["Ermeni", "Grek", "İbrani", "Tibet"], a: 0 },
+      { q: "Türklere zorla kabul ettirilmiş tek alfabe?", opts: ["Arap", "Kiril", "Grek", "Süryani"], a: 1 },
+      { q: "Dinî bir nedenle veya baskıyla kullanılmayan tek alfabe?", opts: ["Latin", "Mani", "Arap", "Kiril"], a: 0 },
+      { q: "Musevî Karay ve Hazar Türklerinin dinî eserlerinde kullandığı alfabe?", opts: ["Süryani", "İbrani", "Grek", "Tibet"], a: 1 },
+      { q: "Bizans sınırında ücretli asker olan Peçenek, Uz ve Kumanların kullandığı?", opts: ["Ermeni", "Latin", "Grek", "Kiril"], a: 2 },
+      { q: "Kast sistemli Brahmanizm etkisiyle çok az kullanılan hece alfabesi?", opts: ["Brahmi", "Soğut", "Mani", "Uygur"], a: 0 },
+      { q: "Tibetli Budist misyonerlerden öğrenilen hece alfabesi?", opts: ["Süryani", "Tibet", "İbrani", "Grek"], a: 1 },
+      { q: "Kutsallık algısının Hurûfilik mezhebini doğurduğu alfabe?", opts: ["Uygur", "Mani", "Arap", "Köktürk"], a: 2 },
+      { q: "4–10. yy Orta Asya’da ticari üstünlükle ortak dil olup Uygurlarca sınırlı kullanılan?", opts: ["Soğut", "Brahmi", "Tibet", "Kiril"], a: 0 },
+      { q: "Hristiyan Uygurlar tarafından Âramî kökeninden alınan alfabe?", opts: ["İbrani", "Süryani", "Grek", "Ermeni"], a: 1 },
+      { q: "9. yy’da Aziz Cyrill ve Methodius’un Grek alfabesinden oluşturduğu?", opts: ["Latin", "Ermeni", "Kiril", "Soğut"], a: 2 },
+      { q: "Tarihte en uzun süre ve en yaygın kullanılan alfabe?", opts: ["Köktürk", "Uygur", "Kiril", "Arap"], a: 3 }
+    ];
+
+    function renderAlfQuiz() {
+      const p = getProgress();
+      const map = p.alfabeQuiz || {};
+      const ok = ALF_QUIZ.filter((_, i) => map[i] === true).length;
+      document.getElementById('alfQuizScore').textContent = `Skor: ${ok} / ${ALF_QUIZ.length}`;
+      document.getElementById('alfQuizGrid').innerHTML = ALF_QUIZ.map((item, i) => `
+        <div class="q-item">
+          <div class="q-title">${i+1}. ${item.q}</div>
+          <div class="q-opts">
+            ${item.opts.map((o, oi) => `<button type="button" class="q-btn" id="aq-${i}-${oi}" onclick="answerAlfQ(${i}, ${oi})">${o}</button>`).join('')}
+          </div>
+          <div class="q-fb" id="aqfb-${i}"></div>
+        </div>
+      `).join('');
+    }
+    function answerAlfQ(i, oi) {
+      const item = ALF_QUIZ[i];
+      const ok = oi === item.a;
+      const p = getProgress();
+      p.alfabeQuiz = p.alfabeQuiz || {};
+      p.alfabeQuiz[i] = ok;
+      saveProgress(p);
+      item.opts.forEach((_, idx) => {
+        const b = document.getElementById(`aq-${i}-${idx}`);
+        b.disabled = true;
+        if (idx === item.a) b.classList.add('ok');
+        else if (idx === oi) b.classList.add('err');
+      });
+      document.getElementById(`aqfb-${i}`).textContent = ok ? 'Doğru!' : `Doğru cevap: ${item.opts[item.a]}`;
+      const okCnt = ALF_QUIZ.filter((_, k) => (p.alfabeQuiz || {})[k] === true).length;
+      document.getElementById('alfQuizScore').textContent = `Skor: ${okCnt} / ${ALF_QUIZ.length}`;
+    }
+
+    // ---- 24 DÜNYA DİLİ ----
+    const DILLER = [
+      ["Türkçe", "Ural-Altay", "Altay", "Eklemeli", "Sondan eklemeli, SOV, cinsiyet yok."],
+      ["Moğolca", "Ural-Altay", "Altay", "Eklemeli", "Söz dizimi ve ek yapısı Türkçeye çok yakın."],
+      ["Japonca", "Ural-Altay", "Altay", "Eklemeli", "Altay kolunda sayılır."],
+      ["Korece", "Ural-Altay", "Altay", "Eklemeli", "Altay kolunda sayılır."],
+      ["Macarca", "Ural-Altay", "Ural (Fin-Ugor)", "Eklemeli", "Durum eki çoğul ve iyelikten sonra gelir."],
+      ["Fince", "Ural-Altay", "Ural (Fin-Ugor)", "Eklemeli", "Türkçe ile yapı benzeri, sözcük bağı zayıf."],
+      ["İngilizce", "Hint-Avrupa", "Germen", "Çekimli", "Dünyada en yaygın; çekimde kök değişebilir."],
+      ["Almanca", "Hint-Avrupa", "Germen", "Çekimli", "Üçlü gramatikal cinsiyet vardır."],
+      ["Fransızca", "Hint-Avrupa", "Roman (Latin)", "Çekimli", "Latinceden türemiştir."],
+      ["İspanyolca", "Hint-Avrupa", "Roman (Latin)", "Çekimli", "Amerika kıtasında çok yaygındır."],
+      ["İtalyanca", "Hint-Avrupa", "Roman (Latin)", "Çekimli", "Latinceden türemiştir."],
+      ["Rusça", "Hint-Avrupa", "Slav", "Çekimli", "Kiril alfabesi kullanır."],
+      ["Lehçe", "Hint-Avrupa", "Slav", "Çekimli", "Slav kolunun Polonya dilidir."],
+      ["Farsça", "Hint-Avrupa", "Hint-İran (Asya)", "Çekimli", "Arap alfabesi kullansa da Hint-Avrupa’dır."],
+      ["Hintçe", "Hint-Avrupa", "Hint-İran (Asya)", "Çekimli", "Asya kolunun büyük dilidir."],
+      ["Yunanca", "Hint-Avrupa", "Avrupa (Bağımsız)", "Çekimli", "Slayt 4’te Avrupa koluna eklenir."],
+      ["Hititçe", "Hint-Avrupa", "Avrupa (Eski)", "Çekimli", "Anadolu’nun eski Hint-Avrupa dilidir."],
+      ["Arapça", "Hami-Sami", "Sami", "Çekimli", "Ünsüz kök sistemi (k-t-b)."],
+      ["İbranice", "Hami-Sami", "Sami", "Çekimli", "Kenanca diye de geçer; yaşayan Sami dili."],
+      ["Akatça", "Hami-Sami", "Sami", "Çekimli", "Mezopotamya’nın tarihî Sami dili."],
+      ["Çince", "Çin-Tibet", "Çin (Sin)", "Tek Heceli", "Ek yok; vurgu ve tonlama belirleyicidir."],
+      ["Tibetçe", "Çin-Tibet", "Tibet-Burma", "Tek Heceli", "Tek heceli / ayrımlı yapı."],
+      ["Baskça", "Bağımsız", "Avrupa özel", "Tek Heceli", "Slayt 12’de Avrupa’daki tek heceli örnek."],
+      ["Swahili", "Bantu", "Afrika dilleri", "Eklemeli", "Bantu = birçok dilde 'insan'."]
+    ];
+
+    let dilFam = 'all', dilStr = 'all';
+    function filterDil(kind, val, btn) {
+      if (kind === 'fam') {
+        dilFam = val;
+        document.querySelectorAll('#dilFamilyFilters .pill').forEach(p => p.classList.remove('active'));
+      } else {
+        dilStr = val;
+        document.querySelectorAll('#dilStructFilters .pill').forEach(p => p.classList.remove('active'));
+      }
+      if (btn) btn.classList.add('active');
+      renderDilTable();
+    }
+    function renderDilTable() {
+      const list = DILLER.filter(d =>
+        (dilFam === 'all' || d[1] === dilFam) &&
+        (dilStr === 'all' || d[3] === dilStr)
+      );
+      document.getElementById('dilBody').innerHTML = list.map(d => `
+        <tr>
+          <td><strong>${d[0]}</strong></td>
+          <td>${d[1]}</td>
+          <td>${d[2]}</td>
+          <td><span class="tag ${d[3] === 'Eklemeli' ? 'green' : (d[3] === 'Çekimli' ? 'blue' : 'gold')}">${d[3]}</span></td>
+          <td>${d[4]}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="5">Bu filtreye uyan dil yok.</td></tr>';
+    }
+
+    const DIL_QUIZ = [
+      { q: "Farsça hangi dil ailesindedir?", opts: ["Hami-Sami", "Hint-Avrupa", "Ural-Altay", "Çin-Tibet"], a: 1 },
+      { q: "Arapça yapı bakımından hangi gruptadır?", opts: ["Eklemeli", "Tek heceli", "Çekimli (Bükümlü)", "Ayrımlı"], a: 2 },
+      { q: "Avrupa’da tek heceli diller grubuna giren dil?", opts: ["Fince", "Baskça", "Macarca", "İtalyanca"], a: 1 },
+      { q: "Libya-Berber ve Eski Mısır dili hangi kola girer?", opts: ["Sami", "Hami", "Slav", "Germen"], a: 1 },
+      { q: "Bulgarca Hint-Avrupa’nın hangi kolundadır?", opts: ["Roman", "Germen", "Slav", "Hint-İran"], a: 2 },
+      { q: "Estonca hangi kolun üyesidir?", opts: ["Altay", "Ural", "Slav", "Sami"], a: 1 },
+      { q: "Swahili hangi grup içinde yer alır?", opts: ["Çin-Tibet", "Hami-Sami", "Bantu", "Ural-Altay"], a: 2 },
+      { q: "Vietnamca ve Kmerce hangi ailede yer alır?", opts: ["Çin-Tibet", "Hint-Avrupa", "Ural-Altay", "Bantu"], a: 0 },
+      { q: "Felemenkçe hangi kolun üyesidir?", opts: ["Roman", "Germen", "Slav", "Hint-İran"], a: 1 },
+      { q: "Hititçe hangi dil ailesine dâhil edilir?", opts: ["Hami-Sami", "Ural-Altay", "Hint-Avrupa", "Çin-Tibet"], a: 2 },
+      { q: "Çince yapı bakımından nasıl bir dildir?", opts: ["Eklemeli", "Çekimli", "Tek heceli", "Bükümlü"], a: 2 },
+      { q: "Akatça hangi alt gruptadır?", opts: ["Sami", "Hami", "Ural", "Altay"], a: 0 }
+    ];
+    function renderDilQuiz() {
+      const p = getProgress();
+      const map = p.dilQuiz || {};
+      const ok = DIL_QUIZ.filter((_, i) => map[i] === true).length;
+      document.getElementById('dilQuizScore').textContent = `Skor: ${ok} / ${DIL_QUIZ.length}`;
+      document.getElementById('dilQuizGrid').innerHTML = DIL_QUIZ.map((item, i) => `
+        <div class="q-item">
+          <div class="q-title">${i+1}. ${item.q}</div>
+          <div class="q-opts">
+            ${item.opts.map((o, oi) => `<button type="button" class="q-btn" id="dq-${i}-${oi}" onclick="answerDilQ(${i}, ${oi})">${o}</button>`).join('')}
+          </div>
+          <div class="q-fb" id="dqfb-${i}"></div>
+        </div>
+      `).join('');
+    }
+    function answerDilQ(i, oi) {
+      const item = DIL_QUIZ[i];
+      const ok = oi === item.a;
+      const p = getProgress();
+      p.dilQuiz = p.dilQuiz || {};
+      p.dilQuiz[i] = ok;
+      saveProgress(p);
+      item.opts.forEach((_, idx) => {
+        const b = document.getElementById(`dq-${i}-${idx}`);
+        b.disabled = true;
+        if (idx === item.a) b.classList.add('ok');
+        else if (idx === oi) b.classList.add('err');
+      });
+      document.getElementById(`dqfb-${i}`).textContent = ok ? 'Doğru!' : `Doğru cevap: ${item.opts[item.a]}`;
+      const okCnt = DIL_QUIZ.filter((_, k) => (p.dilQuiz || {})[k] === true).length;
+      document.getElementById('dilQuizScore').textContent = `Skor: ${okCnt} / ${DIL_QUIZ.length}`;
+    }
+
+    // ---- SES BİLGİSİ: 6 PARAGRAF ----
+    const SES_SAMPLES = [
+      {
+        label: "Çıkmış S-18",
+        html: `<span class="st st-yumusama">Verdiği</span> her uzun aranın <span class="st st-yumusama">ardından</span> yeni albümüyle <span class="st st-dusme">gönlümüzü</span> <span class="st st-dusme">fethetmeyi</span> başaran pop <span class="st st-yumusama">müziği</span> <span class="st st-benzesme">sanatçısı</span>, bu kez eski şarkılarını yeniden yorumlayarak geçmişe bugünün penceresinden bakıyor ve dinleyiciyi yine oldukça <span class="st st-daralma">etkiliyor</span>.`,
+        list: ["Yumuşama: verdiği (k>ğ), ardından (t>d), müziği (k>ğ).", "Ünlü düşmesi: gönlümüzü (gönül), fethetmeyi (fetih).", "Benzeşme: sanatçısı (c>ç).", "Daralma: etkiliyor (etki-le-yor → i).", "Sınav Cevabı: Ünsüz türemesi YOKTUR."]
+      },
+      {
+        label: "Çıkmış S-19",
+        html: `Önce baygın bir <span class="st st-dusme">iniltiydi</span> <span class="st st-benzesme">yamaçtan</span> duyulan, sonra bir gölge <span class="st st-benzesme">belirmişti</span> kuş uçmaz yoldan; köylünün titreterek <span class="st st-dusme">bağrı</span> yanık <span class="st st-yumusama">toprağını</span> <span class="st st-daralma">inliyor</span>, baktım, <span class="st st-benzesme">uzaktan</span> görünen bir kağnı.`,
+        list: ["Ünlü düşmesi: iniltiydi (inilti idi), bağrı (bağır-ı).", "Benzeşme: yamaçtan, belirmişti, uzaktan.", "Yumuşama: toprağını (k>ğ).", "Daralma: inliyor (inle-yor → i).", "Sınav Cevabı: Ünsüz düşmesi YOKTUR."]
+      },
+      {
+        label: "Çıkmış S-20 (Düzeltilmiş)",
+        html: `Eskiden ülkelerin <span class="st st-yumusama">zenginliğinin</span> <span class="st st-aykiri">ölçütü</span>, sahip olunan toprak ve doğal kaynakların <span class="st st-dusme">miktarıydı</span>; zenginleşmenin yolu, daha geniş topraklara <span class="st st-dusme">hükmetmek</span><span class="st st-benzesme">ten</span> geçiyordu. 20. yüzyılın ikinci yarısında bilimsel araştırmalara ağırlık vermesiyle bu anlayış <span class="st st-benzesme">değişti</span>, bilgi <span class="st st-aykiri">üretimi</span> önem kazandı.`,
+        list: ["Yumuşama: zenginliğinin (zenginlik-i → k>ğ). Not: 'ağırlık' kelimesinde yumuşama YOKTUR.", "Ünlü düşmesi: miktarıydı (miktar idi), hükmetmekten (hüküm).", "Benzeşme: hükmetmekten (d>t), değişti (d>t).", "Yumuşamaya aykırılık: ölçütü (ölç-üt-ü), üretimi (üret-im-i).", "Sınav Cevabı: 'geç-i-yor' yardımcı ünlüdür, Ünlü Daralması YOKTUR."]
+      },
+      {
+        label: "Özgün 1: Türetme",
+        html: `Köyün <span class="st st-dusme">çevresindeki</span> <span class="st st-dusme">kavşakta</span> <span class="st st-tureme">daracık</span> yoldan ilerleyen araç, <span class="st st-dusme">sararmış</span> otların üstünde durdu.`,
+        list: ["Türetmede ünlü düşmesi: çevresindeki (çevir-e), kavşakta (kavuş-ak), sararmış (sarı-ar-).", "Ünlü türemesi: daracık (dar-a-cık).", "Benzeşme: kavşakta (k+d → k+t)."]
+      },
+      {
+        label: "Özgün 2: Şedde & Düşme",
+        html: `Kendi <span class="st st-tureme">hakkını</span> arayan genç, <span class="st st-dusme">küçücük</span> bir deftere <span class="st st-tureme">sırrını</span> yazdı ve hızla <span class="st st-dusme">yükselen</span> merdivenden çıktı.`,
+        list: ["Ünsüz türemesi (şedde rücu): hakkını, sırrını.", "Ünsüz düşmesi: küçücük (küçük-cük), yükselen (yüksek-l-)."]
+      },
+      {
+        label: "Özgün 3: Aşınma & Aykırı",
+        html: `<span class="st st-dusme">Pazartesi</span> sabahı <span class="st st-dusme">kahvaltıda</span> konuşurken <span class="st st-aykiri">hukukun</span> ve <span class="st st-aykiri">devletin</span> önemini anlatıyor, bunu hiç <span class="st st-daralma">saklamıyordu</span>.`,
+        list: ["Aşınma (ünlü/hece düşmesi): pazartesi (pazar ertesi), kahvaltıda (kahve altı).", "Yumuşamaya aykırılık: hukukun, devletin.", "Daralma: saklamıyordu (sakla-ma-yor → ı)."]
+      }
+    ];
+    function initSes() {
+      document.getElementById('sesPills').innerHTML = SES_SAMPLES.map((s, i) =>
+        `<button type="button" class="pill${i === 0 ? ' active' : ''}" onclick="loadSes(${i}, this)">${s.label}</button>`
+      ).join('');
+      loadSes(0, document.querySelector('#sesPills .pill'));
+    }
+    function loadSes(idx, btn) {
+      document.querySelectorAll('#sesPills .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const s = SES_SAMPLES[idx];
+      document.getElementById('sesParagraph').innerHTML = s.html;
+      document.getElementById('sesBreakdown').innerHTML = s.list.map(x => `<li>${x}</li>`).join('');
+    }
+
+    // ---- CANLI KELİME ANALİZİ ----
+    function analyzeWord() {
+      const raw = document.getElementById('wordInput').value.trim();
+      const box = document.getElementById('wordResult');
+      if (!raw) return;
+      const w = raw.toLocaleLowerCase('tr-TR');
+      const kalin = ['a','ı','o','u'];
+      const ince = ['e','i','ö','ü'];
+      const duz = ['a','e','ı','i'];
+      const yuv = ['o','ö','u','ü'];
+      const darYuv = ['u','ü'];
+      const genDuz = ['a','e'];
+      const unluler = [...w].filter(c => kalin.includes(c) || ince.includes(c));
+      const notes = [];
+
+      if (unluler.length === 0) {
+        box.innerHTML = 'Sesli harf bulunamadı.';
+        box.classList.add('show');
+        return;
+      }
+      if (unluler.length === 1) {
+        notes.push('<strong>Büyük &amp; Küçük Ünlü Uyumu:</strong> Tek heceli sözcüklerde aranmaz.');
+      } else {
+        const hasK = unluler.some(v => kalin.includes(v));
+        const hasI = unluler.some(v => ince.includes(v));
+        notes.push(`<strong>Büyük Ünlü Uyumu:</strong> ${!(hasK && hasI) ? '✓ UYAR' : '✗ UYMAZ'} (${unluler.join(' - ')})`);
+        let ku = true, kuWhy = '';
+        for (let i = 0; i < unluler.length - 1; i++) {
+          const a = unluler[i], b = unluler[i+1];
+          if (duz.includes(a) && !duz.includes(b)) { ku = false; kuWhy = `${a} → ${b}`; break; }
+          if (yuv.includes(a) && !(genDuz.includes(b) || darYuv.includes(b))) { ku = false; kuWhy = `${a} → ${b}`; break; }
+        }
+        notes.push(`<strong>Küçük Ünlü Uyumu:</strong> ${ku ? '✓ UYAR' : `✗ UYMAZ (${kuWhy})`}`);
+      }
+
+      const rules = [];
+      if (['l','r'].includes(w[0])) rules.push(`Başta /${w[0]}/ sesi var (Türkçe kökenli olamaz; halkta İ${w} gibi söylenir).`);
+      const unsuzler = 'bcçdfgğhjklmnprsştvyz';
+      if (w.length >= 2 && unsuzler.includes(w[0]) && unsuzler.includes(w[1])) rules.push(`Kelime başında çift ünsüz (${w.slice(0,2)}) var (yabancı kökenli).`);
+      if (['b','c','d','g'].includes(w[w.length-1])) rules.push(`Sonunda /${w[w.length-1]}/ var (Türkçede p, ç, t, k bulunur).`);
+      for (let i = 1; i < unluler.length; i++) {
+        if ((unluler[i] === 'o' || unluler[i] === 'ö') && !w.includes('yor')) {
+          rules.push('İlk hece dışında /o/ veya /ö/ var (yabancı kökenli olabilir).');
+          break;
+        }
+      }
+      for (let i = 0; i < w.length - 1; i++) {
+        if ((kalin.includes(w[i]) || ince.includes(w[i])) && (kalin.includes(w[i+1]) || ince.includes(w[i+1]))) {
+          rules.push('İki ünlü yan yana gelmiş (Türkçe kökenli olamaz).');
+          break;
+        }
+      }
+      const bozan = ['yor','ken','leyin','gil','mtırak','daş','ki'];
+      const hitEk = bozan.filter(ek => w.endsWith(ek));
+      if (hitEk.length) rules.push(`Uyum bozabilen tek şekilli ek olasılığı: -${hitEk.join(', -')}`);
+
+      notes.push(`<strong>Fonetik Kontrol:</strong> ${rules.length ? rules.join(' • ') : '✓ Türkçenin temel ses özelliklerine aykırı bulgu yok.'}`);
+      box.innerHTML = `<h4 style="color:var(--brand-navy); margin-bottom:0.45rem;">“${raw}” Analizi</h4><ul style="padding-left:1.2rem;">${notes.map(n => `<li>${n}</li>`).join('')}</ul>`;
+      box.classList.add('show');
+    }
+
+    renderAlfTable();
+    renderAlfQuiz();
+    renderDilTable();
+    renderDilQuiz();
+    initSes();
+  </script>
+</body>
+</html>

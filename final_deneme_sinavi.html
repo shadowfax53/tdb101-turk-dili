@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6 Final Provası ve 200 Soruluk Sınav Simülatörü | TDB101 Türk Dili I</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #e2e8f0;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+      --blue-bg: #eff6ff;
+      --blue-border: #2563eb;
+      --blue-text: #1e40af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.58;
+      padding-bottom: 64px;
+    }
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 1.75rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-inner { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.22rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    header h1 { font-size: 1.72rem; margin-bottom: 0.35rem; }
+    header p { color: #cbd5e0; font-size: 0.95rem; max-width: 850px; }
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      padding: 0.45rem 0.92rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+    .nav-link.gold-pill { border: 1px solid var(--accent-gold); background: #fffaf0; color: #8c631e; }
+    main { max-width: 1140px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .top-mode-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.2rem; }
+    .top-mode-btn {
+      background: #fff;
+      border: 2px solid var(--border-color);
+      color: var(--brand-navy);
+      padding: 0.58rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .top-mode-btn.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; }
+    .prova-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+    .prova-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--brand-navy);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .prova-card.final { border-top-color: var(--accent-gold); }
+    .prova-card.selected { box-shadow: 0 0 0 2px var(--brand-navy); }
+    .prova-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: var(--brand-navy);
+    }
+    .prova-card.final .prova-badge { background: #fef3c7; color: #92400e; }
+    .prova-card h3 { font-size: 1rem; color: var(--brand-navy); }
+    .prova-card p { font-size: 0.84rem; color: var(--text-secondary); flex: 1; }
+    .btn {
+      background: var(--brand-navy);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.56rem 1rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--brand-navy-light); }
+    .btn.gold { background: var(--accent-gold); color: #1a202c; }
+    .btn.secondary { background: #edf2f7; color: var(--brand-navy); border: 1px solid var(--border-color); }
+    .control-bar {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .timer-box {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid #bfdbfe;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .switch-grp { display: flex; background: #e2e8f0; border-radius: 6px; padding: 2px; }
+    .switch-btn {
+      border: none;
+      background: none;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .switch-btn.active { background: #fff; color: var(--brand-navy); }
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .exam-layout { grid-template-columns: 1fr; } }
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.25rem 1.3rem;
+      margin-bottom: 1rem;
+    }
+    .q-card.answered { border-left: 4px solid var(--blue-border); }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid #edf2f7;
+    }
+    .q-num { font-weight: 800; color: var(--brand-navy); }
+    .q-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 4px;
+      background: #edf2f7;
+      color: var(--text-secondary);
+    }
+    .q-tag.final { background: #fef3c7; color: #92400e; }
+    .q-text { font-size: 0.98rem; font-weight: 600; margin-bottom: 0.85rem; }
+    .q-opts { display: grid; gap: 0.46rem; }
+    .q-opt {
+      display: flex;
+      gap: 0.65rem;
+      text-align: left;
+      width: 100%;
+      padding: 0.62rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+    .q-opt:hover:not(:disabled) { background: #f8fafc; border-color: var(--brand-navy); }
+    .q-opt.selected { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue-text); font-weight: 700; }
+    .q-opt.ok { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; font-weight: 700; }
+    .q-opt.err { background: var(--err-bg) !important; border-color: var(--err-border) !important; color: var(--err-text) !important; text-decoration: line-through; }
+    .q-sol {
+      margin-top: 0.8rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 6px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent-gold);
+      font-size: 0.87rem;
+      display: none;
+    }
+    .q-sol.show { display: block; }
+    .palette-box {
+      position: sticky;
+      top: 72px;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.1rem;
+    }
+    .palette-title { font-weight: 800; color: var(--brand-navy); text-align: center; margin-bottom: 0.7rem; font-size: 0.95rem; }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; margin-bottom: 1rem; }
+    .p-btn {
+      height: 34px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .p-btn.ans { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+    .p-btn.ok { background: var(--ok-border); color: #fff; border-color: var(--ok-border); }
+    .p-btn.err { background: var(--err-border); color: #fff; border-color: var(--err-border); }
+    .result-card {
+      background: #fff;
+      border: 2px solid var(--brand-navy);
+      border-radius: 10px;
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+    .result-card.show { display: block; }
+    .result-score { font-size: 2.4rem; font-weight: 800; color: var(--brand-navy); }
+    .cat-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.6rem; margin: 1rem 0; }
+    .cat-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.84rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.3rem 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .gen-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.85rem; }
+    select.ctrl {
+      padding: 0.52rem 0.8rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    footer {
+      background: var(--brand-navy);
+      color: #a0aec0;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="course-tag">Aksaray Üniversitesi • TDB101 Sınav Simülasyonu</span>
+      <h1>6 Final Provası ve 200 Soruluk Test Bankası</h1>
+      <p>120 Final çekirdek sorusu (Noktalama, 13 Alfabe, Dil Aileleri) ve 80 Vize/Tüm Dönem sorusu (2022–2023 çıkmış 20 soru dâhil). Yanlışlar doğruları götürmez.</p>
+    </div>
+  </header>
+
+  <nav class="portal-nav">
+    <div class="portal-nav-inner">
+      <a href="index.html" class="nav-link">🏠 Ana Sayfa</a>
+      <a href="konu_calisma_rehberi.html" class="nav-link">📖 12 Ünite Konu Rehberi</a>
+      <a href="noktalama_atolyesi.html" class="nav-link">✒️ Noktalama Atölyesi</a>
+      <a href="alfabe_ve_dil_atolyesi.html" class="nav-link">🌍 Alfabe, Dil &amp; Ses</a>
+      <a href="final_deneme_sinavi.html" class="nav-link active gold-pill">✍️ 6 Final Provası (200 Soru)</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="top-mode-bar">
+      <button type="button" class="top-mode-btn active" onclick="switchModePanel('fixed', this)">1. 6 Sabit Sınav Provası</button>
+      <button type="button" class="top-mode-btn" onclick="switchModePanel('custom', this)">2. Konu Bazlı / Rastgele Üretici</button>
+      <button type="button" class="top-mode-btn" onclick="switchModePanel('wrong', this)">3. Yanlış Defteri (<span id="wrongCountTab">0</span>)</button>
+    </div>
+
+    <!-- MODE 1: FIXED EXAMS -->
+    <section class="mode-panel active" id="panel-fixed">
+      <div class="prova-grid" id="provaGrid"></div>
+    </section>
+
+    <!-- MODE 2: CUSTOM GENERATOR -->
+    <section class="mode-panel" id="panel-custom">
+      <div class="card">
+        <h2 style="color:var(--brand-navy); margin-bottom:0.3rem;">Kendi Denemeni Oluştur</h2>
+        <p style="font-size:0.9rem; color:var(--text-secondary);">200 soruluk dengeli havuzdan konu ve soru sayısı seçerek yeni bir deneme başlat.</p>
+        <div class="gen-row">
+          <select id="genFilter" class="ctrl">
+            <option value="all">Tüm Havuz (200 soru)</option>
+            <option value="final">Yalnız Final Çekirdek (120 soru)</option>
+            <option value="noktalama">Yalnız Noktalama İşaretleri (60 soru)</option>
+            <option value="alfabe">Yalnız 13 Alfabe (38 soru — çıkmışlar dâhil)</option>
+            <option value="dil_aileleri">Yalnız Dil Aileleri (31 soru — çıkmışlar dâhil)</option>
+            <option value="vize">Yalnız Vize / Tüm Dönem (80 soru)</option>
+            <option value="ses_bilgisi">Yalnız Ses Bilgisi (29 soru — çıkmışlar dâhil)</option>
+            <option value="dil_ve_tarih">Yalnız Dil ve Tarih (42 soru — çıkmışlar dâhil)</option>
+          </select>
+          <select id="genCount" class="ctrl">
+            <option value="10">10 Soru (15 dk)</option>
+            <option value="20" selected>20 Soru (30 dk)</option>
+            <option value="40">40 Soru (60 dk)</option>
+          </select>
+          <button type="button" class="btn gold" onclick="startCustomExam()">Denemeyi Başlat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: WRONG BOOK -->
+    <section class="mode-panel" id="panel-wrong">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h2 style="color:var(--brand-navy);">Yanlış Defteri</h2>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn gold" onclick="startWrongExam()">Yanlışlardan Tekrar Başlat</button>
+            <button type="button" class="btn secondary" onclick="clearWrongs()">Listeyi Temizle</button>
+          </div>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.35rem;">Sınavlarda yanlış yaptığın sorular burada toplanır. Tekrar sınavında doğru çözdüklerin listeden düşer.</p>
+        <div id="wrongList" style="margin-top:1rem;"></div>
+      </div>
+    </section>
+
+    <!-- ACTIVE EXAM AREA -->
+    <div id="activeExamArea">
+      <div class="control-bar">
+        <div>
+          <h3 id="examTitle" style="color:var(--brand-navy); font-size:1.1rem;">Prova 1</h3>
+          <p id="examDesc" style="font-size:0.84rem; color:var(--text-secondary);"></p>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+          <div class="switch-grp">
+            <button type="button" id="btnModeExam" class="switch-btn active" onclick="setRunMode('exam')">Sınav Modu</button>
+            <button type="button" id="btnModeStudy" class="switch-btn" onclick="setRunMode('study')">Çözümlü Mod</button>
+          </div>
+          <div class="timer-box" id="timerBox">30:00</div>
+        </div>
+      </div>
+
+      <div class="result-card" id="resultCard">
+        <h3 style="color:var(--brand-navy);">Sınav Sonucu</h3>
+        <div class="result-score" id="resultScore">0 / 100</div>
+        <div style="display:flex; gap:1.5rem; flex-wrap:wrap; margin:0.5rem 0; font-size:0.92rem;">
+          <span style="color:var(--ok-text);"><strong>Doğru:</strong> <span id="resOk">0</span></span>
+          <span style="color:var(--err-text);"><strong>Yanlış:</strong> <span id="resErr">0</span></span>
+          <span style="color:var(--text-secondary);"><strong>Boş:</strong> <span id="resBlank">0</span></span>
+        </div>
+        <div class="cat-breakdown" id="catBreakdown"></div>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="restartCurrent()">Bu Sınavı Yeniden Çöz</button>
+          <button type="button" class="btn secondary" onclick="scrollToFirstWrong()">İlk Yanlışa Git</button>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <div id="questionsWrap"></div>
+        <aside class="palette-box">
+          <div class="palette-title">Optik Soru Listesi</div>
+          <div class="palette-grid" id="paletteGrid"></div>
+          <button type="button" class="btn gold" style="width:100%;" id="submitBtn" onclick="submitExam()">Sınavı Bitir ve Puanla</button>
+          <p style="font-size:0.78rem; color:var(--text-secondary); text-align:center; margin-top:0.65rem;">Sınav bitince konu bazlı dağılım ve yanlış defteri güncellenir.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Aksaray Üniversitesi (ASÜ) — TDB101 Türk Dili I</strong></p>
+    <p>Final ve Tüm Dönem Sınav Simülasyonu • 200 soruluk dengeli banka.</p>
+  </footer>
+
+  <script src="final_soru_bankasi.js"></script>
+  <script>
+    const STORAGE_KEY = 'tdb101_final_progress';
+    const CAT_LABELS = {
+      noktalama: 'Noktalama',
+      alfabe: '13 Alfabe',
+      dil_aileleri: 'Dil Aileleri',
+      ses_bilgisi: 'Ses Bilgisi',
+      dil_ve_tarih: 'Dil & Tarih'
+    };
+    const LETTERS = ['A','B','C','D','E'];
+    const BANK_BY_ID = Object.fromEntries(FINAL_QUESTION_BANK.map(q => [q.id, q]));
+
+    let activeQuestions = [];
+    let activeTitle = '';
+    let activeDesc = '';
+    let activeExamId = null;
+    let runMode = 'exam';
+    let userAnswers = {};
+    let isSubmitted = false;
+    let isWrongPractice = false;
+    let timeLeft = 30 * 60;
+    let timerId = null;
+
+    function getProgress() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
+    }
+    function saveProgress(p) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+
+    function switchModePanel(name, btn) {
+      document.querySelectorAll('.top-mode-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.mode-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+      if (name === 'wrong') renderWrongList();
+    }
+
+    function renderProvaGrid() {
+      const p = getProgress();
+      const hist = p.examHistory || {};
+      document.getElementById('provaGrid').innerHTML = FIXED_EXAMS.map(ex => {
+        const last = hist[ex.id];
+        const cls = ['prova-card'];
+        if (ex.badge.includes('Final Odaklı')) cls.push('final');
+        if (activeExamId === ex.id) cls.push('selected');
+        return `
+          <div class="${cls.join(' ')}">
+            <span class="prova-badge">${ex.badge}${last !== undefined ? ` • Son: ${last} p` : ''}</span>
+            <h3>${ex.label}</h3>
+            <p>${ex.desc}</p>
+            <button type="button" class="btn" onclick="loadFixedExam(${ex.id})">Provayı Aç</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadFixedExam(id) {
+      const ex = FIXED_EXAMS.find(e => e.id === id) || FIXED_EXAMS[0];
+      activeExamId = ex.id;
+      isWrongPractice = false;
+      startWithQuestions(ex.ids.map(qid => BANK_BY_ID[qid]).filter(Boolean), ex.label, `${ex.desc} • 20 soru • 30 dakika • 5 puan/soru`, 30 * 60);
+      renderProvaGrid();
+    }
+
+    function startCustomExam() {
+      const flt = document.getElementById('genFilter').value;
+      const cnt = parseInt(document.getElementById('genCount').value, 10);
+      let pool = FINAL_QUESTION_BANK.slice();
+      if (flt === 'final' || flt === 'vize') pool = pool.filter(q => q.scope === flt);
+      else if (flt !== 'all') pool = pool.filter(q => q.category === flt);
+      // Fisher-Yates shuffle
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const picked = pool.slice(0, Math.min(cnt, pool.length));
+      activeExamId = null;
+      isWrongPractice = false;
+      startWithQuestions(picked, `Rastgele Deneme (${picked.length} Soru)`, `Filtre: ${document.getElementById('genFilter').selectedOptions[0].text}`, Math.round(picked.length * 1.5) * 60);
+    }
+
+    function startWrongExam() {
+      const p = getProgress();
+      const ids = p.wrongIds || [];
+      if (!ids.length) {
+        alert('Yanlış defterinde soru yok.');
+        return;
+      }
+      activeExamId = null;
+      isWrongPractice = true;
+      const qs = ids.map(id => BANK_BY_ID[id]).filter(Boolean);
+      startWithQuestions(qs, `Yanlış Defteri Tekrarı (${qs.length} Soru)`, 'Doğru çözdüğün sorular defterden çıkarılır.', Math.max(5, Math.round(qs.length * 1.5)) * 60);
+    }
+
+    function startWithQuestions(list, title, desc, seconds) {
+      activeQuestions = list;
+      activeTitle = title;
+      activeDesc = desc;
+      userAnswers = {};
+      isSubmitted = false;
+      document.getElementById('examTitle').textContent = title;
+      document.getElementById('examDesc').textContent = desc;
+      document.getElementById('resultCard').classList.remove('show');
+      document.getElementById('submitBtn').disabled = false;
+      clearInterval(timerId);
+      timeLeft = seconds;
+      updateTimerText();
+      timerId = setInterval(() => {
+        if (runMode === 'exam' && !isSubmitted) {
+          if (timeLeft > 0) { timeLeft--; updateTimerText(); }
+          else { clearInterval(timerId); submitExam(); }
+        }
+      }, 1000);
+      renderQuestions();
+      renderPalette();
+      document.getElementById('activeExamArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateTimerText() {
+      const m = Math.floor(timeLeft / 60);
+      const s = timeLeft % 60;
+      document.getElementById('timerBox').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    function setRunMode(mode) {
+      runMode = mode;
+      document.getElementById('btnModeExam').classList.toggle('active', mode === 'exam');
+      document.getElementById('btnModeStudy').classList.toggle('active', mode === 'study');
+      renderQuestions();
+      renderPalette();
+    }
+
+    function renderQuestions() {
+      const wrap = document.getElementById('questionsWrap');
+      wrap.innerHTML = activeQuestions.map((q, i) => {
+        const qNum = i + 1;
+        const picked = userAnswers[q.id];
+        const reveal = isSubmitted || (runMode === 'study' && picked);
+        const optsHtml = q.options.map((opt, oi) => {
+          const L = LETTERS[oi];
+          const cls = ['q-opt'];
+          if (picked === L) cls.push('selected');
+          if (reveal) {
+            if (L === q.answer) cls.push('ok');
+            else if (picked === L) cls.push('err');
+          }
+          return `<button type="button" class="${cls.join(' ')}" onclick="selectOpt('${q.id}', '${L}')" ${isSubmitted ? 'disabled' : ''}><strong>${L})</strong><span>${opt}</span></button>`;
+        }).join('');
+        return `
+          <article class="q-card${picked ? ' answered' : ''}" id="qc-${qNum}">
+            <div class="q-head">
+              <span class="q-num">Soru ${qNum}</span>
+              <span class="q-tag ${q.scope === 'final' ? 'final' : ''}">${CAT_LABELS[q.category] || q.category} • ${q.topic}</span>
+            </div>
+            <div class="q-text">${q.question}</div>
+            <div class="q-opts">${optsHtml}</div>
+            <div class="q-sol${reveal ? ' show' : ''}"><strong>Çözüm (${q.source}):</strong> ${q.explanation}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPalette() {
+      document.getElementById('paletteGrid').innerHTML = activeQuestions.map((q, i) => {
+        const qNum = i + 1;
+        const picked = userAnswers[q.id];
+        const cls = ['p-btn'];
+        if (isSubmitted) {
+          if (picked === q.answer) cls.push('ok');
+          else if (picked) cls.push('err');
+        } else if (picked) {
+          cls.push('ans');
+        }
+        return `<button type="button" class="${cls.join(' ')}" onclick="document.getElementById('qc-${qNum}').scrollIntoView({behavior:'smooth',block:'center'})">${qNum}</button>`;
+      }).join('');
+    }
+
+    function selectOpt(qid, letter) {
+      if (isSubmitted) return;
+      userAnswers[qid] = letter;
+      renderQuestions();
+      renderPalette();
+    }
+
+    function submitExam() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerId);
+      document.getElementById('submitBtn').disabled = true;
+
+      let ok = 0, err = 0, blank = 0;
+      const catStats = {};
+      const p = getProgress();
+      const wrongSet = new Set(p.wrongIds || []);
+
+      activeQuestions.forEach(q => {
+        catStats[q.category] = catStats[q.category] || { ok: 0, tot: 0 };
+        catStats[q.category].tot++;
+        const pick = userAnswers[q.id];
+        if (!pick) { blank++; }
+        else if (pick === q.answer) {
+          ok++;
+          catStats[q.category].ok++;
+          if (isWrongPractice) wrongSet.delete(q.id);
+        } else {
+          err++;
+          wrongSet.add(q.id);
+        }
+      });
+
+      const score = Math.round((ok / Math.max(1, activeQuestions.length)) * 100);
+      p.wrongIds = Array.from(wrongSet);
+      p.lastExam = { score, label: activeTitle.split('—')[0].trim() };
+      p.examHistory = p.examHistory || {};
+      if (activeExamId) p.examHistory[activeExamId] = score;
+      saveProgress(p);
+
+      document.getElementById('resultScore').textContent = `${score} / 100`;
+      document.getElementById('resOk').textContent = String(ok);
+      document.getElementById('resErr').textContent = String(err);
+      document.getElementById('resBlank').textContent = String(blank);
+      document.getElementById('catBreakdown').innerHTML = Object.entries(catStats).map(([cat, st]) =>
+        `<div class="cat-chip"><strong>${CAT_LABELS[cat] || cat}</strong><br>${st.ok} / ${st.tot} doğru</div>`
+      ).join('');
+      document.getElementById('resultCard').classList.add('show');
+      renderQuestions();
+      renderPalette();
+      renderProvaGrid();
+      updateWrongTab();
+      document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function restartCurrent() {
+      startWithQuestions(activeQuestions, activeTitle, activeDesc, Math.max(5, Math.round(activeQuestions.length * 1.5)) * 60);
+    }
+
+    function scrollToFirstWrong() {
+      const idx = activeQuestions.findIndex(q => userAnswers[q.id] && userAnswers[q.id] !== q.answer);
+      if (idx >= 0) document.getElementById('qc-' + (idx + 1)).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function updateWrongTab() {
+      const p = getProgress();
+      document.getElementById('wrongCountTab').textContent = String((p.wrongIds || []).length);
+    }
+
+    function renderWrongList() {
+      const p = getProgress();
+      const ids = p.wrongIds || [];
+      updateWrongTab();
+      const box = document.getElementById('wrongList');
+      if (!ids.length) {
+        box.innerHTML = '<p style="color:var(--ok-text); font-weight:600;">Harika! Şu an yanlış defterin boş.</p>';
+        return;
+      }
+      box.innerHTML = ids.map((id, i) => {
+        const q = BANK_BY_ID[id];
+        if (!q) return '';
+        return `<div style="padding:0.7rem 0.9rem; border:1px solid var(--border-color); border-left:4px solid var(--err-border); border-radius:6px; margin-bottom:0.55rem; font-size:0.88rem;">
+          <strong>${i+1}. [${CAT_LABELS[q.category]}]</strong> ${q.question}<br>
+          <span style="color:var(--ok-text); font-weight:700;">Doğru: ${q.answer}) ${q.options[LETTERS.indexOf(q.answer)]}</span> — ${q.explanation}
+        </div>`;
+      }).join('');
+    }
+
+    function clearWrongs() {
+      const p = getProgress();
+      p.wrongIds = [];
+      saveProgress(p);
+      renderWrongList();
+    }
+
+    // Init
+    updateWrongTab();
+    renderProvaGrid();
+    const urlExam = parseInt(new URLSearchParams(location.search).get('exam'), 10);
+    if (urlExam >= 1 && urlExam <= FIXED_EXAMS.length) loadFixedExam(urlExam);
+    else loadFixedExam(1);
+  </script>
+</body>
+</html>

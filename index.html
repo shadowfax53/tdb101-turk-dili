@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDB101 Türk Dili I — Final ve Tüm Dönem Çalışma Portalı</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #e2e8f0;
+      --ok-bg: #f0fff4;
+      --ok-border: #38a169;
+      --ok-text: #22543d;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
+      --info-bg: #ebf8ff;
+      --info-text: #2b6cb0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-container { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+    header h1 { font-size: 1.9rem; font-weight: 700; margin-bottom: 0.45rem; }
+    header p { color: #cbd5e0; font-size: 1rem; max-width: 840px; }
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.68rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+    .nav-link.gold-pill { border: 1px solid var(--accent-gold); background: #fffaf0; color: #8c631e; }
+    .nav-link.gold-pill:hover { background: var(--accent-gold); color: #fff; }
+    main { max-width: 1140px; margin: 1.75rem auto 3rem; padding: 0 1.5rem; }
+    .exam-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.6rem;
+    }
+    .exam-banner-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .exam-banner h2 { font-size: 1.15rem; color: var(--brand-navy); }
+    .scope-badge {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border: 1px solid #bee3f8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.24rem 0.7rem;
+      border-radius: 999px;
+    }
+    .format-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+    .format-pill { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 6px; padding: 0.68rem 0.9rem; font-size: 0.87rem; }
+    .format-pill strong { display: block; color: var(--brand-navy); font-size: 0.95rem; }
+    .progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 1.75rem;
+    }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.55rem; }
+    .progress-bar-bg { width: 100%; height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 0.75rem; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand-navy) 0%, var(--accent-gold) 100%); transition: width 0.3s; }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; font-size: 0.87rem; color: var(--text-secondary); }
+    .stats-row strong { color: var(--brand-navy); }
+    .section-heading {
+      font-size: 1.22rem;
+      color: var(--brand-navy);
+      margin: 2rem 0 0.95rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--brand-navy);
+      border-radius: 8px;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .module-card:hover { transform: translateY(-2px); border-top-color: var(--accent-gold); }
+    .module-card.gold { border-top-color: var(--accent-gold); }
+    .module-card h3 { color: var(--brand-navy); font-size: 1.08rem; }
+    .module-card p { color: var(--text-secondary); font-size: 0.88rem; flex: 1; }
+    .module-cta { font-weight: 700; font-size: 0.86rem; color: var(--brand-navy); }
+    .filter-row { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 0.35rem 0.78rem;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+    .weeks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 0.9rem; }
+    .week-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--brand-navy);
+      border-radius: 8px;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .week-card.final { border-left-color: var(--accent-gold); }
+    .week-card.done { background: var(--ok-bg); }
+    .week-head { display: flex; justify-content: space-between; align-items: center; }
+    .week-pill { font-size: 0.72rem; font-weight: 700; padding: 0.14rem 0.5rem; border-radius: 4px; background: #ebf8ff; color: #1e40af; }
+    .week-pill.final { background: #fef3c7; color: #92400e; }
+    .week-card h4 { font-size: 0.96rem; color: var(--brand-navy); }
+    .week-pages { font-size: 0.79rem; color: var(--text-secondary); }
+    .week-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 0.35rem; font-size: 0.83rem; }
+    .week-actions a { text-decoration: none; font-weight: 700; color: var(--brand-navy); }
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.9rem; }
+    .tip-card {
+      background: #fffdf9;
+      border: 1px solid #eadcc0;
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 0.95rem 1.05rem;
+      font-size: 0.88rem;
+    }
+    .tip-card strong { color: var(--brand-navy); display: block; margin-bottom: 0.25rem; }
+    .accordion {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .accordion-header {
+      width: 100%;
+      background: #f8fafc;
+      border: none;
+      padding: 0.9rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--brand-navy);
+      cursor: pointer;
+      text-align: left;
+    }
+    .accordion-content { display: none; padding: 1rem 1.15rem; border-top: 1px solid var(--border-color); overflow-x: auto; }
+    .accordion.open .accordion-content { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border: 1px solid var(--border-color); padding: 0.48rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: var(--brand-navy); }
+    .reset-btn {
+      background: #edf2f7;
+      border: 1px solid var(--border-color);
+      padding: 0.32rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    footer {
+      background: var(--brand-navy);
+      color: #a0aec0;
+      text-align: center;
+      padding: 1.75rem 1.5rem;
+      font-size: 0.86rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <span class="course-tag">Aksaray Üniversitesi • TDB101 Ortak Sınav</span>
+      <h1>Türk Dili I — Final ve Tüm Dönem Çalışma Portalı</h1>
+      <p>Final slaytları (Noktalama İşaretleri, 13 Alfabe ve Dil Aileleri) ile vize kapsamını tek çatı altında toplayan, 200 dengeli soruluk çevrimdışı hazırlık sitesi.</p>
+    </div>
+  </header>
+
+  <nav class="portal-nav">
+    <div class="portal-nav-inner">
+      <a href="index.html" class="nav-link active">🏠 Ana Sayfa</a>
+      <a href="konu_calisma_rehberi.html" class="nav-link">📖 12 Ünite Konu Rehberi</a>
+      <a href="noktalama_atolyesi.html" class="nav-link">✒️ Noktalama Atölyesi</a>
+      <a href="alfabe_ve_dil_atolyesi.html" class="nav-link">🌍 Alfabe, Dil &amp; Ses</a>
+      <a href="final_deneme_sinavi.html" class="nav-link gold-pill">✍️ 6 Final Provası (200 Soru)</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="exam-banner">
+      <div class="exam-banner-top">
+        <h2>Final Sınavı Kapsamı ve Formatı</h2>
+        <span class="scope-badge">Final Çekirdek + Vize Dâhil</span>
+      </div>
+      <p style="font-size:0.92rem; color:var(--text-secondary);">
+        Finalde yeni işlenen <strong>Noktalama İşaretleri (41 slayt)</strong>, <strong>13 Alfabe ve Kullanılma Nedenleri (15 slayt)</strong> ve <strong>Dil Aileleri (16 slayt)</strong> ana gövdeyi oluşturur; vize konuları (dilin tanımı, tarihî dönemler, eserler ve ses bilgisi) da soru olarak gelebilir.
+      </p>
+      <div class="format-pills">
+        <div class="format-pill"><strong>20 Çoktan Seçmeli Soru</strong>Yanlış doğruyu götürmez.</div>
+        <div class="format-pill"><strong>30 Dakika Süre</strong>Soru başına 5 puan (100 tam).</div>
+        <div class="format-pill"><strong>200 Dengeli Soru</strong>120 Final + 80 Vize / Çıkmış.</div>
+        <div class="format-pill"><strong>6 Sabit Sınav Provası</strong>Prova 6: 2022–2023 A Grubu.</div>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-top">
+        <h3 style="color:var(--brand-navy); font-size:1.02rem;">Çalışma İlerlemesi</h3>
+        <button type="button" class="reset-btn" onclick="resetProgress()">İlerlemeyi Sıfırla</button>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="overallFill"></div></div>
+      <div class="stats-row">
+        <span>Üniteler: <strong id="stUnits">0 / 12</strong></span>
+        <span>Noktalama Pratiği: <strong id="stPunct">0 / 27</strong></span>
+        <span>Alfabe/Dil Testi: <strong id="stAlfDil">0 / 27</strong></span>
+        <span>Yanlış Defteri: <strong id="stWrong">0</strong></span>
+        <span>Son Deneme: <strong id="stLast">—</strong></span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">4 Çalışma Modülü</h2>
+    <div class="module-grid">
+      <a class="module-card" href="konu_calisma_rehberi.html">
+        <h3>📖 12 Ünite Konu Rehberi</h3>
+        <p>Noktalama (41 slayt), 13 Alfabe (15 slayt), Dil Aileleri (16 slayt) ve vize haftalarının tamamı; 36 kontrol sorusuyla.</p>
+        <span class="module-cta">Rehbere Git →</span>
+      </a>
+      <a class="module-card gold" href="noktalama_atolyesi.html">
+        <h3>✒️ Noktalama Atölyesi</h3>
+        <p>10 canlı örnek inceleyici, 12 adet ( ) boşluğa işaret yerleştirme seti ve 15 kırmızı UYARI tuzak düellosu.</p>
+        <span class="module-cta">Atölyeyi Aç →</span>
+      </a>
+      <a class="module-card" href="alfabe_ve_dil_atolyesi.html">
+        <h3>🌍 Alfabe, Dil &amp; Ses Atölyesi</h3>
+        <p>13 alfabe matrisi + 15 soru, 24 dünya dili tablosu + 12 soru, 6 ses olayı paragrafı ve canlı kelime analizi.</p>
+        <span class="module-cta">Laboratuvara Gir →</span>
+      </a>
+      <a class="module-card gold" href="final_deneme_sinavi.html">
+        <h3>✍️ 6 Final Provası (200 Soru)</h3>
+        <p>3 final çekirdek, 2 tüm dönem kümülatif, 1 gerçek çıkmış sınav + rastgele deneme üretici ve yanlış defteri.</p>
+        <span class="module-cta">Deneme Çöz →</span>
+      </a>
+    </div>
+
+    <div class="section-heading">
+      <span>12 Ünite Çalışma Planı</span>
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" onclick="filterUnits('all', this)">Tümü (12)</button>
+        <button type="button" class="filter-btn" onclick="filterUnits('final', this)">Final Çekirdek (4)</button>
+        <button type="button" class="filter-btn" onclick="filterUnits('vize', this)">Vize / Tüm Dönem (8)</button>
+      </div>
+    </div>
+    <div class="weeks-grid" id="weeksGrid"></div>
+
+    <h2 class="section-heading">Recep Hoca Ders Notları &amp; Final Bankoları</h2>
+    <div class="tips-grid">
+      <div class="tip-card"><strong>1. Hocanın Sınav Felsefesi</strong>“Dilde en çok lazım olacak konuları (Ses Bilgisi, Yazım, Noktalama ve temel tarihî eserleri) cımbızla çekip soracağım.”</div>
+      <div class="tip-card"><strong>2. Virgülün 5 Kırmızı Yasağı</strong>Tek zarf-fiil, <em>ve/veya/yahut</em>, tekrarlı bağlaç (<em>hem…hem</em>), <em>da/de</em>, <em>-ınca</em> anlamlı <em>mı/mi</em> ve şart ekinden sonra virgül konmaz.</div>
+      <div class="tip-card"><strong>3. Kesme İşareti İstisnaları</strong>Kurum/kuruluş (<em>Türk Dil Kurumundan</em>), yapım eki (<em>Türkçenin</em>) ve 3. teklik iyelikte (<em>Boğaz Köprümüzün</em>) kesme konmaz; <em>Avrupa Birliği’ne</em> kesmelidir.</div>
+      <div class="tip-card"><strong>4. Saat, Tarih ve Tırnak</strong>Saatte nokta (<em>09.15’te, 13.00’te</em>), yazıyla ay adında noktasız (<em>29 Mayıs 1453</em>), tırnak sonrası kesmesiz (<em>“Bit Palas”ını</em>).</div>
+      <div class="tip-card"><strong>5. 13 Alfabe Üçlü Sınav Tuzağı</strong>Türkler kullanmayıp Türkçe yazılan: <strong>Ermeni</strong>. Zorla kabul ettirilen tek alfabe: <strong>Kiril</strong>. Dinî/baskısız tek alfabe: <strong>Latin</strong>.</div>
+      <div class="tip-card"><strong>6. Dil Bir İşletim Sistemidir</strong>Beyin donanımsa onu çalıştıran dil ve kelimelerdir. Taziye kalıpları ve akrabalık adları kültürün dilde kodlandığını gösterir.</div>
+      <div class="tip-card"><strong>7. Uygurlar ve Maniheizm</strong>Uygurlar Maniheizm’in canlı öldürme ve et yeme yasağı nedeniyle tarıma ve yerleşik hayata geçti.</div>
+      <div class="tip-card"><strong>8. Hocanın Banko Artı Puan Sorusu</strong>Dîvânu Lugâti't-Türk’ten ~400 yıl sonra Farslara Türkçe öğretip üstünlüğünü gösteren eser: <strong>Ali Şîr Nevâî — Muhâkemetü'l-Lugateyn (1499)</strong>.</div>
+      <div class="tip-card"><strong>9. Fonetik Tuzaklar</strong>Başta çift ünsüz ve <em>l/r</em> olmaz (<em>İrecep, İlimon</em>). Türetmede ünlü düşmesi: <em>çevre, evre, kavşak, ayrılmak, sararmak</em>.</div>
+    </div>
+
+    <h2 class="section-heading">Hızlı Başvuru Tabloları</h2>
+
+    <div class="accordion open">
+      <button type="button" class="accordion-header" onclick="toggleAcc(this)">
+        <span>1. 17 Noktalama İşareti Tek Bakışta + 10 Kırmızı Yasak</span><span>▼</span>
+      </button>
+      <div class="accordion-content">
+        <table>
+          <thead><tr><th>İşaret</th><th>En Kritik Sınav Kuralı</th><th>Slayt Uyarısı</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nokta (.)</strong></td><td>Kısaltma (Alb., Dr.), sıra (3, 4 ve 7.), saat (09.15’te), künye sonu, çarpma.</td><td>Yazıyla ay adında nokta konmaz (29 Mayıs 1453).</td></tr>
+            <tr><td><strong>Virgül (,)</strong></td><td>Eş görev, sıralı cümle, uzak özne, ara söz, hitap, ret/kabul, özne bu/şu/o, ERGİN, Muharrem.</td><td>Tek zarf-fiil, ve/veya, tekrarlı bağlaç, da/de, şart ve zarf-fiil mı/mi sonrası konmaz.</td></tr>
+            <tr><td><strong>Noktalı Virgül (;)</strong></td><td>Tür/takım ayrımı, virgüllü sıralı cümle, ikiden fazla virgüllü ögede özne sonrası.</td><td>Örnek ve açıklama öncesi ; değil : konur.</td></tr>
+            <tr><td><strong>İki Nokta (:)</strong></td><td>Örnek, açıklama, diyalog kişi adı, ses bilgisinde uzun ünlü (a:ile, ka:til).</td><td>Saat-dakika arasında : değil . konur.</td></tr>
+            <tr><td><strong>Üç Nokta (...)</strong></td><td>Tamamlanmamış cümle, gizli ad/kaba söz (B…’a), eksik alıntı ve cevap.</td><td>! ve ? sonrası iki nokta yeterlidir (!.. / ?..).</td></tr>
+            <tr><td><strong>Soru İşareti (?)</strong></td><td>Soru cümlesi, eksiz soru (— Adınız?), şüphe (1496 (?)).</td><td>Zarf tümleci mı/mi’de konmaz. Sıralı soruda en sona konur.</td></tr>
+            <tr><td><strong>Kısa Çizgi (–)</strong></td><td>Ara söz (bitişik), fiil yapım eki (-la-, -tır-), 1914-1918, -2 °C.</td><td>Sayı yinelemesinde konmaz (on on beş yıl).</td></tr>
+            <tr><td><strong>Eğik / Ters Eğik</strong></td><td>Yan yana dize, adres (21/6), g/sn boşluksuz; \ bilişim dizini.</td><td>Birim orantısında boşluk bırakılmaz.</td></tr>
+            <tr><td><strong>Tırnak / Tek Tırnak</strong></td><td>Alıntı noktalama tırnak içinde kalır; tırnak içi tırnakta ‘ ’ kullanılır.</td><td>Tırnak sonrası ekte kesme konmaz (“Bit Palas”ını).</td></tr>
+            <tr><td><strong>Yay / Köşeli Ayraç</strong></td><td>Ek ayraçtan önce yazılır (Yunus Emre’nin (1240?-1320)); iç içe ayraçta [ (...) ].</td><td>(!) alay/kinaye, (?) şüphe.</td></tr>
+            <tr><td><strong>Kesme (’)</strong></td><td>Özel ad, unvan, TDK’nin, 1985’te, 17 Aralık’a, m’ola, Avrupa Birliği’ne.</td><td>Kurum/kuruluş, yapım/çokluk eki, Boğaz Köprümüzün ve “o” zamirinde konmaz.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button type="button" class="accordion-header" onclick="toggleAcc(this)">
+        <span>2. 13 Alfabe Özet Tablosu</span><span>▼</span>
+      </button>
+      <div class="accordion-content">
+        <table>
+          <thead><tr><th>Alfabe</th><th>Yön</th><th>Ayırt Edici Sınav Bilgisi</th></tr></thead>
+          <tbody>
+            <tr><td>Köktürk</td><td>Yukarıdan aşağı, sağdan sola</td><td>İlk millî alfabe; Çoyr Yazıtı (687–692); kâğıt istisnası Irk Bitig.</td></tr>
+            <tr><td>Mani</td><td>Sağdan sola</td><td>Bögü Kağan, 8–9. yy; inanç etkisiyle kullanılan ilk alfabe.</td></tr>
+            <tr><td>Soğut</td><td>Sağdan sola</td><td>Orta Asya ticaret/iletişim dili; Uygurlarda sınırlı kullanım.</td></tr>
+            <tr><td>Uygur</td><td>Sağdan sola</td><td>8–17. yy; ikinci millî alfabe; Kaşgarlı “Türk alfabesi” dedi.</td></tr>
+            <tr><td>Brahmi / Tibet</td><td>Soldan sağa</td><td>Uygurlarda çok az kullanılan iki hece alfabesi.</td></tr>
+            <tr><td>Süryani / İbrani</td><td>Sağdan sola</td><td>Hristiyan Uygurlar (Süryani); Musevî Hazar ve Karay Türkleri (İbrani).</td></tr>
+            <tr><td>Grek</td><td>Soldan sağa</td><td>Bizans’taki Hun, Avar, Peçenek, Uz ve Kuman grupları.</td></tr>
+            <tr><td>Ermeni</td><td>Soldan sağa</td><td>Türkler kullanmadı; Ermeniler Türkçe eser yazdı.</td></tr>
+            <tr><td>Arap</td><td>Sağdan sola</td><td>En uzun ve yaygın; Hurûfilik; Tanzimat reformu; bugün İran/Irak/Doğu Türkistan.</td></tr>
+            <tr><td>Kiril</td><td>Soldan sağa</td><td>Aziz Cyrill ve Methodius; İlminsky; 1938 kararı; zorla kabul ettirilen tek alfabe.</td></tr>
+            <tr><td>Latin</td><td>Soldan sağa</td><td>Dinî neden/baskısız tek alfabe; 1917 Yakut, 1922 Azerbaycan, 1 Kas 1928.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button type="button" class="accordion-header" onclick="toggleAcc(this)">
+        <span>3. Dil Aileleri ve Yapı Sınıflaması</span><span>▼</span>
+      </button>
+      <div class="accordion-content">
+        <table>
+          <thead><tr><th>Aile / Yapı</th><th>Başlıca Üyeler</th><th>Temel Özellik</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Hint-Avrupa</strong></td><td>Germen, Roman, Slav, Hint-İran + Yunanca, Arnavutça, Keltçe, Litvanca, Hititçe</td><td>2,5+ milyar; ilk 20 dilden 12’si; çekimli (bükümlü).</td></tr>
+            <tr><td><strong>Hami-Sami</strong></td><td>Hami (Eski Mısır, Kuşi, Libya-Berber, Çad) + Sami (Arapça, İbranice, Habeşçe, Akatça)</td><td>~250 dil; yaşayan en önemlileri Arapça ve İbranice.</td></tr>
+            <tr><td><strong>Bantu</strong></td><td>Swahili, Kongoca, Lingalaca, Lubaca vb.</td><td>400+ Afrika dili; “bantu” = insan.</td></tr>
+            <tr><td><strong>Çin-Tibet</strong></td><td>Çince, Tibetçe, Dzongka, Birmanca, Vietnamca, Kmerce</td><td>~300 Doğu Asya dili; tek heceli (ek yok).</td></tr>
+            <tr><td><strong>Ural-Altay</strong></td><td>Ural (Fince, Macarca, Estonca) • Altay (Türkçe, Moğolca, Mançu-Tunguz, Japonca, Korece)</td><td>Eklemeli; cinsiyet yok; SOV; sayıdan sonra çoğul yok.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button type="button" class="accordion-header" onclick="toggleAcc(this)">
+        <span>4. Ses Bilgisi 8 Kuralı ve Yumuşamaya Aykırılık</span><span>▼</span>
+      </button>
+      <div class="accordion-content">
+        <p style="font-size:0.9rem;">
+          <strong>8 Temel Kural:</strong> (1) Ünlü-ünsüz uyumu vardır. (2) /o/ ve /ö/ yalnız ilk hecede bulunur. (3) Başta çift ünsüz bulunmaz. (4) Asli uzun ünlü yoktur. (5) Başta /l/ ve /r/ bulunmaz. (6) Sonda b, c, d, g bulunmaz. (7) İki ünlü yan yana gelmez. (8) Kökte ikiz ünlü/ünsüz bulunmaz.<br><br>
+          <strong>7 Uyum Bozan Ek:</strong> -ki, -ken, -yor, -leyin, -gil, -(i)mtırak, -daş.<br>
+          <strong>Yumuşamaya Aykırılık:</strong> Tek heceliler (<em>topu, ipi</em>), -t yapım eki (<em>ölçütü, üretimi, taşıta</em>), yabancı kelimeler (<em>hukuku, hayatı, milleti</em>).
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Aksaray Üniversitesi (ASÜ) — TDB101 Türk Dili I</strong></p>
+    <p>Final ve Tüm Dönem Çalışma Portalı • Tüm ilerleme verileri tarayıcında (localStorage) saklanır.</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'tdb101_final_progress';
+    const UNITS = [
+      { id:'u1', num:'Ünite 1', grp:'final', title:'Noktalama İşaretleri I (Nokta–Ünlem)', meta:'Slayt 1–24 • 5 Kırmızı Uyarı' },
+      { id:'u2', num:'Ünite 2', grp:'final', title:'Noktalama İşaretleri II (Çizgi–Kesme)', meta:'Slayt 25–41 • 5 Kırmızı Uyarı' },
+      { id:'u3', num:'Ünite 3', grp:'final', title:'Tarihten Günümüze 13 Alfabe', meta:'Slayt 1–15 • Tam Tablo' },
+      { id:'u4', num:'Ünite 4', grp:'final', title:'Dil Aileleri ve Yapı Sınıflaması', meta:'Slayt 1–16 • Altay 10 Özellik' },
+      { id:'u5', num:'Ünite 5', grp:'vize', title:'Dil Nedir & Doğuş Kuramları', meta:'Hafta 1 • Psammetik & Babil' },
+      { id:'u6', num:'Ünite 6', grp:'vize', title:'Dilin Özellikleri & Göstergebilim', meta:'Hafta 1–4 • İşletim Sistemi' },
+      { id:'u7', num:'Ünite 7', grp:'vize', title:'Türk Dünyası & Lehçe Tasnifi', meta:'Hafta 2 • 5 Ana Grup' },
+      { id:'u8', num:'Ünite 8', grp:'vize', title:'Karanlık Çağlar & Eski Türkçe', meta:'Hafta 3–4 • Göktürk & Uygur' },
+      { id:'u9', num:'Ünite 9', grp:'vize', title:'Orta Türkçe: Karahanlı, Harezm, Kıpçak', meta:'Hafta 5 • 4 Temel Eser' },
+      { id:'u10', num:'Ünite 10', grp:'vize', title:'Yeni Türkçe, Çağatay & Devrimler', meta:'Hafta 5–7 • Nevâî & Yeni Lisan' },
+      { id:'u11', num:'Ünite 11', grp:'vize', title:'Ses Bilgisi I: Kurallar & Uyumlar', meta:'Hafta 8–9 • 8 Özellik & 7 Ek' },
+      { id:'u12', num:'Ünite 12', grp:'vize', title:'Ses Bilgisi II: Ses Olayları', meta:'Hafta 6–9 • Düşme, Daralma, Tuzak' }
+    ];
+    let curFilter = 'all';
+
+    function getProgress() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
+    }
+    function saveProgress(p) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+
+    function filterUnits(grp, btn) {
+      curFilter = grp;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderUnits();
+    }
+
+    function toggleUnit(id) {
+      const p = getProgress();
+      p.units = p.units || {};
+      p.units[id] = !p.units[id];
+      saveProgress(p);
+      renderUnits();
+      updateStats();
+    }
+
+    function renderUnits() {
+      const p = getProgress();
+      const map = p.units || {};
+      const list = UNITS.filter(u => curFilter === 'all' || u.grp === curFilter);
+      document.getElementById('weeksGrid').innerHTML = list.map(u => {
+        const done = !!map[u.id];
+        return `
+          <article class="week-card ${u.grp} ${done ? 'done' : ''}">
+            <div class="week-head">
+              <span class="week-pill ${u.grp}">${u.grp === 'final' ? 'Final Çekirdek' : 'Vize / Tüm Dönem'}</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--brand-navy);">${u.num}</span>
+            </div>
+            <h4>${u.title}</h4>
+            <div class="week-pages">${u.meta}</div>
+            <div class="week-actions">
+              <a href="konu_calisma_rehberi.html#${u.id}">Konuyu Oku →</a>
+              <label style="display:flex; align-items:center; gap:0.35rem; cursor:pointer; font-weight:600;">
+                <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleUnit('${u.id}')"> ${done ? 'Tamam' : 'Bitti'}
+              </label>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateStats() {
+      const p = getProgress();
+      const uDone = Object.values(p.units || {}).filter(Boolean).length;
+      const pSets = Object.values(p.punctSets || {}).filter(Boolean).length;
+      const pDuel = Object.values(p.trapDuels || {}).filter(v => v === true).length;
+      const aOk = Object.values(p.alfabeQuiz || {}).filter(v => v === true).length;
+      const dOk = Object.values(p.dilQuiz || {}).filter(v => v === true).length;
+      const wrongs = (p.wrongIds || []).length;
+
+      document.getElementById('stUnits').textContent = `${uDone} / 12`;
+      document.getElementById('stPunct').textContent = `${pSets + pDuel} / 27`;
+      document.getElementById('stAlfDil').textContent = `${aOk + dOk} / 27`;
+      document.getElementById('stWrong').textContent = String(wrongs);
+      document.getElementById('stLast').textContent = p.lastExam ? `${p.lastExam.score} p (${p.lastExam.label})` : '—';
+
+      const pct = Math.min(100, Math.round((uDone / 12) * 40 + ((pSets + pDuel) / 27) * 30 + ((aOk + dOk) / 27) * 30));
+      document.getElementById('overallFill').style.width = `${pct}%`;
+    }
+
+    function toggleAcc(btn) { btn.parentElement.classList.toggle('open'); }
+    function resetProgress() {
+      if (!confirm('Tüm çalışma ilerlemen sıfırlansın mı?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderUnits();
+      updateStats();
+    }
+
+    renderUnits();
+    updateStats();
+  </script>
+</body>
+</html>
